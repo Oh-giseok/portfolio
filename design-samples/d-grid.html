@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>샘플 D · 타일 격자와 확장 전환</title>
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* 색은 임시 팔레트입니다. 실제 사이트에서는 Tailwind theme 토큰으로 옮깁니다. */
+    :root {
+      --page: #eceef2;
+      --ink: #14161a;
+      --muted: #6a6e77;
+      --c-home: #ffffff;
+      --c-about: #2f5bea;
+      --c-skills: #ff7a45;
+      --c-experience: #7c5cff;
+      --c-portfolio: #14161a;
+      --c-contact: #f2c94c;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    body { background: var(--page); color: var(--ink); }
+    [hidden] { display: none !important; }
+
+    /* ── 격자 ── */
+    .grid {
+      display: grid;
+      gap: 16px;
+      padding: 16px 16px 140px;
+      min-height: 100vh;
+      word-break: keep-all;
+      grid-template-columns: 1fr;
+      grid-auto-rows: minmax(220px, auto);
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(260px, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(300px, 1fr); padding: 20px 20px 140px; gap: 20px; } }
+    .panel { word-break: keep-all; }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 3vw, 32px);
+      border-radius: 20px;
+      color: #fff;
+      text-decoration: none;
+      isolation: isolate;
+      transition: transform 0.25s var(--ease);
+    }
+    .tile:hover { transform: translateY(-3px); }
+    .tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    /* 확장 전환에서 커지는 것은 이 배경 층뿐입니다. 글자는 늘어나지 않고 사라집니다. */
+    .tile-bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--c); }
+    .tile[data-section="home"] { color: var(--ink); }
+    .tile[data-section="home"] .tile-bg { box-shadow: inset 0 0 0 1px #dde0e6; }
+    .tile[data-section="contact"] { color: var(--ink); }
+
+    .tile-preview { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px 0; }
+    .tile-foot { border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 25%, transparent); padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .tile-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+    .tile-sub { font-size: 14px; opacity: 0.8; }
+
+    /* 타일 미리보기 */
+    .intro-name { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; }
+    .intro-role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .intro-msg { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; text-align: center; }
+    .intro-msg em { font-style: normal; color: var(--c-about); }
+    .flow { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; }
+    .flow li { padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.16); }
+    .flow li + li::before { content: '→'; margin-right: 6px; opacity: .7; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 320px; }
+    .chips li { padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; transform: rotate(var(--r, 0deg)); }
+    .mini-timeline { list-style: none; width: 100%; max-width: 320px; display: grid; gap: 10px; }
+    .mini-timeline li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .mini-timeline li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+    .mini-timeline span { opacity: .75; font-weight: 500; }
+    .stack { position: relative; width: 200px; height: 130px; }
+    .stack span { position: absolute; inset: 0; border-radius: 12px; display: flex; align-items: flex-end; padding: 12px; font-weight: 800; font-size: 15px; background: #2a2d33; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+    .stack span:nth-child(1) { transform: translate(-28px, 10px) rotate(-8deg); }
+    .stack span:nth-child(2) { transform: translate(0, -4px) rotate(2deg); background: #34373e; }
+    .stack span:nth-child(3) { transform: translate(28px, -16px) rotate(9deg); background: #f4f5f7; color: var(--ink); }
+    .contact-preview { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.02em; text-align: center; line-height: 1.4; }
+
+    /* ── 펼친 화면 ── */
+    .panel { position: relative; min-height: 100vh; color: #fff; }
+    .panel-bg { position: fixed; inset: 0; background: var(--c); }
+    .panel[data-section="home"], .panel[data-section="contact"] { color: var(--ink); }
+    .panel[data-section="home"] .panel-bg {
+      background-color: #eceef2;
+      background-image: radial-gradient(#c6cad3 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .panel-inner { position: relative; max-width: 960px; margin: 0 auto; padding: clamp(72px, 10vw, 120px) clamp(20px, 5vw, 48px) 120px; }
+    .panel[data-section="home"] .panel-inner { max-width: none; padding: 0; }
+    .panel:not([hidden]) .panel-inner { animation: contentIn 0.45s 0.15s var(--ease) both; }
+    @keyframes contentIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    .close {
+      position: fixed; top: 16px; right: 16px; z-index: 20;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 999px; border: 0;
+      font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,.92); color: var(--ink);
+      box-shadow: 0 6px 20px rgba(20,22,26,.12);
+    }
+    .close:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .panel h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; }
+    .panel h1:focus { outline: none; }
+    .panel .lead { margin-top: 20px; font-size: clamp(17px, 2vw, 20px); line-height: 1.7; max-width: 680px; opacity: .9; }
+    .panel h2 { margin-top: 48px; font-size: 20px; letter-spacing: -0.02em; }
+    .panel ul.plain { margin-top: 12px; padding-left: 1.2em; line-height: 1.8; }
+    .panel .flow { justify-content: flex-start; margin-top: 16px; font-size: 15px; }
+    .skill-groups { margin-top: 32px; display: grid; gap: 20px; }
+    .skill-groups h3 { font-size: 14px; opacity: .8; margin-bottom: 8px; }
+    .skill-groups .chips { justify-content: flex-start; max-width: none; }
+    .skill-groups .chips li { transform: none; }
+    .timeline { list-style: none; margin-top: 40px; display: grid; gap: 32px; border-left: 2px solid rgba(255,255,255,.35); padding-left: 24px; }
+    .timeline > li { position: relative; }
+    .timeline > li::before { content: ''; position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+    .timeline h3 { font-size: 20px; }
+    .timeline .meta { font-size: 14px; opacity: .75; margin-top: 2px; }
+    .projects { margin-top: 32px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .project { border-radius: 16px; padding: 22px; background: #22252b; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+    .project h3 { font-size: 20px; }
+    .project .meta { font-size: 13px; opacity: .65; margin-top: 4px; }
+    .project p { margin-top: 12px; line-height: 1.6; font-size: 15px; opacity: .9; }
+    .project .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .project .tags li { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+    .todo { display: inline-block; margin-top: 14px; font-size: 13px; opacity: .6; }
+    .contact-list { list-style: none; margin-top: 32px; display: grid; gap: 12px; max-width: 480px; }
+    .contact-list li { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.55); font-weight: 700; }
+    .contact-list span { font-weight: 500; color: #4b4f57; }
+
+    /* 키워드 드래그 히어로(hero.js)는 샘플 A 색을 씁니다 */
+    .panel .hero .eyebrow { color: #2f5bea; }
+    .panel .hero .headline { color: #7c808a; font-size: clamp(32px, 5vw, 60px); }
+    .panel .hero .hl-name { color: #14161a; font-weight: 800; }
+    .panel .hero .slot { outline: 1.5px solid #2f5bea; }
+    .panel .hero .slot-pill { background: #1f4fd8; color: #fff; padding: 0.1em 0.55em; border-radius: 999px; font-weight: 700; }
+    .panel .hero .slot.is-over { outline-style: dashed; outline-width: 2px; }
+    .panel .hero .desc { color: #6a6e77; }
+    .panel .hero .desc strong { color: #14161a; }
+    .panel .hero .hint { color: #9a9ea7; }
+    .panel .hero .pill { background: #fff; color: #14161a; border: 0; box-shadow: 0 1px 2px rgba(20,22,26,.06), 0 8px 24px rgba(20,22,26,.08); }
+    .panel .hero .pill.is-used { background: transparent; color: transparent; box-shadow: none; outline: 1.5px dashed #b4b8c1; }
+
+    .chatbot {
+      position: fixed; right: 20px; bottom: 76px; z-index: 30;
+      padding: 14px 18px; border-radius: 999px; border: 0;
+      font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      background: var(--ink); color: #fff; box-shadow: 0 10px 28px rgba(20,22,26,.25);
+    }
+    .switcher { background: #fff; box-shadow: 0 6px 20px rgba(20,22,26,.1); color: var(--ink); white-space: nowrap; max-width: calc(100% - 24px); overflow-x: auto; }
+    @media (max-width: 480px) { .switcher a { padding: 8px 10px; } .chatbot { bottom: 72px; right: 12px; } }
+    .switcher a[aria-current] { background: var(--ink); color: #fff; }
+
+    /* ── 확장 전환 (View Transitions API) ── */
+    ::view-transition-group(surface) { animation-duration: 0.55s; animation-timing-function: var(--ease); }
+    ::view-transition-old(surface), ::view-transition-new(surface) { height: 100%; width: 100%; object-fit: fill; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="grid" id="grid">
+      <a class="tile" href="#home" data-section="home" style="--c: var(--c-home)" aria-label="소개 열기: 키워드로 보는 오기석">
+        <span class="tile-bg"></span>
+        <div>
+          <p class="intro-name">OH GISEOK</p>
+          <p class="intro-role">Frontend Developer</p>
+        </div>
+        <div class="tile-preview">
+          <p class="intro-msg">약 7년 동안 화면을 만들어 온<br /><em>프론트엔드</em> 개발자</p>
+        </div>
+        <div class="tile-foot"><span class="tile-sub">키워드로 저를 바꿔 보세요</span><span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="tile" href="#about" data-section="about" aria-label="About 열기: 퍼블리싱에서 화면 뒤까지" style="--c: var(--c-about)">
+        <span class="tile-bg"></span>
+        <div class="tile-preview">
+          <ol class="flow" aria-hidden="true"><li>요구 이해</li><li>구현</li><li>측정</li><li>개발</li></ol>
+        </div>
+        <div class="tile-foot"><span class="tile-title">About</span><span class="tile-sub">퍼블리싱에서 화면 뒤까지</span></div>
+      </a>
+
+      <a class="tile" href="#skills" data-section="skills" aria-label="Skills 열기: 실무와 새로 배운 기술" style="--c: var(--c-skills)">
+        <span class="tile-bg"></span>
+        <div class="tile-preview">
+          <ul class="chips" aria-hidden="true">
+            <li style="--r:-4deg">React</li><li style="--r:3deg">TypeScript</li><li style="--r:-2deg">Vue.js</li>
+            <li style="--r:5deg">Sass</li><li style="--r:-3deg">FastAPI</li><li style="--r:2deg">GA4 · GTM</li>
+          </ul>
+        </div>
+        <div class="tile-foot"><span class="tile-title">Skills</span><span class="tile-sub">실무와 새로 배운 것</span></div>
+      </a>
+
+      <a class="tile" href="#experience" data-section="experience" aria-label="Experience 열기: 약 7년의 실무" style="--c: var(--c-experience)">
+        <span class="tile-bg"></span>
+        <div class="tile-preview">
+          <ol class="mini-timeline" aria-hidden="true">
+            <li>웹툰 플랫폼<span>3년 2개월</span></li>
+            <li>이커머스<span>3년 9개월</span></li>
+            <li>AI+X 과정<span>5개월</span></li>
+          </ol>
+        </div>
+        <div class="tile-foot"><span class="tile-title">Experience</span><span class="tile-sub">약 7년의 실무</span></div>
+      </a>
+
+      <a class="tile" href="#portfolio" data-section="portfolio" aria-label="Portfolio 열기: 팀·개인 프로젝트와 실무" style="--c: var(--c-portfolio)">
+        <span class="tile-bg"></span>
+        <div class="tile-preview">
+          <div class="stack" aria-hidden="true"><span>GEM</span><span>Story</span><span>Eatlog</span></div>
+        </div>
+        <div class="tile-foot"><span class="tile-title">Portfolio</span><span class="tile-sub">팀·개인 프로젝트와 실무</span></div>
+      </a>
+
+      <a class="tile" href="#contact" data-section="contact" aria-label="Contact 열기: 이메일, GitHub, 이력서" style="--c: var(--c-contact)">
+        <span class="tile-bg"></span>
+        <div class="tile-preview"><p class="contact-preview">함께 만들<br />화면이 있다면</p></div>
+        <div class="tile-foot"><span class="tile-title">Contact</span><span class="tile-sub">이메일 · GitHub · 이력서</span></div>
+      </a>
+    </div>
+
+    <!-- 펼친 화면. 주소(#home 등)와 연결되어 뒤로 가기·새로고침이 됩니다. -->
+    <section class="panel" id="panel-home" data-section="home" style="--c: var(--c-home)" hidden aria-labelledby="h-home">
+      <div class="panel-bg"></div>
+      <div class="panel-inner">
+        <h1 id="h-home" class="sr-heading" tabindex="-1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">소개</h1>
+        <section class="hero" id="hero"></section>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-about" data-section="about" style="--c: var(--c-about)" hidden aria-labelledby="h-about">
+      <div class="panel-bg"></div>
+      <div class="panel-inner">
+        <h1 id="h-about" tabindex="-1">퍼블리싱으로 시작해,<br />화면 뒤까지 다루는 개발자</h1>
+        <p class="lead">웹툰 플랫폼과 이커머스에서 약 7년 동안 화면을 만들었습니다. 이커머스에서는 Vue.js로 데이터 바인딩과 이벤트 처리까지 맡았고, 지금은 React와 백엔드·AI로 범위를 넓히고 있습니다. (임시 문구)</p>
+        <h2>일하는 범위</h2>
+        <ol class="flow"><li>마케팅·기획 요구 이해</li><li>이벤트·프로모션 구현</li><li>GA4로 성과 측정</li><li>프론트엔드·백엔드 개발</li></ol>
+        <h2>일하는 방식</h2>
+        <ul class="plain">
+          <li>버그는 증상보다 원인부터 찾습니다.</li>
+          <li>공통 마크업과 템플릿처럼 다시 쓰는 구조를 먼저 고민합니다.</li>
+          <li>디자인·개발·마케팅팀과 일정 안에서 화면을 맞춥니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-skills" data-section="skills" style="--c: var(--c-skills)" hidden aria-labelledby="h-skills">
+      <div class="panel-bg"></div>
+      <div class="panel-inner">
+        <h1 id="h-skills" tabindex="-1">Skills</h1>
+        <p class="lead">실무에서 매일 쓴 기술과, 과정에서 새로 배워 프로젝트에 쓴 기술을 나눠 적었습니다.</p>
+        <div class="skill-groups">
+          <div><h3>실무 (약 7년)</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>Sass</li><li>JavaScript</li><li>jQuery</li><li>Vue.js</li><li>Git</li></ul></div>
+          <div><h3>웹 분석</h3><ul class="chips"><li>GA4</li><li>GTM</li></ul></div>
+          <div><h3>프론트엔드</h3><ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>MUI</li><li>Tailwind CSS</li></ul></div>
+          <div><h3>백엔드</h3><ul class="chips"><li>FastAPI</li><li>Flask</li><li>PostgreSQL</li><li>SQLAlchemy</li></ul></div>
+          <div><h3>AI·데이터</h3><ul class="chips"><li>OpenAI API</li><li>Streamlit</li><li>CatBoost</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-experience" data-section="experience" style="--c: var(--c-experience)" hidden aria-labelledby="h-experience">
+      <div class="panel-bg"></div>
+      <div class="panel-inner">
+        <h1 id="h-experience" tabindex="-1">Experience</h1>
+        <ol class="timeline">
+          <li>
+            <h3>웹툰 플랫폼 기업</h3><p class="meta">퍼블리셔 · 3년 2개월</p>
+            <ul class="plain">
+              <li>자사 웹툰 플랫폼 전반(메인, 작품 상세, 뷰어, 결제) 퍼블리싱</li>
+              <li>이벤트·프로모션 페이지 제작과 단기 캠페인 대응</li>
+              <li>사이트 리뉴얼: UI 구조 개선, 반응형 구현</li>
+            </ul>
+          </li>
+          <li>
+            <h3>이커머스 기업 (쇼핑몰 3곳)</h3><p class="meta">퍼블리셔 · 3년 9개월</p>
+            <ul class="plain">
+              <li>Vue.js 기반 화면 구현: 컴포넌트 마크업, 데이터 바인딩, 이벤트 처리</li>
+              <li>쇼핑몰 3곳의 공통 마크업 정리와 CSS 표준화</li>
+              <li>기획전 템플릿 제작과 구조 개선, GTM으로 GA4 이벤트 설정</li>
+              <li>신규 기능 런칭 시 퍼블리싱 리드</li>
+            </ul>
+          </li>
+          <li>
+            <h3>기업맞춤형 AI+X 융복합 인재 양성 과정</h3><p class="meta">5개월</p>
+            <ul class="plain"><li>팀 프로젝트 3개: Eatlog, Story, GEM</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-portfolio" data-section="portfolio" style="--c: var(--c-portfolio)" hidden aria-labelledby="h-portfolio">
+      <div class="panel-bg"></div>
+      <div class="panel-inner">
+        <h1 id="h-portfolio" tabindex="-1">Portfolio</h1>
+        <div class="projects">
+          <article class="project">
+            <h3>Eatlog</h3><p class="meta">팀 프로젝트 · 4명 · 진행 중</p>
+            <p>식당 CRM과 고객 예약·웨이팅 서비스. 고객 화면 프론트엔드를 맡고, 웨이팅 백엔드와 매장 AI 버그를 고쳤습니다.</p>
+            <ul class="tags"><li>FE</li><li>BE 일부</li><li>React</li><li>TypeScript</li><li>FastAPI</li></ul>
+            <span class="todo">상세 페이지 미구현</span>
+          </article>
+          <article class="project">
+            <h3>Story</h3><p class="meta">팀 프로젝트 · 5명</p>
+            <p>SNS 웹앱. 게시물·모달 UI와 Supabase 미디어 연동, Render 배포를 맡았습니다.</p>
+            <ul class="tags"><li>FE</li><li>BE 일부</li><li>배포</li><li>Flask</li></ul>
+            <span class="todo">상세 페이지 미구현</span>
+          </article>
+          <article class="project">
+            <h3>GEM</h3><p class="meta">팀 프로젝트 · 5명</p>
+            <p>화장품 수출 예측 서비스. Streamlit 화면을 처음부터 구성하고 CatBoost 학습 코드를 작성했습니다.</p>
+            <ul class="tags"><li>FE</li><li>모델</li><li>Streamlit</li></ul>
+            <span class="todo">상세 페이지 미구현</span>
+          </article>
+          <article class="project">
+            <h3>퍼블리싱 실무</h3><p class="meta">웹툰 · 이커머스</p>
+            <p>대표작 3~5개를 고르는 중입니다.</p>
+            <span class="todo">미구현</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-contact" data-section="contact" style="--c: var(--c-contact)" hidden aria-labelledby="h-contact">
+      <div class="panel-bg"></div>
+      <div class="panel-inner">
+        <h1 id="h-contact" tabindex="-1">함께 만들 화면이 있다면</h1>
+        <p class="lead">연락처는 아직 정하지 않았습니다. 공개 레포라 전화번호와 주소는 넣지 않습니다.</p>
+        <ul class="contact-list">
+          <li>이메일 <span>미정</span></li>
+          <li>GitHub <span>미구현</span></li>
+          <li>이력서 PDF <span>미구현</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <button type="button" class="close" id="close" hidden><span aria-hidden="true">←</span> 목록으로</button>
+  </main>
+
+  <button type="button" class="chatbot" title="챗봇 미구현">저에 대해 물어보세요 · 미구현</button>
+
+  <nav class="switcher" aria-label="샘플 전환">
+    <a href="index.html">목록</a>
+    <a href="a-minimal.html">A 미니멀</a>
+    <a href="b-dark.html">B 다크</a>
+    <a href="c-colorful.html">C 컬러풀</a>
+    <a href="d-grid.html" aria-current="page">D 격자</a>
+  </nav>
+
+  <script src="hero.js"></script>
+  <script>
+    // 타일을 누르면 그 타일의 배경색이 화면 전체로 커지고, 닫으면 원래 자리로 줄어든다.
+    // View Transitions API를 쓰고, 지원하지 않거나 '움직임 줄이기' 설정이면 바로 전환한다.
+    (() => {
+      const grid = document.getElementById('grid');
+      const closeBtn = document.getElementById('close');
+      const tiles = Object.fromEntries([...grid.querySelectorAll('.tile')].map((t) => [t.dataset.section, t]));
+      const panels = Object.fromEntries([...document.querySelectorAll('.panel')].map((p) => [p.dataset.section, p]));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let current = null;        // 열린 섹션 이름, 격자면 null
+      let openedFromGrid = false; // 격자에서 열었으면 닫을 때 history.back()으로 돌아간다
+      let gridScrollY = 0;
+
+      const sectionFromHash = () => {
+        const name = location.hash.slice(1);
+        return panels[name] ? name : null;
+      };
+      const surface = (el) => el.querySelector(el.classList.contains('tile') ? '.tile-bg' : '.panel-bg');
+
+      // 한 번에 한 요소만 같은 view-transition-name을 가져야 한다.
+      // 화면이 바뀐 뒤(updateCallbackDone)에 끝나는 Promise를 돌려준다. 포커스는 그 뒤에 옮긴다.
+      function run(from, to, update) {
+        const canAnimate = document.startViewTransition && !reduceMotion.matches;
+        if (!canAnimate) { update(); return Promise.resolve(); }
+        surface(from).style.viewTransitionName = 'surface';
+        const transition = document.startViewTransition(() => {
+          surface(from).style.viewTransitionName = '';
+          update();
+          surface(to).style.viewTransitionName = 'surface';
+        });
+        transition.finished.finally(() => { surface(to).style.viewTransitionName = ''; });
+        return transition.updateCallbackDone;
+      }
+
+      function showPanel(name) {
+        grid.hidden = true;
+        Object.values(panels).forEach((p) => { p.hidden = p.dataset.section !== name; });
+        closeBtn.hidden = false;
+        window.scrollTo(0, 0);
+        current = name;
+      }
+      function showGrid() {
+        Object.values(panels).forEach((p) => { p.hidden = true; });
+        closeBtn.hidden = true;
+        grid.hidden = false;
+        window.scrollTo(0, gridScrollY);
+        current = null;
+      }
+      const focusHeading = (name) => panels[name].querySelector('h1').focus({ preventScroll: true });
+
+      function route({ initial = false } = {}) {
+        const next = sectionFromHash();
+        if (next === current) return;
+
+        if (initial) { // 주소로 바로 들어온 경우: 전환 없이 보여 준다
+          if (next) showPanel(next);
+          return;
+        }
+        if (current === null && next) { // 격자 → 펼친 화면
+          gridScrollY = window.scrollY;
+          openedFromGrid = true;
+          run(tiles[next], panels[next], () => showPanel(next)).then(() => focusHeading(next));
+        } else if (current && next === null) { // 펼친 화면 → 격자
+          const prev = current;
+          run(panels[prev], tiles[prev], showGrid).then(() => tiles[prev].focus({ preventScroll: true }));
+        } else if (current && next) { // 펼친 화면끼리 이동
+          showPanel(next);
+          focusHeading(next);
+        }
+      }
+
+      function close() {
+        if (!current) return;
+        if (openedFromGrid) { openedFromGrid = false; history.back(); return; }
+        history.pushState(null, '', location.pathname + location.search);
+        route();
+      }
+
+      window.addEventListener('hashchange', () => route());
+      closeBtn.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && current) close();
+      });
+      route({ initial: true });
+    })();
+  </script>
+</body>
+</html>
