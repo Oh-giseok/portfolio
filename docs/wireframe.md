@@ -1,0 +1,152 @@
+# 와이어프레임
+
+지금 구현된 화면(`frontend/`)의 배치와 이동 흐름입니다. 색과 글꼴은 [결정 목록](decisions.md) D-03(D 구조 + A 톤)을 따르고, 여기서는 배치만 다룹니다.
+
+- 기준일: 2026-12-21
+- 화면이 바뀌면 이 문서도 함께 고칩니다.
+- 그림은 [Mermaid](https://mermaid.js.org/)로 그렸습니다. GitHub에서 그림으로 보입니다.
+
+## 1. 화면 이동 흐름
+
+```mermaid
+flowchart LR
+    grid["메인 / 타일 격자<br/>/"]
+
+    subgraph sections["섹션 (타일 배경이 화면 전체로 커지며 열림)"]
+        intro["소개<br/>/intro"]
+        about["About<br/>/about"]
+        skills["Skills<br/>/skills"]
+        exp["Experience<br/>/experience"]
+        port["Portfolio 목록<br/>/portfolio"]
+        contact["Contact<br/>/contact"]
+    end
+
+    detail["프로젝트 상세<br/>/portfolio/:slug"]
+
+    grid -- "타일 클릭" --> sections
+    sections -- "목록으로 · Esc · 뒤로 가기<br/>(원래 타일로 줄어듦)" --> grid
+    port -- "카드 클릭" --> detail
+    detail -- "← 프로젝트 목록 · 뒤로 가기" --> port
+```
+
+| 이동 | 주소 | 전환 | 포커스 |
+|---|---|---|---|
+| 격자 → 섹션 | `/` → `/about` 등 | 타일 배경이 화면 전체로 커짐 | 섹션 제목 |
+| 섹션 → 격자 | → `/` | 화면이 원래 타일로 줄어듦 | 방금 연 타일 |
+| 목록 → 상세 | `/portfolio` → `/portfolio/eatlog` | 바로 바뀜 | 상세 제목 |
+| 상세 → 목록 | → `/portfolio` | 바로 바뀜 | 방금 본 카드 |
+
+- 주소로 바로 들어와도 같은 화면이 열립니다. 모르는 주소는 격자로, 없는 프로젝트는 "없는 프로젝트예요" 안내로 갑니다.
+- `prefers-reduced-motion` 설정이거나 View Transitions API를 지원하지 않는 브라우저에서는 전환 없이 바로 바뀝니다.
+
+## 2. 메인 (타일 격자)
+
+데스크톱(1024px 이상)은 3열, 태블릿(640px 이상)은 2열, 모바일은 1열입니다.
+
+```mermaid
+block-beta
+    columns 3
+    intro["소개<br/>이름 · 한 줄 소개"]
+    about["About (파랑)<br/>요구 이해 → 구현 → 측정 → 개발"]
+    skills["Skills<br/>대표 기술 6개"]
+    exp["Experience<br/>회사별 기간"]
+    port["Portfolio (검정)<br/>프로젝트 카드 3장 겹침"]
+    contact["Contact<br/>함께 만들 화면이 있다면"]
+    space:2
+    chat["챗봇 버튼 (미구현)<br/>오른쪽 아래 고정"]
+```
+
+타일 하나의 구성:
+
+```mermaid
+block-beta
+    columns 1
+    preview["미리보기 (가운데)"]
+    foot["제목 ─────── 부제 (아래 선 위)"]
+```
+
+## 3. 섹션 화면 (공통)
+
+```mermaid
+block-beta
+    columns 1
+    close["← 목록으로 (오른쪽 위 고정)"]
+    title["제목 h1"]
+    lead["리드 문장"]
+    body["본문: 섹션마다 다름"]
+    chat["챗봇 버튼 (미구현, 오른쪽 아래 고정)"]
+```
+
+| 섹션 | 본문 |
+|---|---|
+| 소개 | 키워드 드래그 히어로 (아래 4번) |
+| About | 일하는 범위 흐름, 일하는 방식 목록 |
+| Skills | 그룹별 기술 칩 |
+| Experience | 세로 타임라인 (회사, 직함·기간, 업무 목록) |
+| Portfolio | 프로젝트 카드 목록 (2열 → 모바일 1열) |
+| Contact | 이메일 · 전화 · GitHub 링크, 이력서 PDF(미구현) |
+
+## 4. 소개 (키워드 드래그 히어로)
+
+데스크톱은 문장이 왼쪽, 키워드가 오른쪽에 흩어집니다. 모바일은 키워드가 문장 아래에 줄지어 놓입니다.
+
+```mermaid
+block-beta
+    columns 2
+    block:left
+        columns 1
+        eyebrow["Frontend Developer — 기술 목록"]
+        sentence["저는 [ 키워드 칸 ] 개발자<br/>오기석입니다."]
+        desc["키워드 설명 (aria-live)"]
+        hint["끌어 놓거나 눌러 보세요"]
+    end
+    block:right
+        columns 3
+        k1["키워드"] k2["키워드"] k3["키워드"]
+        k4["키워드"] k5["(빈 자리)"] k6["키워드"]
+        k7["키워드"] k8["키워드"] k9["???"]
+    end
+```
+
+- 키워드를 칸에 끌어 놓거나, 누르거나, Tab → Enter로 고릅니다. 칸을 누르면 기본 키워드로 돌아갑니다.
+- 고른 키워드는 원래 자리에 점선 빈 자리로 남습니다.
+
+## 5. 프로젝트 상세
+
+```mermaid
+block-beta
+    columns 1
+    back["← 프로젝트 목록"]
+    meta["팀 프로젝트 · 인원 · 기간"]
+    title["프로젝트 이름 h1"]
+    desc["한 줄 소개"]
+    stack["사용 기술 칩"]
+    block:role
+        columns 2
+        mine["내 담당"]
+        team["팀원 담당 (흐리게)"]
+    end
+    cases["해결한 문제 카드<br/>영역 · 제목 · 문제 / 원인 / 해결 / 결과 · 키워드"]
+    others["그 밖에 한 일"]
+    links["링크 (GitHub 미정, 화면 캡처 미구현)"]
+```
+
+- 문제·원인·결과는 원자료에 있을 때만 보입니다. 없는 내용을 채우지 않습니다.
+- 퍼블리싱 실무는 화면 캡처와 사이트 주소 없이 글로만 소개합니다([경력](career.md) 참고).
+
+## 6. 모바일 (360px)
+
+```mermaid
+block-beta
+    columns 1
+    t1["소개"]
+    t2["About"]
+    t3["Skills"]
+    t4["Experience"]
+    t5["Portfolio"]
+    t6["Contact"]
+    chat["챗봇 버튼 (오른쪽 아래 고정)"]
+```
+
+- 모든 화면에서 가로로 넘치지 않게 합니다(AGENTS.md 4장).
+- 소개 화면은 위쪽 여백을 두어 "목록으로" 버튼과 문장이 겹치지 않게 합니다.
