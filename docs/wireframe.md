@@ -47,7 +47,7 @@ flowchart LR
 block-beta
     columns 3
     intro["소개<br/>이름 · 한 줄 소개"]
-    about["About (파랑)<br/>요구 이해 → 구현 → 측정 → 개발"]
+    about["About (파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
     skills["Skills<br/>대표 기술 6개"]
     exp["Experience<br/>회사별 기간"]
     port["Portfolio (검정)<br/>프로젝트 카드 3장 겹침"]

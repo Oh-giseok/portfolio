@@ -31,6 +31,8 @@
   /* backwards: 끝난 뒤에는 남지 않게 해서 끌기(transform)와 부딪치지 않는다 */
   --animate-pill-in: pill-in 0.6s var(--ease-spring) backwards;
   --animate-float: float 4s ease-in-out infinite alternate;
+  --animate-word-in: word-in 0.6s var(--ease-snap) backwards;
+  --animate-headline-out: headline-out 0.45s ease forwards;
 
   @keyframes content-in {
     from { opacity: 0; transform: translateY(16px); }
@@ -48,6 +50,15 @@
   @keyframes float {
     from { translate: 0 0; }
     to { translate: var(--float-x, 0px) var(--float-y, -8px); }
+  }
+  /* 단어가 흐릿하게 아래에서 떠오르며 나타남 */
+  @keyframes word-in {
+    from { opacity: 0; translate: 0 0.5em; filter: blur(6px); }
+    to { opacity: 1; translate: 0 0; filter: blur(0); }
+  }
+  /* 문장 전체가 위로 흐려지며 사라짐 */
+  @keyframes headline-out {
+    to { opacity: 0; translate: 0 -0.3em; filter: blur(6px); }
   }
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(6px); }

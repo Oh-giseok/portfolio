@@ -1,5 +1,5 @@
-import type { MouseEvent, ReactNode } from 'react'
-import { experience, profile, projects, skills } from '../data'
+import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { experience, keywords, profile, projects, skills } from '../data'
 import { pathFor, SECTION_IDS, type SectionId } from '../lib/routes'
 import { SECTIONS, TONE } from '../lib/sections'
 
@@ -79,12 +79,8 @@ function IntroTile({ sub, line, hint }: { sub: string; line: string; hint: strin
         <p className="text-sm font-bold tracking-widest">{profile.nameEn}</p>
         <p className={`mt-0.5 text-xs ${sub}`}>{profile.role}</p>
       </div>
-      <div className="flex flex-1 items-center justify-center py-4">
-        <p className="text-center text-2xl leading-snug font-bold tracking-tight lg:text-3xl">
-          {profile.intro.before}
-          <br />
-          <span className="text-accent">{profile.intro.highlight}</span> {profile.intro.after}
-        </p>
+      <div className="@container flex flex-1 items-center justify-center py-4">
+        <IntroHeadline />
       </div>
       <TileFoot line={line}>
         <span className={`text-sm ${sub}`}>{hint}</span>
@@ -94,21 +90,142 @@ function IntroTile({ sub, line, hint }: { sub: string; line: string; hint: strin
   )
 }
 
+/** 소개 타일에서 '프론트엔드' 자리에 차례로 보여 줄 단어 (소개 화면의 키워드와 같은 데이터) */
+const ROTATING = [
+  profile.intro.highlight,
+  ...['publishing', 'fullstack', 'ai-tools', 'metric'].flatMap((id) => keywords.find((k) => k.id === id)?.label ?? []),
+]
+const ROTATE_MS = 2500
+const OUT_MS = 450
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/**
+ * "약 7년 동안 화면을 만들어 온 / [프론트엔드] 개발자"
+ * 첫 줄은 처음 한 번만 단어가 하나씩 떠오르고 그 뒤로는 고정이다.
+ * 강조 단어가 바뀔 때마다 둘째 줄([단어] 개발자)만 흐려지며 사라졌다가 단어가 하나씩 다시 떠오른다.
+ * 둘째 줄을 통째로 다시 그리기 때문에 단어 길이가 달라도 중간에 자리가 밀리는 모습이 보이지 않는다.
+ * 바뀌는 단어와 '개발자'는 한 줄에 두고, 글자 크기는 타일 너비(cqi)에 맞춰 줄어든다.
+ * 타일 링크에 aria-label이 있어 화면 읽기 프로그램에는 바뀌는 글자를 읽히지 않는다.
+ */
+function IntroHeadline() {
+  const [index, setIndex] = useState(0)
+  const [leaving, setLeaving] = useState(false)
+  const [rotated, setRotated] = useState(false)
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return
+    let swap = 0
+    const timer = window.setInterval(() => {
+      if (document.hidden) return
+      setLeaving(true)
+      swap = window.setTimeout(() => {
+        setRotated(true)
+        setIndex((i) => (i + 1) % ROTATING.length)
+        setLeaving(false)
+      }, OUT_MS)
+    }, ROTATE_MS)
+    return () => {
+      window.clearInterval(timer)
+      window.clearTimeout(swap)
+    }
+  }, [])
+
+  const words = profile.intro.before.split(' ')
+  const delay = (i: number) => ({ animationDelay: `${80 + i * 70}ms` }) as CSSProperties
+  // 처음에는 첫 줄 뒤에 이어서, 바뀔 때는 바로 떠오른다
+  const lineDelay = (i: number) => delay(!rotated ? words.length + i : i)
+
+  return (
+    <p className="text-center text-[min(1.875rem,8.5cqi)] leading-snug font-bold tracking-tight">
+      {words.map((word, i) => (
+        <span key={i}>
+          <span className="inline-block animate-word-in" style={delay(i)}>
+            {word}
+          </span>{' '}
+        </span>
+      ))}
+      <br />
+      <span key={index} className={`inline-block whitespace-nowrap ${leaving ? 'animate-headline-out' : ''}`}>
+        <span className="inline-block animate-word-in text-accent" style={lineDelay(0)}>
+          {ROTATING[index]}
+        </span>{' '}
+        <span className="inline-block animate-word-in" style={lineDelay(1)}>
+          {profile.intro.after}
+        </span>
+      </span>
+    </p>
+  )
+}
+
+const STEP_MS = 2500
+
+/**
+ * About 타일: "퍼블리싱 → Vue.js → React → FastAPI·AI" 성장 흐름을 한 단계씩 따라가는 진행선.
+ * 점이 차례로 켜지고 선이 채워지며, 아래에 그 단계의 설명이 바뀐다. 끝까지 가면 처음부터 다시 한다.
+ * '동작 줄이기' 설정에서는 마지막 단계까지 모두 켜진 상태로 멈춰 있다.
+ */
+function AboutPreview() {
+  const steps = profile.about.flowShort
+  // '동작 줄이기'면 처음부터 마지막 단계에 둔다
+  const [active, setActive] = useState(() => (prefersReducedMotion() ? steps.length - 1 : 0))
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActive((i) => (i + 1) % steps.length)
+    }, STEP_MS)
+    return () => window.clearInterval(timer)
+  }, [steps.length])
+
+  const progress = (active / (steps.length - 1)) * 100
+
+  return (
+    // @container: 아래 글자 크기를 타일 너비(cqi)에 맞춰 줄여 모든 텍스트가 한 줄에 들어가게 한다
+    <div className="@container w-full max-w-md">
+      <div className="relative">
+        {/* 진행선: 첫 점과 마지막 점의 가운데를 잇는다 */}
+        <div className="absolute top-1.5 right-[12.5%] left-[12.5%] h-0.5 rounded-full bg-white/25">
+          <div
+            className="h-full rounded-full bg-white transition-[width] duration-1000 ease-snap"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <ol className="relative grid grid-cols-4">
+          {steps.map((step, i) => (
+            <li key={step} className="flex flex-col items-center gap-2.5">
+              <span
+                className={`size-3.5 rounded-full transition duration-700 ease-snap ${
+                  i <= active ? 'bg-white' : 'bg-accent ring-2 ring-white/40'
+                } ${i === active ? 'scale-125 ring-4 ring-white/30' : ''}`}
+              />
+              <span
+                className={`text-[min(0.8125rem,3cqi)] font-semibold whitespace-nowrap transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-55'}`}
+              >
+                {step}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="mt-6 flex items-baseline justify-center gap-2 whitespace-nowrap">
+        <span className="font-mono text-[min(0.75rem,3cqi)] text-white/60">
+          0{active + 1} / 0{steps.length}
+        </span>
+        <span key={active} className="animate-fade-up text-[min(1rem,3.7cqi)] font-bold">
+          {profile.about.flow[active]}
+        </span>
+      </p>
+    </div>
+  )
+}
+
 const CHIP_TILT = ['-rotate-4', 'rotate-3', '-rotate-2', 'rotate-5', '-rotate-3', 'rotate-2']
 
 function Preview({ section }: { section: Exclude<SectionId, 'intro'> }) {
   switch (section) {
     case 'about':
-      return (
-        <ol className="flex flex-wrap justify-center gap-1.5 text-sm font-semibold">
-          {profile.about.flowShort.map((step, i) => (
-            <li key={step} className="rounded-full bg-white/15 px-2.5 py-1.5">
-              {i > 0 && <span className="mr-1.5 opacity-70">→</span>}
-              {step}
-            </li>
-          ))}
-        </ol>
-      )
+      return <AboutPreview />
     case 'skills':
       return (
         <ul className="flex max-w-80 flex-wrap justify-center gap-2">
