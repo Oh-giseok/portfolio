@@ -1,0 +1,24 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# Node (frontend/.gitignore에도 있음)
+node_modules/
+dist/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# 개인 설정
+.claude/settings.local.json
+
+*.log
+.DS_Store
+
+# 개인 실행 설정 (로컬 경로 포함)
+.claude/launch.json
