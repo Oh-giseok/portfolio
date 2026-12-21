@@ -32,9 +32,12 @@ export function SectionPanel({ section, project, onOpenProject, onClose, surface
       <button
         type="button"
         onClick={onClose}
-        className="fixed top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-4 py-2.5 text-sm font-bold text-ink shadow-lg shadow-ink/10 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+        className="group fixed top-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-surface/90 px-4 py-2.5 text-sm font-bold text-ink shadow-lg shadow-ink/10 ring-1 ring-line transition duration-200 ease-snap hover:-translate-y-0.5 hover:bg-surface hover:shadow-xl hover:shadow-ink/15 hover:ring-accent/40 active:translate-y-0 active:scale-95 active:shadow-md focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
       >
-        <span aria-hidden="true">←</span> 목록으로
+        <span aria-hidden="true" className="transition-transform duration-200 ease-snap group-hover:-translate-x-1">
+          ←
+        </span>{' '}
+        목록으로
       </button>
 
       <div className={`relative animate-content-in ${isIntro ? '' : 'mx-auto max-w-5xl px-5 pt-20 pb-32 sm:px-10 lg:pt-28'}`}>
