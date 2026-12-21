@@ -40,7 +40,7 @@
 
 ## 4. 디자인
 
-- 방향은 [결정 목록](docs/decisions.md) D-03(D 구조 + A 톤)을 따른다. 토큰은 `frontend/src/index.css`의 `@theme`에 있다.
+- 방향은 [결정 목록](docs/decisions.md) D-03(D 구조 + "하늘 + 종이 질감" 톤)을 따른다. 토큰은 `frontend/src/index.css`의 `@theme`에 있다.
 - 모바일 우선 반응형으로 만든다. 360px 폭에서 레이아웃이 깨지지 않아야 한다.
 - 색·간격·글꼴은 Tailwind 설정(theme)의 토큰을 사용하고 임의 값(`text-[#123456]` 등) 남발을 피한다.
 - 접근성: 의미에 맞는 HTML 태그, 이미지 `alt`, 키보드 이동, 충분한 명도 대비를 지킨다.

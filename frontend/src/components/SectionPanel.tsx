@@ -27,7 +27,7 @@ export function SectionPanel({ section, project, onOpenProject, onClose, surface
 
   return (
     <section aria-labelledby={`heading-${section}`} className={`relative min-h-screen ${tone.text}`}>
-      <div ref={surfaceRef} aria-hidden="true" className={`fixed inset-0 ${isIntro ? 'bg-dots' : tone.surface}`} />
+      <div ref={surfaceRef} aria-hidden="true" className={`fixed inset-0 ${isIntro ? 'bg-canvas' : tone.surface}`} />
 
       <button
         type="button"
