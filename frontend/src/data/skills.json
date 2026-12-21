@@ -1,0 +1,73 @@
+{
+  "lead": "실무에서 매일 쓴 기술과, 과정에서 새로 배워 프로젝트에 쓴 기술을 나눠 적었습니다.",
+  "preview": [
+    "React",
+    "TypeScript",
+    "Vue.js",
+    "Sass",
+    "FastAPI",
+    "GA4 · GTM"
+  ],
+  "groups": [
+    {
+      "title": "실무 (약 7년)",
+      "items": [
+        "HTML",
+        "CSS",
+        "Sass",
+        "JavaScript",
+        "jQuery",
+        "Vue.js"
+      ]
+    },
+    {
+      "title": "웹 분석",
+      "items": [
+        "GA4",
+        "GTM"
+      ]
+    },
+    {
+      "title": "프론트엔드",
+      "items": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "MUI",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "title": "백엔드",
+      "items": [
+        "FastAPI",
+        "Flask",
+        "PostgreSQL",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "title": "AI·데이터",
+      "items": [
+        "OpenAI API",
+        "Streamlit",
+        "CatBoost"
+      ]
+    },
+    {
+      "title": "협업·도구",
+      "items": [
+        "Git",
+        "Sourcetree",
+        "Notion"
+      ]
+    },
+    {
+      "title": "AI 협업 개발",
+      "items": [
+        "하네스 엔지니어링 (AGENTS.md)",
+        "검증 명령 자동화"
+      ]
+    }
+  ]
+}

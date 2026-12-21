@@ -1,0 +1,65 @@
+{
+  "name": "오기석",
+  "nameEn": "OH GISEOK",
+  "role": "Frontend Developer",
+  "intro": {
+    "before": "약 7년 동안 화면을 만들어 온",
+    "highlight": "프론트엔드",
+    "after": "개발자",
+    "hint": "키워드로 저를 바꿔 보세요"
+  },
+  "about": {
+    "title": [
+      "퍼블리싱으로 시작해,",
+      "화면 뒤까지 다루는 개발자"
+    ],
+    "lead": "웹툰 플랫폼 피너툰과 이커머스 패션플러스에서 약 7년 동안 화면을 만들었습니다. 패션플러스에서는 Vue.js로 데이터 바인딩과 이벤트 처리까지 맡았고, 지금은 React와 백엔드·AI로 범위를 넓히고 있습니다.",
+    "flow": [
+      "마케팅·기획 요구 이해",
+      "이벤트·프로모션 구현",
+      "GA4로 성과 측정",
+      "프론트엔드·백엔드 개발"
+    ],
+    "flowShort": [
+      "요구 이해",
+      "구현",
+      "측정",
+      "개발"
+    ],
+    "ways": [
+      "버그는 증상보다 원인부터 찾습니다.",
+      "공통 마크업과 템플릿처럼 다시 쓰는 구조를 먼저 고민합니다.",
+      "디자인·개발·마케팅팀과 일정 안에서 화면을 맞춥니다."
+    ]
+  },
+  "contact": {
+    "title": "함께 만들 화면이 있다면",
+    "lead": "채용이나 협업 제안은 이메일이나 전화로 연락해 주세요.",
+    "items": [
+      {
+        "label": "이메일",
+        "value": "ogs4777@gmail.com",
+        "href": "mailto:ogs4777@gmail.com",
+        "status": ""
+      },
+      {
+        "label": "전화",
+        "value": "010-9706-4777",
+        "href": "tel:+821097064777",
+        "status": ""
+      },
+      {
+        "label": "GitHub",
+        "value": "github.com/Oh-giseok",
+        "href": "https://github.com/Oh-giseok",
+        "status": ""
+      },
+      {
+        "label": "이력서 PDF",
+        "value": "",
+        "href": "",
+        "status": "미구현"
+      }
+    ]
+  }
+}

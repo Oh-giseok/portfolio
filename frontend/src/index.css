@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+/*
+ * 디자인 토큰 (D-03: D 구조 + A 톤).
+ * 색·글꼴·움직임은 여기서만 정의하고, 컴포넌트에서는 토큰 이름의 유틸리티(bg-page, text-ink 등)를 쓴다.
+ * 타일 색 구성은 아직 정하지 않았다(docs/decisions.md D-03 남은 결정). 지금 값은 임시안이다.
+ */
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', 'D2Coding', Consolas, monospace;
+
+  --color-page: #eceef2;
+  --color-dot: #c6cad3;
+  --color-surface: #ffffff;
+  --color-line: #dde0e6;
+  --color-ink: #14161a;
+  --color-muted: #6a6e77;
+  --color-subtle: #9a9ea7;
+  --color-placeholder: #b4b8c1;
+  --color-accent: #2f5bea;
+  --color-accent-strong: #1f4fd8;
+
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.2);
+
+  --animate-content-in: content-in 0.45s 0.15s var(--ease-snap) both;
+  --animate-swap-in: swap-in 0.35s var(--ease-snap);
+  --animate-fade-up: fade-up 0.4s ease;
+
+  @keyframes content-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes swap-in {
+    from { opacity: 0; transform: translateY(40%); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* 샘플 A의 점 격자 배경 */
+@utility bg-dots {
+  background-color: var(--color-page);
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@layer base {
+  html { word-break: keep-all; }
+  body {
+    @apply bg-dots font-sans text-ink antialiased;
+  }
+}
+
+/* 타일 → 펼친 화면 확장 전환 (View Transitions API). 이름은 src/lib/viewTransition.ts와 같다. */
+::view-transition-group(section-surface) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-snap);
+}
+::view-transition-old(section-surface),
+::view-transition-new(section-surface) {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
