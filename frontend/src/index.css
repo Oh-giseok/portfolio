@@ -26,6 +26,9 @@
   --animate-content-in: content-in 0.45s 0.15s var(--ease-snap) both;
   --animate-swap-in: swap-in 0.35s var(--ease-snap);
   --animate-fade-up: fade-up 0.4s ease;
+  /* backwards: 끝난 뒤에는 남지 않게 해서 끌기(transform)와 부딪치지 않는다 */
+  --animate-pill-in: pill-in 0.6s var(--ease-spring) backwards;
+  --animate-float: float 4s ease-in-out infinite alternate;
 
   @keyframes content-in {
     from { opacity: 0; transform: translateY(16px); }
@@ -34,6 +37,15 @@
   @keyframes swap-in {
     from { opacity: 0; transform: translateY(40%); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes pill-in {
+    from { opacity: 0; translate: 0 -32px; scale: 0.8; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+  /* 키워드가 둥둥 떠 있는 움직임. 폭과 방향은 요소의 --float-x, --float-y로 정한다 */
+  @keyframes float {
+    from { translate: 0 0; }
+    to { translate: var(--float-x, 0px) var(--float-y, -8px); }
   }
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(6px); }

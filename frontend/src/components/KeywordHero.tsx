@@ -41,8 +41,14 @@ export function KeywordHero() {
 
   return (
     <div className="relative flex min-h-screen flex-col justify-center gap-10 overflow-hidden p-6 pt-20 pb-24 sm:p-12 lg:p-18">
-      <div className="relative z-10 max-w-3xl lg:max-w-[54%]">
-        <p className="mb-5 font-mono text-sm text-accent">Frontend Developer — React · TypeScript · Tailwind CSS · FastAPI</p>
+      <div className="relative z-10 max-w-3xl xl:max-w-[54%]">
+        {/* 고른 키워드에 쓰인 기술 */}
+        <p className="mb-5 min-h-[1.5em] font-mono text-sm text-accent">
+          Frontend Developer —{' '}
+          <span key={swapCount} className="inline-block animate-fade-up">
+            {selected.skills.join(' · ')}
+          </span>
+        </p>
         <p className="flex flex-wrap items-center gap-x-[0.28em] gap-y-[0.15em] text-4xl leading-tight font-semibold tracking-tight text-subtle sm:text-5xl lg:text-6xl">
           <span>저는</span>
           <button
@@ -86,14 +92,28 @@ export function KeywordHero() {
         <p className="mt-7 font-mono text-xs text-subtle">키워드를 끌어 칸에 놓거나 눌러 보세요 · 칸을 누르면 처음으로</p>
       </div>
 
-      <ul aria-label="키워드" className="relative z-20 flex flex-wrap gap-3 lg:absolute lg:top-[10%] lg:right-[3%] lg:bottom-[10%] lg:block lg:w-[42%]">
-        {keywords.map((k) => (
+      <ul aria-label="키워드" className="relative z-20 flex flex-wrap gap-3 xl:absolute xl:top-[10%] xl:right-[3%] xl:bottom-[10%] xl:block xl:w-[42%]">
+        {keywords.map((k, i) => (
           <li
             key={k.id}
-            className="lg:absolute lg:top-(--y) lg:left-(--x) has-[.is-dragging]:z-10"
-            style={{ '--x': `${k.x}%`, '--y': `${k.y}%` } as CSSProperties}
+            className="animate-pill-in xl:absolute xl:top-(--y) xl:left-(--x) has-[.is-dragging]:z-10"
+            // 하나씩 차례로 떨어지듯 나타난다
+            style={{ '--x': `${k.x}%`, '--y': `${k.y}%`, animationDelay: `${200 + i * 45}ms` } as CSSProperties}
           >
-            <KeywordPill keyword={k} used={k.id === selectedId} slotRef={slotRef} onSelect={select} onOver={setIsOver} />
+            {/* 둥둥 떠 있는 움직임. 키워드마다 속도·방향·시작 시점을 달리해 함께 움직이지 않게 한다. 끄는 동안은 멈춘다. */}
+            <div
+              className="animate-float has-[.is-dragging]:[animation-play-state:paused]"
+              style={
+                {
+                  animationDuration: `${3.6 + (i % 5) * 0.55}s`,
+                  animationDelay: `-${(i * 0.83) % 4}s`,
+                  '--float-x': `${((i % 3) - 1) * 6}px`,
+                  '--float-y': `${-(12 + (i % 4) * 3)}px`,
+                } as CSSProperties
+              }
+            >
+              <KeywordPill keyword={k} used={k.id === selectedId} slotRef={slotRef} onSelect={select} onOver={setIsOver} />
+            </div>
           </li>
         ))}
       </ul>
@@ -110,6 +130,13 @@ type PillProps = {
 }
 
 type DragState = { x: number; y: number; dx: number; dy: number; moved: boolean }
+
+/** 키워드 크기. 위치(x, y)는 이 크기를 기준으로 겹치지 않게 정했다. */
+const PILL_SIZE: Record<string, string> = {
+  sm: 'px-4 py-2.5 text-sm font-medium',
+  md: 'px-5.5 py-3.5 text-base font-semibold',
+  lg: 'px-6.5 py-4 text-lg font-bold',
+}
 
 const DRAG_THRESHOLD = 5
 const DROP_PADDING = 24
@@ -138,31 +165,17 @@ function KeywordPill({ keyword, used, slotRef, onSelect, onOver }: PillProps) {
     onOver(false)
     setDragging(false)
 
-    if (hit) {
-      // 칸 위에서 작아지며 사라진 뒤, 원래 자리(빈 자리 표시)로 돌아간다
-      el.style.transform = `translate(${d.dx}px, ${d.dy}px) scale(0.3)`
-      el.style.opacity = '0'
-      onSelect(keyword.id)
-      setTimeout(() => {
-        el.style.transition = 'none'
-        el.style.transform = ''
-        el.style.rotate = ''
-        el.style.opacity = ''
-        void el.offsetWidth
-        el.style.transition = ''
-      }, 300)
-    } else {
-      el.style.transform = '' // transition으로 제자리 복귀
-      el.style.rotate = ''
-    }
+    // 칸에 놓았든 아니든 키워드는 원래 자리로 돌아간다(transition). 고른 키워드는 강조색으로 남는다.
+    if (hit) onSelect(keyword.id)
+    el.style.transform = ''
+    el.style.rotate = ''
   }
 
   return (
     <button
       ref={ref}
       type="button"
-      tabIndex={used ? -1 : 0}
-      aria-disabled={used || undefined}
+      aria-pressed={used}
       onPointerDown={(e) => {
         if (e.button !== 0) return
         suppressClick.current = false
@@ -196,12 +209,13 @@ function KeywordPill({ keyword, used, slotRef, onSelect, onOver }: PillProps) {
       }}
       style={{ rotate: `${keyword.r}deg` }}
       className={[
-        'touch-none rounded-full px-5.5 py-3.5 text-base font-semibold whitespace-nowrap select-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink',
+        'touch-none rounded-full whitespace-nowrap select-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink',
+        PILL_SIZE[keyword.size ?? 'md'] ?? PILL_SIZE.md,
         dragging
           ? 'is-dragging cursor-grabbing bg-surface text-ink shadow-xl shadow-ink/20 transition-none'
           : 'cursor-grab transition duration-450 ease-spring',
         used
-          ? 'pointer-events-none bg-transparent text-transparent outline-[1.5px] outline-placeholder outline-dashed'
+          ? 'bg-accent-strong text-white shadow-md shadow-accent/25'
           : 'bg-surface text-ink shadow-md shadow-ink/10 hover:shadow-lg hover:shadow-ink/15',
       ].join(' ')}
     >

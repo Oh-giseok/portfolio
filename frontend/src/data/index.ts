@@ -52,6 +52,10 @@ export type Keyword = {
   y: number
   /** 기울기(deg) */
   r: number
+  /** 이 키워드에 쓰인 기술. 히어로 맨 위 줄에 보인다 */
+  skills: string[]
+  /** 크기: sm | md | lg. 없으면 md */
+  size?: string
 }
 
 export const profile: Profile = profileJson
