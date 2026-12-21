@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react'
 import { profile } from '../../data'
 import { Lead, PanelHeading, SubHeading, type PanelProps } from '../PanelParts'
+
+/** 차례로 떠오르게 할 때 쓰는 지연(ms). 패널이 열리는 움직임(content-in)이 끝난 뒤 시작한다 */
+const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` })
 
 export function AboutPanel(props: PanelProps) {
   const { about } = profile
@@ -12,20 +16,78 @@ export function AboutPanel(props: PanelProps) {
       </PanelHeading>
       <Lead>{about.lead}</Lead>
 
-      <SubHeading>일하는 범위</SubHeading>
-      <ol className="mt-4 flex flex-wrap gap-1.5 text-sm font-semibold sm:text-base">
-        {about.flow.map((step, i) => (
-          <li key={step} className="rounded-full bg-white/15 px-3 py-1.5">
-            {i > 0 && <span className="mr-1.5 opacity-70" aria-hidden="true">→</span>}
-            {step}
-          </li>
+      {/* 좁은 화면에서는 한 줄 가로 배치(숫자 왼쪽, 설명 오른쪽)로 설명이 줄바꿈되지 않게 한다 */}
+      <dl className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {about.highlights.map((item, i) => (
+          <div
+            key={item.label}
+            className="flex flex-row-reverse items-center justify-end gap-4 rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/20 animate-rise sm:flex-col-reverse sm:items-start sm:gap-1 sm:p-5"
+            style={delay(300 + i * 90)}
+          >
+            <dt className="text-sm leading-snug opacity-80">{item.label}</dt>
+            <dd className="w-24 shrink-0 text-3xl font-extrabold tracking-tight sm:w-auto sm:text-4xl">{item.value}</dd>
+          </div>
         ))}
+      </dl>
+
+      <SubHeading>걸어온 흐름</SubHeading>
+      <ol className="relative mt-6">
+        {/* 단계를 잇는 세로 진행선 */}
+        <span
+          aria-hidden="true"
+          className="absolute top-4 bottom-4 left-4 w-0.5 origin-top -translate-x-1/2 rounded-full bg-white/35 animate-draw-down"
+          style={delay(650)}
+        />
+        {about.flow.map((step, i) => {
+          const last = i === about.flow.length - 1
+          return (
+            <li
+              key={step}
+              className="relative flex gap-4 pb-7 animate-rise last:pb-0 sm:gap-5"
+              style={delay(700 + i * 220)}
+            >
+              <span
+                aria-hidden="true"
+                className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
+                  last ? 'bg-white text-accent-strong ring-4 ring-white/30' : 'bg-accent-strong ring-2 ring-white/60'
+                }`}
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0 pt-0.5">
+                <p className="text-lg font-bold tracking-tight sm:text-xl">
+                  {about.flowShort[i]}
+                  {last && (
+                    <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 align-middle text-xs font-semibold">
+                      지금
+                    </span>
+                  )}
+                </p>
+                <p className="mt-1 leading-relaxed opacity-85">{step}</p>
+              </div>
+            </li>
+          )
+        })}
       </ol>
 
       <SubHeading>일하는 방식</SubHeading>
-      <ul className="mt-3 list-disc pl-5 leading-loose">
-        {about.ways.map((way) => (
-          <li key={way}>{way}</li>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        {about.ways.map((way, i) => (
+          <li
+            key={way.title}
+            className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 transition duration-200 ease-snap animate-rise hover:-translate-y-1 hover:bg-white/15 sm:p-6"
+            style={delay(1500 + i * 120)}
+          >
+            <span className="text-sm font-bold opacity-60" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 className="mt-2 text-lg font-bold tracking-tight">{way.title}</h3>
+            <p className="mt-2 leading-relaxed opacity-90">{way.desc}</p>
+            <p className="mt-auto pt-4 text-sm font-semibold opacity-70">
+              <span className="sr-only">근거: </span>
+              {way.proof}
+            </p>
+          </li>
         ))}
       </ul>
     </>
