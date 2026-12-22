@@ -55,6 +55,13 @@ ABOUT의 "걸어온 흐름" (About 흐름에서는 회사 이름 대신 업종�
 ### 기업맞춤형 AI+X 융복합 인재 양성 과정 · 5개월
 
 - 팀 프로젝트 3개: Eatlog, Story, GEM ([기여 정리](team-projects.md))
+- 과목별 실습 (출처: 로컬 실습 폴더 `D:\ogs`의 과목별 폴더, 2026-12-21 정리. 실습 코드라 프로젝트 경험과 구분해 "과정 실습"으로 표시)
+  - 웹 기초: HTML·CSS 레이아웃, JavaScript(ES6), Fetch API·async/await
+  - React: 블로그·쇼핑몰 실습(React Router, Redux Toolkit, axios, styled-components)
+  - 백엔드: Flask·FastAPI 게시판(pybo), SQLAlchemy·Alembic, Jinja2, SQLite
+  - 데이터: pandas, Matplotlib·Seaborn·Folium, BeautifulSoup·Selenium 크롤링
+  - 머신러닝·딥러닝: scikit-learn, XGBoost, LightGBM, TensorFlow·Keras CNN, OpenCV, YOLO, Streamlit 서빙
+  - 자연어·LLM: Hugging Face Transformers, OpenAI API, LangChain, LangGraph, 도구 호출(Tavily), Pinecone 벡터 검색, MongoDB 대화 기록
 - 개인 프로젝트: 이 포트폴리오 사이트와 "저에 대해 물어보세요" 챗봇
 
 ---
