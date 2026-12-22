@@ -328,7 +328,7 @@
   "Git": {
     "file": "AGENTS.md",
     "lang": "md",
-    "caption": "커밋 메시지 형식과 한 커밋에 한 목적 규칙. 이 포트폴리오의 커밋은 모두 이 규칙을 따른다",
+    "caption": "커밋 메시지 형식과 한 커밋에 한 목적 규칙. 포트폴리오의 커밋은 모두 이 규칙을 따른다",
     "code": "## 7. 커밋\n\n- 형식: `type: 요약` (예: `feat: 프로젝트 카드 추가`, `fix: 모바일 메뉴 겹침 수정`)\n- type: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`\n- 한 커밋에는 하나의 목적만 담는다."
   },
   "Sass": {
@@ -358,5 +358,11 @@
     "caption": "회사 코드는 공개할 수 없어, 실무에서 한 방식을 간단히 다시 쓴 예시입니다. dataLayer 이벤트를 GA4 이벤트로 보내는 태그 구성과 확인 순서를 정리한 것입니다.",
     "code": "// GTM 맞춤 이벤트 트리거: promo_click\n// GA4 이벤트 태그\n{\n  \"tag\": \"GA4 이벤트\",\n  \"event_name\": \"promo_click\",\n  \"parameters\": {\n    \"promo_name\": \"{{DLV - promo_name}}\"\n  },\n  \"trigger\": \"맞춤 이벤트 = promo_click\"\n}\n// 확인: GTM 미리보기 모드 → GA4 DebugView에서 이벤트와 매개변수 수집 확인",
     "example": true
+  },
+  "웹 접근성": {
+    "file": "frontend/src/components/panels/SkillsPanel.tsx",
+    "lang": "tsx",
+    "caption": "이 모달 자체의 코드. 브라우저 기본 <dialog>에 제목을 연결하고, Esc는 모달만 닫고 배경을 누르면 닫히게 했다",
+    "code": "    <dialog\n      ref={dialogRef}\n      aria-labelledby=\"skill-dialog-title\"\n      onClose={onClosed}\n      // Esc는 모달만 닫고, 섹션을 닫는 전역 Esc 처리까지 올라가지 않게 한다\n      onKeyDown={(e) => e.key === 'Escape' && e.stopPropagation()}\n      // 바깥(배경)을 누르면 닫는다\n      onClick={(e) => e.target === e.currentTarget && close()}"
   }
 }

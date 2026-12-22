@@ -1,5 +1,6 @@
 import { useRef, useState, type RefObject } from 'react'
 import { codeSamples, skills, type CodeSample } from '../../data'
+import { skillLogos, skillShots } from '../../data/skillShots'
 import { Lead, PanelHeading, type PanelProps } from '../PanelParts'
 
 type Work = { what: string; where: string }
@@ -10,6 +11,13 @@ const dedent = (code: string) => {
   const lines = code.split('\n')
   const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length))
   return lines.map((l) => l.slice(indent)).join('\n')
+}
+
+/** 같은 곳(where)에서 한 작업은 카드 하나로 묶는다. 처음 나온 순서를 지킨다 */
+const groupByPlace = (works: Work[]) => {
+  const places = new Map<string, string[]>()
+  for (const { where, what } of works) places.set(where, [...(places.get(where) ?? []), what])
+  return [...places].map(([where, whats]) => ({ where, whats }))
 }
 
 const ALL = -1
@@ -122,6 +130,8 @@ function SkillDialog({
   const works = opened ? (details[opened.item] ?? []) : []
   const group = opened ? skills.groups[opened.group] : null
   const sample = opened ? codeSamples[opened.item] : undefined
+  const shot = opened ? skillShots[opened.item] : undefined
+  const logo = opened ? skillLogos[opened.item] : undefined
 
   return (
     <dialog
@@ -139,7 +149,12 @@ function SkillDialog({
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-bold text-accent">{group.title}</p>
-              <h2 id="skill-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">
+              <h2 id="skill-dialog-title" className="mt-1 flex items-center gap-3 text-3xl font-extrabold tracking-tight">
+                {logo && (
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-page">
+                    <img src={logo} alt="" width={24} height={24} className="size-6" />
+                  </span>
+                )}
                 {opened.item}
               </h2>
             </div>
@@ -155,10 +170,18 @@ function SkillDialog({
 
           {works.length > 0 ? (
             <ul className="mt-6 grid gap-3">
-              {works.map((work) => (
-                <li key={work.what + work.where} className="rounded-2xl bg-page p-4">
-                  <p className="text-xs font-bold text-muted">{work.where}</p>
-                  <p className="mt-1 leading-relaxed font-semibold">{work.what}</p>
+              {groupByPlace(works).map(({ where, whats }) => (
+                <li key={where} className="rounded-2xl bg-page p-4">
+                  <p className="text-xs font-bold text-muted">{where}</p>
+                  {whats.length === 1 ? (
+                    <p className="mt-1 leading-relaxed font-semibold">{whats[0]}</p>
+                  ) : (
+                    <ul className="mt-1.5 grid list-disc gap-1.5 pl-5 leading-relaxed font-semibold marker:text-subtle">
+                      {whats.map((what) => (
+                        <li key={what}>{what}</li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
@@ -170,6 +193,19 @@ function SkillDialog({
           )}
 
           {sample && <CodeWindow sample={sample} />}
+          {shot && (
+            <figure className="mt-6">
+              <img
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                alt={shot.alt}
+                loading="lazy"
+                className="h-auto w-full rounded-2xl shadow-lg ring-1 ring-line"
+              />
+              <figcaption className="mt-2 text-sm leading-relaxed text-muted">{shot.caption}</figcaption>
+            </figure>
+          )}
         </div>
       )}
     </dialog>
