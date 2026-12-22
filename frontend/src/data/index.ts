@@ -1,5 +1,6 @@
 // 포트폴리오 본문 데이터. 백엔드 없이 정적으로 표시한다(AGENTS.md 1장).
 // 원자료는 docs/career.md, docs/team-projects.md 이다. 내용을 바꿀 때는 원자료와 함께 고친다.
+import codeSamplesJson from './codeSamples.json'
 import experienceJson from './experience.json'
 import keywordsJson from './keywords.json'
 import profileJson from './profile.json'
@@ -67,3 +68,13 @@ export const findProject = (slug: string): Project | undefined =>
 export const skills: Skills = skillsJson
 export const defaultKeyword: Omit<Keyword, 'x' | 'y' | 'r'> = keywordsJson.default
 export const keywords: Keyword[] = keywordsJson.keywords
+
+/**
+ * 기술 모달에 보여 줄 실제 코드 발췌.
+ * url이 없으면 이 레포의 파일이고, 원본과 같은지는 codeSamples.test.ts가 확인한다.
+ * url이 있으면 공개 팀 프로젝트 레포의 특정 커밋(permalink)이라 내용이 바뀌지 않는다. 본인이 작성한 줄만 골랐다.
+ * local이면 레포에 없는 교육 과정 실습 파일(로컬 보관)에서 옮긴 것이다.
+ * example이면 공개할 수 없는 회사 실무를 설명하려고 새로 쓴 예시 코드다. 화면에 '예시 코드'로 표시한다.
+ */
+export type CodeSample = { file: string; lang: string; caption: string; code: string; project?: string; url?: string; local?: boolean; example?: boolean }
+export const codeSamples: Record<string, CodeSample> = codeSamplesJson

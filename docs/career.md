@@ -64,7 +64,7 @@ ABOUT의 "걸어온 흐름" (About 흐름에서는 회사 이름 대신 업종�
 | 구분 | 기술 | 근거 |
 |---|---|---|
 | 실무 (약 7년) | HTML, CSS, Sass, JavaScript, jQuery, Vue.js | 두 회사 실무 |
-| 협업·도구 | Git, Sourcetree, Notion | 실무, 팀 프로젝트 |
+| 협업·도구 | Git, Sourcetree, Jira, Confluence, Notion | Jira·Confluence는 피너툰, Notion은 패션플러스, Git은 실무·팀 프로젝트 |
 | AI 협업 개발 | 하네스 엔지니어링(AI 코딩 에이전트 작업 규칙 설계), 검증 명령 자동화 | 이 포트폴리오 레포의 `AGENTS.md` |
 | 웹 분석 | GA4, GTM (이벤트 설정) | 패션플러스 |
 | 프론트엔드 | React, TypeScript, Vite, MUI, Tailwind CSS | Eatlog, 이 사이트 |

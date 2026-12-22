@@ -1,0 +1,362 @@
+{
+  "HTML": {
+    "file": "frontend/index.html",
+    "lang": "html",
+    "caption": "링크를 공유할 때 보이는 미리보기 메타 태그",
+    "code": "    <!-- 링크 공유 미리보기. og:url과 og:image는 배포 주소(docs/decisions.md D-02)를 정한 뒤 넣는다. -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:locale\" content=\"ko_KR\" />\n    <meta property=\"og:title\" content=\"오기석 · 프론트엔드 개발자\" />\n    <meta property=\"og:description\" content=\"약 7년 동안 화면을 만들어 온 프론트엔드 개발자 오기석의 포트폴리오\" />\n    <meta name=\"twitter:card\" content=\"summary\" />"
+  },
+  "CSS": {
+    "file": "frontend/src/index.css",
+    "lang": "css",
+    "caption": "같은 목록을 두 번 이어 붙여 끊김 없이 흐르는 기술 줄",
+    "code": "  /* 같은 목록을 두 번 이어 붙여 절반만큼 옮기면 끊김 없이 반복된다 */\n  @keyframes marquee {\n    from { translate: 0 0; }\n    to { translate: -50% 0; }\n  }"
+  },
+  "TypeScript": {
+    "file": "frontend/src/lib/routes.ts",
+    "lang": "ts",
+    "caption": "라우터 라이브러리 없이 주소를 읽는 함수와 타입 가드",
+    "code": "const isSectionId = (value: string): value is SectionId =>\n  (SECTION_IDS as readonly string[]).includes(value)\n\nconst SLUG = /^[a-z0-9-]+$/\n\n/** 주소를 읽는다. 모르는 섹션이면 격자, 형식이 맞지 않는 프로젝트 주소면 목록으로 본다. */\nexport function parsePath(pathname: string): Route {\n  const [first = '', second = ''] = pathname.replace(/^\\/+|\\/+$/g, '').split('/')\n  if (!isSectionId(first)) return { section: null, project: null }\n  const project = first === 'portfolio' && SLUG.test(second) ? second : null\n  return { section: first, project }\n}"
+  },
+  "React": {
+    "file": "frontend/src/App.tsx",
+    "lang": "tsx",
+    "caption": "flushSync로 화면을 동기적으로 바꿔, View Transitions 전환 안에서 바뀐 화면을 그린다",
+    "code": "  // 주소가 이미 바뀐 상태에서 화면을 맞춘다. 격자 ↔ 섹션은 확장 전환, 그 밖에는 바로 바꾼다.\n  const show = useCallback((next: Route) => {\n    const prev = routeRef.current\n    if (prev.section === next.section && prev.project === next.project) return\n\n    const apply = () => {\n      flushSync(() => setRoute(next))\n      routeRef.current = next\n      window.scrollTo(0, next.section ? 0 : gridScrollY.current)\n    }"
+  },
+  "Tailwind CSS": {
+    "file": "frontend/src/index.css",
+    "lang": "css",
+    "caption": "색은 @theme 토큰으로만 정의하고 컴포넌트는 토큰 이름을 쓴다",
+    "code": "@theme {\n  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;\n  --font-mono: ui-monospace, 'JetBrains Mono', 'D2Coding', Consolas, monospace;\n\n  --color-page: #eef2f8;\n  --color-sky-top: #fbfcfe;\n  --color-sky-bottom: #dbe6f6;\n  --color-surface: #ffffff;\n  --color-line: #dde0e6;\n  --color-ink: #14161a;\n  --color-muted: #646a75;\n  --color-subtle: #959ba6;\n  --color-placeholder: #b4b8c1;\n  --color-accent: #2f5bea;\n  --color-accent-strong: #1f4fd8;"
+  },
+  "Vite": {
+    "file": "frontend/vite.config.ts",
+    "lang": "ts",
+    "caption": "반복되던 Vitest 캐시 오류를 원인과 함께 기록하고 설정으로 막았다",
+    "code": "export default defineConfig({\n  plugins: [react(), tailwindcss()],\n  test: {\n    // 파일 시스템 모듈 캐시가 소스 수정 뒤 꼬여 모든 테스트가 \"no tests\"로 실패하는 일이 반복되어 끈다.\n    // (Vitest 5.1.2, 오류: Cannot read properties of undefined (reading 'config'))\n    fsModuleCache: false,\n  },\n})"
+  },
+  "FastAPI": {
+    "file": "backend/app/main.py",
+    "lang": "py",
+    "caption": "CORS는 허용한 주소만 받고, 상태 확인 엔드포인트를 둔다",
+    "code": "def create_app() -> FastAPI:\n    app = FastAPI(title=\"Portfolio API\", docs_url=\"/docs\", redoc_url=None)\n    app.add_middleware(\n        CORSMiddleware,\n        allow_origins=allowed_origins(),\n        allow_methods=[\"GET\", \"POST\"],\n        allow_headers=[\"Content-Type\"],\n    )\n\n    @app.get(\"/health\")\n    def health() -> dict[str, str]:\n        return {\"status\": \"ok\"}\n\n    return app"
+  },
+  "하네스 엔지니어링 (AGENTS.md)": {
+    "file": "AGENTS.md",
+    "lang": "md",
+    "caption": "사람과 AI 에이전트가 함께 따르는 작업 원칙",
+    "code": "## 2. 작업 원칙\n\n1. 작업 전 이 문서와 관련 `docs/` 문서를 읽는다.\n2. 요청 범위만 변경한다. 관련 없는 리팩터링, 의존성 추가, 구조 변경은 먼저 제안한다.\n3. 화면 틀만 만들고 동작하지 않는 기능은 `미구현`으로 표시한다.\n4. 실제로 실행한 명령과 그 결과만 보고한다. 실행하지 않은 검증을 통과했다고 쓰지 않는다.\n5. 변경을 마치면 아래 검증 명령 중 해당하는 것을 실행한다."
+  },
+  "검증 명령 자동화": {
+    "file": "AGENTS.md",
+    "lang": "md",
+    "caption": "변경 뒤 실행할 검증 명령을 규칙으로 정해 둔다",
+    "code": "| 목적 | 프론트 (`frontend/`) | 백엔드 (`backend/`) |\n|---|---|---|\n| 의존성 설치 | `npm install` | `uv sync` |\n| 개발 서버 | `npm run dev` (localhost:5173) | `uv run uvicorn app.main:app --reload` (localhost:8000) |\n| 린트 | `npm run lint` (oxlint) | `uv run ruff check .` |\n| 포맷 검사 | — | `uv run ruff format --check .` |\n| 타입 검사 | `npm run typecheck` | — |\n| 테스트 | `npm test` (Vitest) | `uv run pytest` |\n| 빌드 | `npm run build` | — |"
+  },
+  "PostgreSQL": {
+    "file": "apps/api/src/eatlog_api/domains/store_waitlist_calls.py",
+    "lang": "py",
+    "caption": "처음 입장한 고객도 매장 고객으로 연결. 동시에 처리되어도 중복이 생기지 않게 행을 잠근다(FOR UPDATE)",
+    "code": "def admitted_account_customer(conn, store_id: UUID, account_id: UUID) -> dict:\n    \"\"\"Reuse or create the store customer for a signed-in waitlist requester.\"\"\"\n    requester = conn.execute(\n        \"SELECT id,display_name FROM accounts WHERE id=%s AND status='active' FOR SHARE\",\n        (account_id,),\n    ).fetchone()\n    if requester is None:\n        raise conflict(\"WAITLIST_CUSTOMER_IDENTITY_CONFLICT\")\n    customer = conn.execute(\n        \"\"\"SELECT id,current_account_id,status FROM store_customers\n           WHERE store_id=%s AND current_account_id=%s FOR UPDATE\"\"\",\n        (store_id, account_id),\n    ).fetchone()\n    if customer is not None:\n        if customer[\"status\"] != \"active\":\n            raise conflict(\"WAITLIST_CUSTOMER_IDENTITY_CONFLICT\")\n        return customer\n    customer = {\"id\": uuid4(), \"current_account_id\": account_id}\n    conn.execute(\n        \"\"\"INSERT INTO store_customers(id,store_id,current_account_id,display_name,status)\n           VALUES (%s,%s,%s,%s,'active')\"\"\",\n        (customer[\"id\"], store_id, account_id, requester[\"display_name\"]),\n    )\n    return customer",
+    "project": "Eatlog(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/Eatlog/blob/843236bcf0509762cab06352379b126acf7889f2/apps/api/src/eatlog_api/domains/store_waitlist_calls.py#L464-L487"
+  },
+  "OpenAI API": {
+    "file": "apps/api/src/eatlog_api/domains/ai/market_comparison.py",
+    "lang": "py",
+    "caption": "LLM이 고른 메뉴 이름을 사용자 메시지와 대조해 검증. \\b 대신 한글 조사(은·는·이·가…)를 허용하는 패턴을 쓴다",
+    "code": "def _price_subject(message, product, vocabulary):\n    \"\"\"사용자 메시지에 그대로 있는 가격 비교 대상 하나만 고른다. 없거나 여럿이면 None.\"\"\"\n    from .external_search import MENU_TERMS\n    public = evidence.public_request(message)\n    if product and re.search(r\"(?<!\\w)\"+re.escape(product)+r\"(?=[은는이가을를의]?(?:\\W|$))\", public):\n        return product",
+    "project": "Eatlog(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/Eatlog/blob/843236bcf0509762cab06352379b126acf7889f2/apps/api/src/eatlog_api/domains/ai/market_comparison.py#L95-L100"
+  },
+  "Flask": {
+    "file": "story/media_storage.py",
+    "lang": "py",
+    "caption": "배포(Render)에서는 Supabase 키가 없으면 바로 실패시키고, 로컬에서는 파일 시스템에 저장하도록 나눈다",
+    "code": "def _storage_settings():\n    project_url = os.environ.get('SUPABASE_URL')\n    secret_key = os.environ.get('SUPABASE_SECRET_KEY') or os.environ.get('SUPABASE_SERVICE_ROLE_KEY')\n    if project_url and secret_key:\n        return project_url.rstrip('/'), secret_key, os.environ.get('SUPABASE_STORAGE_BUCKET', 'story-media')\n    if project_url or secret_key or os.environ.get('RENDER'):\n        raise RuntimeError('Set SUPABASE_URL and SUPABASE_SECRET_KEY for persistent uploads.')\n    return None\n\n\ndef upload_media(file_storage, folder, resource_type='image'):\n    \"\"\"Upload an asset and return a compact DB reference or local static URL.\"\"\"\n    original_name = getattr(file_storage, 'filename', None) or getattr(file_storage, 'name', None) or 'upload'\n    settings = _storage_settings()\n\n    if settings:\n        base_url, service_key, bucket = settings\n        extension = os.path.splitext(original_name)[1].lower()\n        if not extension[1:].isalnum() or len(extension) > 11:\n            extension = ''\n        object_key = f'{secrets.token_urlsafe(16)}{extension}'",
+    "project": "Story(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/story/blob/a905c79b29c5110487cc7740aaad2ec7f153a469/story/media_storage.py#L16-L36"
+  },
+  "Streamlit": {
+    "file": "app.py",
+    "lang": "py",
+    "caption": "예측 결과 파일의 크기·수정 시각으로 서명을 만들어, 파일이 바뀔 때만 캐시를 다시 읽게 한다",
+    "code": "def _signature(folder: Path) -> tuple:\n    names = (\"run.json\", \"quarterly_forecast.parquet\", \"annual_forecast.parquet\")\n    return tuple(\n        (name, (folder / name).stat().st_size, (folder / name).stat().st_mtime_ns)\n        for name in names\n    )",
+    "project": "GEM(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/five-stack/blob/d6f9b2e0ce57ce5b0d6abf3a688f94ce2b111d55/app.py#L35-L40"
+  },
+  "CatBoost": {
+    "file": "scripts/train_catboost.py",
+    "lang": "py",
+    "caption": "학습 데이터의 분기 라벨을 정렬 가능한 숫자로 바꾸고, 범주형·수치형 특성을 나눠 정리한다",
+    "code": "def quarter_key(series: pd.Series) -> pd.Series:\n    \"\"\"Convert YYYYQn labels into sortable integer quarter indexes.\"\"\"\n    parts = series.astype(\"string\").str.extract(r\"^(\\d{4})Q([1-4])$\")\n    if parts.isna().any(axis=None):\n        bad = series[parts.isna().any(axis=1)].head(3).tolist()\n        raise ValueError(f\"분기 라벨 형식이 예상과 다릅니다: {bad}\")\n    return parts[0].astype(int) * 4 + parts[1].astype(int)\n\n\ndef build_features(frame: pd.DataFrame, columns: list[str], categorical: list[str]) -> pd.DataFrame:\n    x = frame.loc[:, columns].copy()\n    for name in categorical:\n        x[name] = x[name].astype(\"string\").fillna(NULL_CATEGORY).astype(str)\n    for name in columns:\n        if name not in categorical:\n            x[name] = pd.to_numeric(x[name], errors=\"coerce\").astype(\"float64\")\n    return x",
+    "project": "GEM(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/five-stack/blob/d6f9b2e0ce57ce5b0d6abf3a688f94ce2b111d55/scripts/train_catboost.py#L51-L67"
+  },
+  "LightGBM": {
+    "file": "AI/ML_start/11_LightGBM.ipynb",
+    "lang": "py",
+    "project": "AI+X 과정 실습",
+    "local": true,
+    "caption": "이상 거래 탐지: 날짜로 훈련·시험셋을 나누고 LightGBM으로 학습한 뒤, 확률 기준값(0.2·0.8)을 바꿔 결과를 비교했다 (노트북 셀 일부)",
+    "code": "# 특정 날짜를 기준으로 훈련셋과 시험셋을 분리\ntrain = data[data.index < '2020-07-01']\ntest = data[data.index >= '2020-07-01']\n\n# 종속변수를 분리하여 훈련셋과 시험셋 설정\nX_train = train.drop('is_fraud', axis = 1)\nX_test = test.drop('is_fraud', axis = 1)\ny_train = train['is_fraud']\ny_test = test['is_fraud']\n\n# 모델 객체 생성\nmodel_1 = lgb.LGBMClassifier(random_state = 100)\n# 학습\nmodel_1.fit(X_train, y_train)\n# 예측\npred_1 = model_1.predict(X_test)\n\n# 예측(proba(): 0~1사이 소수점 형태)\nproba_1 = model_1.predict_proba(X_test)\n\n# 예측 결과 재설정\nproba_1 = proba_1[:,1]\n\n# 0.2 기준으로 분류\nproba_int1 = (proba_1 > 0.2).astype('int')\n# 0.8 기준으로 분류\nproba_int2 = (proba_1 > 0.8).astype('int')"
+  },
+  "YOLO": {
+    "file": "AI/VSCode_Windows/app_yolo.py",
+    "lang": "py",
+    "project": "AI+X 과정 실습",
+    "local": true,
+    "caption": "학습한 YOLOv8 마스크 탐지 모델(best.pt)을 Streamlit 앱에서 한 번만 불러와(cache_resource) 이미지·웹캠·동영상에 적용했다",
+    "code": "# 모델 불러오기\n@st.cache_resource\ndef load_model():\n    model = YOLO(\"best.pt\")  # 같은 디렉토리에 best.pt 필요\n    return model\n\nmodel = load_model()\n\n# 탐지 함수 (RGB 입력 → BGR 결과 반환됨)\ndef detect_image(image_rgb):\n    results = model(image_rgb)\n    result_bgr = results[0].plot()\n    result_rgb = cv2.cvtColor(result_bgr, cv2.COLOR_BGR2RGB)\n    return result_rgb"
+  },
+  "JavaScript": {
+    "file": "story/templates/story/_story_strip.html",
+    "lang": "js",
+    "caption": "스토리 상세를 새 페이지 대신 모달로 열기. 스크롤바 폭만큼 여백을 보정해 화면이 밀리지 않게 하고, 닫으면 연 링크로 포커스를 돌려준다",
+    "code": "    function openStory(url, source) {\n        window.clearTimeout(closeTimer);\n        opener = source;\n        priorBodyOverflow = document.body.style.overflow;\n        priorBodyPaddingRight = document.body.style.paddingRight;\n        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;\n        document.body.style.overflow = 'hidden';\n        if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;\n        modal.hidden = false;\n        modal.classList.add('is-loading');\n        modal.setAttribute('aria-hidden', 'false');\n        const storyUrl = new URL(url, window.location.href);\n        storyUrl.searchParams.set('modal', '1');\n        pendingLoadUrl = storyUrl.href;\n        frame.src = pendingLoadUrl;\n        requestAnimationFrame(() => modal.classList.add('is-open'));\n        closeButton.focus({ preventScroll: true });\n    }",
+    "project": "Story(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/story/blob/a905c79b29c5110487cc7740aaad2ec7f153a469/story/templates/story/_story_strip.html#L123-L140"
+  },
+  "MUI": {
+    "file": "apps/web/src/customer-store-interest.tsx",
+    "lang": "tsx",
+    "caption": "관심 매장 영역을 MUI Box·Stack·Typography와 sx로 구성. 제목을 aria-labelledby로 연결했다",
+    "code": "  return <Box component=\"section\" aria-labelledby=\"interest-stores-title\" sx={{ mb: 3.5 }}>\n    <Stack direction=\"row\" alignItems=\"baseline\" gap={0.75} sx={{ mb: 1.25 }}>\n      <Typography id=\"interest-stores-title\" sx={{ fontSize: 17, fontWeight: 800, letterSpacing: '-0.02em' }}>관심 매장</Typography>\n      {items.length > 0 && <Typography sx={{ fontSize: 15, fontWeight: 800, color: customerColors.navy }}>{items.length}</Typography>}\n    </Stack>",
+    "project": "Eatlog(팀 프로젝트)",
+    "url": "https://github.com/Oh-giseok/Eatlog/blob/e42fb45efdd1ab80893a5f50e26820a75a17ee8c/apps/web/src/customer-store-interest.tsx#L166-L171"
+  },
+  "jQuery": {
+    "file": "ajax/http_requests/1_ajax.html",
+    "lang": "js",
+    "caption": "jQuery $.ajax로 JSON을 받아 표를 만드는 실습",
+    "code": "\t\t$(function () {\n\t\t\t$.ajax({\n\t\t\t\turl: \"./class.json\",\n\t\t\t\tdataType: \"json\",\n\t\t\t\tsuccess: function (data) {\n\t\t\t\t\tif (data.length > 0) {\n\t\t\t\t\t\tconst tb = $(\"<table/>\");\n\n\t\t\t\t\t\tfor (let i in data) {\n\t\t\t\t\t\t\tlet $id = data[i].id;\n\t\t\t\t\t\t\tlet $name = data[i].name;\n\t\t\t\t\t\t\tlet $gender = data[i].gender;\n\t\t\t\t\t\t\tlet $addr = data[i].addr;\n\n\t\t\t\t\t\t\tlet row = $(\"<tr/>\").append(\n\t\t\t\t\t\t\t\t$(\"<td/>\").text($id),\n\t\t\t\t\t\t\t\t$(\"<td/>\").text($name),\n\t\t\t\t\t\t\t\t$(\"<td/>\").text($gender),\n\t\t\t\t\t\t\t\t$(\"<td/>\").text($addr),\n\t\t\t\t\t\t\t);",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Fetch API": {
+    "file": "ajax/http_requests/3_async_await.html",
+    "lang": "js",
+    "caption": "같은 기능을 Fetch API와 async/await, try/catch 오류 처리로 다시 작성",
+    "code": "        document.addEventListener(\"DOMContentLoaded\", async () => {\n            try {\n                const response = await fetch(\"./class.json\");\n                if (!response.ok) throw new Error(\"데이터를 불러오는 데 실패했습니다.\");\n\n                originalData = await response.json();\n                renderTable(originalData); // 테이블 렌더링\n            } catch (error) {\n                console.error(\"오류 발생:\", error);\n            }\n        });",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "React Router": {
+    "file": "react/shop/src/App.jsx",
+    "lang": "jsx",
+    "caption": "쇼핑몰 실습의 라우트 구성: 상세 페이지 파라미터(:id), 중첩 라우트, 없는 주소 처리",
+    "code": "      <Routes>\n        <Route path='/' element={<Home shoes={shoes} setShoes={setShoes} />}></Route>\n        <Route path='/detail/:id' element={\n          <Context1.Provider value={{remain, shoes}}>\n            <Detail shoes={shoes} />\n          </Context1.Provider>\n        } />\n        <Route path='/cart' element={<Cart />} />\n        <Route path='/order' element={<div className=\"p-8 text-center\">주문 내역이 없습니다.</div>} />\n        <Route path='/about' element={<About />}>\n          <Route path='member' element={<div>Member 입니다.</div>} />\n          <Route path='location' element={<div>Location 입니다.</div>} />\n        </Route>        \n        <Route path='*' element={<div>페이지를 찾을 수 없습니다.</div>} />\n      </Routes>",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Redux Toolkit": {
+    "file": "react/shop/src/features/cartSlice.js",
+    "lang": "js",
+    "caption": "장바구니 상태를 createSlice로 정의하고 수량 증가·정렬·추가 액션을 만든 실습",
+    "code": "import { createSlice } from \"@reduxjs/toolkit\";\n\nconst cart = createSlice({\n    name: 'cart',\n\n    initialState: [\n        { id: 1, item: '토마토', amount: 2 },\n        { id: 2, item: '수박', amount: 1 },\n        { id: 3, item: '사과', amount: 5 }\n    ],\n\n    reducers: {\n        addCount: (state, action) => {\n            let idx = state.findIndex(item => item.id === action.payload);\n            state[idx].amount += 1;\n        },\n\n        sortName: (state) => {\n            state.sort((a, b) => (a.item > b.item) ? 1 : -1);\n        },\n\n        addItem: (state, action)=> {\n            state.push(action.payload)\n        }\n    }\n})\n\nexport const { addCount, sortName, addItem } = cart.actions;",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "axios": {
+    "file": "react/shop/src/components/Home.jsx",
+    "lang": "jsx",
+    "caption": "더보기 버튼을 누를 때마다 axios로 다음 상품 데이터를 받아 기존 목록에 이어 붙이는 실습",
+    "code": "    const moreNike = ()=>{\n        if(count === 1) {\n            axios.get('https://jungwoonan.github.io/react_data/nike2.json')\n            .then((result)=>{\n                // console.log(result);\n                const copy = [...nike, ...result.data];\n                setNike(copy);\n                setCount(2);\n            })\n        } else if (count === 2) {\n            axios.get('https://jungwoonan.github.io/react_data/nike3.json')\n            .then((result)=>{    \n                const copy = [...nike, ...result.data];\n                setNike(copy);\n                setCount(3);\n            })\n        } else {\n            alert('더이상 상품이 없습니다.');\n        }\n    }",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "styled-components": {
+    "file": "react/shop/src/components/Detail.jsx",
+    "lang": "jsx",
+    "caption": "props(bg)에 따라 색이 바뀌는 버튼을 styled-components로 만든 실습",
+    "code": "const Box = styled.div`\n    padding: 20px 0;\n    color: gray;\n`;\n\nconst YellowBtn = styled.button`\n    background: ${props => props.bg};\n    color: ${props => props.bg == 'blue'? 'white': 'black'};\n    padding: 10px;\n`;",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Jinja2": {
+    "file": "flask/myproject/pybo/templates/question/question_list.html",
+    "lang": "html",
+    "caption": "게시판 목록에서 페이지가 바뀌어도 이어지는 글 번호를 템플릿에서 계산",
+    "code": "            {% if question_list %}\n            {% for question in question_list.items %}\n            <tr>\n                <td>\n                    {{ question_list.total - ((question_list.page - 1) * question_list.per_page) - loop.index0 }}\n                </td>",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "SQLAlchemy": {
+    "file": "fastapi/fastapi_pybo/models.py",
+    "lang": "py",
+    "caption": "SQLAlchemy 2.0 방식(Mapped·mapped_column)으로 질문 모델과 관계(relationship)를 정의",
+    "code": "class Question(Base):\n    __tablename__ = \"question\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    subject: Mapped[str] = mapped_column(String(200), nullable=False)\n    content: Mapped[str] = mapped_column(Text, nullable=False)\n    create_date: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)\n    user_id: Mapped[int] = mapped_column(ForeignKey(\"user.id\", ondelete=\"CASCADE\"))\n\n    # Relationship\n    user: Mapped[\"User\"] = relationship(back_populates=\"questions\")\n    answers: Mapped[List[\"Answer\"]] = relationship(back_populates=\"question\", cascade=\"all, delete-orphan\")",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Alembic": {
+    "file": "fastapi/fastapi_pybo/migrations/versions/5d17fe26f725_.py",
+    "lang": "py",
+    "caption": "모델 변경을 Alembic 마이그레이션으로 만들어 테이블을 생성",
+    "code": "def upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.create_table('user',\n    sa.Column('id', sa.Integer(), nullable=False),\n    sa.Column('username', sa.String(length=150), nullable=False),\n    sa.Column('password', sa.String(length=200), nullable=False),\n    sa.Column('email', sa.String(length=200), nullable=False),\n    sa.Column('create_date', sa.DateTime(), nullable=False),\n    sa.PrimaryKeyConstraint('id'),\n    sa.UniqueConstraint('email'),\n    sa.UniqueConstraint('username')",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "SQLite": {
+    "file": "fastapi/fastapi_pybo/database.py",
+    "lang": "py",
+    "caption": "SQLite 연결과 세션 설정 (FastAPI 여러 스레드에서 쓰도록 check_same_thread 해제)",
+    "code": "engine = create_engine(\n    settings.DATABASE_URL,\n    connect_args={\"check_same_thread\": False}\n)\n\nSessionLocal=sessionmaker(\n    autocommit=False,\n    autoflush=False,\n    bind=engine\n)",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "pandas": {
+    "file": "dataAnalysis/.../14_pandas_11_실습_예제.ipynb",
+    "lang": "py",
+    "caption": "아이돌 데이터 결측값 처리와 그룹 이름 맞추기 실습 (노트북 셀 일부)",
+    "code": "# 결측 값 치환\nboy_df['Name'] = boy_df['Name'].fillna('_')\nboy_df['Short'] = boy_df['Short'].fillna('_')\n\n# 공통 컬럼(Group) 생성\nboy_df['Group'] = boy_df['Name'] + '|' + boy_df['Short']\n\n# 공통된 문자열을 키(컬럼)값으로 사용하기 위한 과정\nfor group_name in all_df['Group']:      # 전체 아이돌 데이터 프레임의 키(컬럼) 값 돌기\n    if not pd.isna(group_name):         # 결측값이 아닌 경우에만 아래 과정 수행\n        boy_df.loc[boy_df['Group'].str.contains(group_name), 'Group'] = group_name   # 겹치는 문자열로 대체\n\n# 키가 결측인 경우 - 평균값 대체\nmean_value = df['Height'].mean()\ndf['Height'] = df['Height'].fillna(mean_value)",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Matplotlib": {
+    "file": "dataAnalysis/.../matplotlib.ipynb",
+    "lang": "py",
+    "caption": "한글 글꼴 설정과 선 그래프 스타일 지정 실습 (노트북 셀 일부)",
+    "code": "import matplotlib.pyplot as plt\nimport numpy as np\n\n#한글 처리\nplt.rcParams['font.family'] ='Malgun Gothic'\nplt.rcParams['axes.unicode_minus'] =False\n\n# 마이너스 기호 깨짐 방지\nplt.rcParams['axes.unicode_minus'] = False\n\n%matplotlib inline\n\nplt.plot(x,y,\n        c='darkblue',\n        lw=3,\n        ls='--',\n        marker='d',\n        mec='orange',\n        mew=3,\n        mfc='yellow')\nplt.show()",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Seaborn": {
+    "file": "AI/ML_start/10_XGBoost.ipynb",
+    "lang": "py",
+    "caption": "XGBoost 변수 중요도 상위 10개를 Seaborn 막대그래프로 시각화 (노트북 셀 일부)",
+    "code": "# 데이터프레임으로 변환\nfeature_imp = pd.DataFrame({'features': X_train.columns, 'values': model.feature_importances_})\n\nplt.figure(figsize=(20, 10)) # 그래프 크기 설정\nsns.barplot(x='values', y='features', # ❶ x축: values(중요도), y축: features컬럼 설정\ndata=feature_imp.sort_values(by='values', ascending=False).head(10)) # ❷ values기준으로 내림차순 정렬",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Folium": {
+    "file": "dataAnalysis/.../08_folium_기본 사용법 및 시각화 실습.ipynb",
+    "lang": "py",
+    "caption": "지도 객체를 만들고 좌표에 마커를 표시하는 실습 (노트북 셀 일부)",
+    "code": "import folium\n\n# 강남역 근처 좌표 (위도, 경도)\ngangnam_coords = [37.49795, 127.02763] \n    \n# Folium 지도 객체 생성\n# 중심 좌표와 초기 확대/축소 레벨(zoom_start=18) 설정\nseoul_map = folium.Map(\n    location=gangnam_coords,\n    zoom_start=18,\n    tiles=\"OpenStreetMap\"\n)\n    \n# 지도 중심에 마커 추가\n# popup에 마커에 대한 설명 추가\nfolium.Marker(\n    location=gangnam_coords,\n    popup=\"강남역\",\n    icon=folium.Icon(color=\"red\", icon=\"info-sign\")\n).add_to(seoul_map)\n\n\nseoul_map",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "BeautifulSoup": {
+    "file": "웹크롤링/09_도서베스트셀러리스트출력하기.py",
+    "lang": "py",
+    "caption": "서점 베스트셀러 페이지에서 제목·저자·가격을 CSS 선택자로 수집",
+    "code": "url = 'https://www.yes24.com/product/category/bestseller?categoryNumber=001'\nbestseller = requests.get(url)\nsoup = BeautifulSoup(bestseller.content, 'html.parser')\n\nbest_list_el = soup.select('#yesBestList div.item_info')\nprint(len(best_list_el))\n\nbest_list = []\n\nfor i, item in enumerate(best_list_el):\n    title = item.select_one('.info_name > a').text\n    author = item.select_one('.info_auth > a').text\n    price = item.select_one('.info_price .txt_num').text\n    best_list.append(Book(i+1, title, author, price))",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Selenium": {
+    "file": "웹크롤링/08_비동기페이지에서의데이터수집.py",
+    "lang": "py",
+    "caption": "자바스크립트로 늦게 그려지는 값을 WebDriverWait로 기다렸다가 읽는 실습",
+    "code": "driver = Chrome()\ndriver.get('https://www.weather.go.kr/w/index.do')\n# driver.implicitly_wait(3) # 페이지 로드될 때까지 최대 3초 대기\nwait = WebDriverWait(driver, 3)\n\n# element = driver.find_element(by='css selector', value='#current-weather .tmp')\nelement = wait.until(\n    EC.presence_of_element_located(('css selector', '#current-weather .tmp'))\n)\nprint(element.text)\n\ndriver.close()",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "scikit-learn": {
+    "file": "AI/ML_start/09_RandomForest.ipynb",
+    "lang": "py",
+    "caption": "KFold 교차 검증으로 랜덤 포레스트의 훈련·시험 RMSE를 비교 (노트북 셀 일부)",
+    "code": "kf = KFold(n_splits=5)  # KFold 객체 생성\n\nfor train_index , test_index in kf.split(X):\n    X_train , X_test = X.loc[train_index],X.loc[test_index]\n    y_train , y_test = y[train_index] , y[test_index]\n\n    model = RandomForestRegressor(random_state=100)  # 모델 객체 생성\n    model.fit(X_train,y_train)  # 학습\n    train_pred = model.predict(X_train)  # 훈련셋 예측\n    test_pred = model.predict(X_test)  # 테스트셋 예측\n     \n    train_rmse = root_mean_squared_error(y_train, train_pred)\n    test_rmse = root_mean_squared_error(y_test, test_pred)\n    \n    train_rmse_total.append(train_rmse) \n    test_rmse_total.append(test_rmse)\n\nprint(\"train_rmse:\", sum(train_rmse_total)/5, \"test_rmse:\", sum(test_rmse_total)/5)",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "XGBoost": {
+    "file": "AI/ML_start/10_XGBoost.ipynb",
+    "lang": "py",
+    "caption": "GridSearchCV로 XGBoost 하이퍼파라미터를 F1 기준으로 탐색 (노트북 셀 일부)",
+    "code": "# 하이퍼파라미터 셋 정의\nparameters = {\n              'learning_rate': [0.01, 0.1, 0.3],  # 경사하강법 보폭의 크기를 결정\n              'max_depth': [5,7,10],  # 트리 깊이 제한\n              'subsample': [0.5,0.7,1],  # 모델을 학습시킬 때 일부 데이터만 랜덤 추출하여 트리 생성\n              'n_estimators': [300, 500, 1000]  # 전체 나무의 개수 지정\n                }\n\n# 그리드서치 객체 생성\ngs_model = GridSearchCV(model, parameters, n_jobs=-1, scoring='f1', cv = 5)\n\ngs_model.fit(X_train, y_train)\n\n# 최적의 하이퍼파라미터 출력\ngs_model.best_params_",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "TensorFlow·Keras": {
+    "file": "AI/[1장]_Python_Machine_Learning/CIFAR10_CNN.ipynb",
+    "lang": "py",
+    "caption": "CIFAR-10 이미지 분류 CNN 모델 구성(합성곱·풀링·드롭아웃)과 컴파일 (노트북 셀 일부)",
+    "code": "from tensorflow.keras import models, layers, Input\n\nCIFAR = models.Sequential([\n    Input(shape=(32, 32, 3)),\n    layers.Conv2D(32, (3, 3), activation='relu', padding='same'),\n    layers.MaxPooling2D((2, 2)),\n    layers.Dropout(0.25),\n    layers.Conv2D(64, (3, 3), activation='relu', padding='same'),\n    layers.MaxPooling2D((2, 2)),\n    layers.Dropout(0.25),\n    layers.Conv2D(128, (3, 3), activation='relu', padding='same'),\n    layers.MaxPooling2D((2, 2)),\n    layers.Flatten(),\n    layers.Dense(128, activation='relu'),\n    layers.Dropout(0.5),\n    layers.Dense(10, activation='softmax')\n])\n\nCIFAR.compile(loss = 'categorical_crossentropy',\n              optimizer = 'adam',\n              metrics = ['accuracy'])",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "OpenCV": {
+    "file": "AI/VSCode_Windows/app_cnn.py",
+    "lang": "py",
+    "caption": "업로드 이미지를 OpenCV로 모델 입력 크기에 맞춰 바꾸고 고양이·강아지를 예측",
+    "code": "# 예측 함수\ndef predict(img_array):\n    img_resized = cv2.resize(img_array, (150, 150))  # 모델 입력 사이즈 맞추기\n    img_array = img_resized / 255.0\n    img_array = np.expand_dims(img_array, axis=0)\n    pred = model.predict(img_array)\n    return \"강아지 🐶\" if pred[0][0] > 0.5 else \"고양이 🐱\"",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Hugging Face Transformers": {
+    "file": "AI/.../002_Hugging_Face_Pipeline_CPU.ipynb",
+    "lang": "py",
+    "caption": "한→영 번역 모델과 한국어 감성 분석 pipeline 실습 (노트북 셀 일부)",
+    "code": "# Warning: Pipeline type \"translation\" is no logner supported in transforms v5.\n# translator = pipeline('translation',\n#                       model = 'Helsinki-NLP/opus-mt-ko-en')\n\ntokenizer = AutoTokenizer.from_pretrained(\"Helsinki-NLP/opus-mt-ko-en\")\nmodel = AutoModelForSeq2SeqLM.from_pretrained(\"Helsinki-NLP/opus-mt-ko-en\")\n\ntext = '행복한 하루 되세요.'\n\n# 1. 텍스트를 숫자로 변환 (Tokenize)\ninputs = tokenizer(text, return_tensors=\"pt\")\n\n# 2. 번역문 생성\noutputs = model.generate(**inputs)\n\n# 3. 숫자를 다시 텍스트로 변환 (Decode)\ntranslated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)\n\nprint(translated_text)\n\nclassifier_ko = pipeline('sentiment-analysis',\n                         model = 'sangrimlee/bert-base-multilingual-cased-nsmc')\n\nprint(classifier_ko('오늘은 정말 즐겁고 행복한 하루였어요.'))",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "LangChain": {
+    "file": "AI/.../003_Document_Summarization_CPU.ipynb",
+    "lang": "py",
+    "caption": "문서를 프롬프트에 넣어 한글로 요약하는 체인 구성 (노트북 셀 일부)",
+    "code": "model = ChatOpenAI(model=\"gpt-4o-mini\")\n\nfrom langchain_core.prompts import ChatPromptTemplate\n\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"입력된 내용을 한글로 요약하세요.\\n\\n{context}\")\n])\n\nfrom langchain_classic.chains.combine_documents import create_stuff_documents_chain\n\nchain = create_stuff_documents_chain(model, prompt)\n\nanswer = chain.invoke({\"context\": docs})",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "LangGraph": {
+    "file": "AI/.../002_ AI_Agent_LangGraph_CPU.ipynb",
+    "lang": "py",
+    "caption": "검색 도구(Tavily)와 대화 기억(MemorySaver)을 가진 ReAct 에이전트 실습 (노트북 셀 일부)",
+    "code": "from langchain_tavily import TavilySearch\n\nsearch = TavilySearch(max_results=3)\n\ntools = [search]\n\nfrom langgraph.checkpoint.memory import MemorySaver\nfrom langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer\n\nmemory = MemorySaver()\n\nfrom langgraph.prebuilt import create_react_agent\n\nai_agent = create_react_agent(model, tools, checkpointer=memory)\n\nai_agent\n\nfrom langchain_core.messages import HumanMessage\n\nconfig = {\"configurable\": {\"thread_id\": \"12345\"}}\n\nfor step in ai_agent.stream(\n    {\"messages\": [HumanMessage(content=\"안녕하세요. 나는 김민준입니다. 서울에 살고 있어요.\")]},\n    config,               # thread_id(메시지 고유 식별자)\n    stream_mode=\"values\"\n):\n    step[\"messages\"][-1].pretty_print()",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Pinecone": {
+    "file": "AI/ai_service/VectorContainer/memory_manager.py",
+    "lang": "py",
+    "caption": "질문과 비슷한 과거 대화를 벡터 검색하고, 유사도 0.3 이상일 때만 기억으로 쓰는 챗봇 실습",
+    "code": "    def search_vector_db(self, message):\n        # pinecone 검색\n        results = pinecone_index.documents.search(\n            namespace=\"chatbot-memory\",\n            score_by=[\n                {\n                    \"type\": \"embed\",\n                    \"field\": \"values\",\n                    \"query\": message\n                }\n            ],\n            top_k=1\n        )\n\n        # 검색 결과가 없는 경우\n        if not results.matches:\n            return None\n\n        match = results.matches[0]\n\n        vector_id = match.id\n        score = match.score\n\n        print(f\"id : {vector_id}\\tscore : {score}\")\n\n        # 유사도가 0.3 이상인 경우에만 id값을 mongoDB에 인수로 전달\n        return vector_id if score > 0.3 else None",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "MongoDB": {
+    "file": "AI/ai_service/DBContainer/memory_manager.py",
+    "lang": "py",
+    "caption": "챗봇 대화를 날짜별로 MongoDB에 저장하고 다시 불러오는 실습",
+    "code": "class MemoryManager:\n    def save_chat(self, context):\n        messages = []\n\n        for message in context:\n            if message.get(\"saved\", True):\n                continue\n            messages.append({\"date\": today(), \"role\": message[\"role\"], \"content\": message[\"content\"]})\n\n        if len(messages) > 0:\n            mongo_chats_collection.insert_many(messages)\n\n    def restore_chat(self, date=None):\n        search_date = date if date is not None else today()\n        search_results = mongo_chats_collection.find({\"date\": search_date})\n        restored_chat = [{\"role\": v['role'], \"content\": v['content'], \"saved\": True} for v in search_results]\n        print(f'\\n{restored_chat}\\n')\n\n        return restored_chat",
+    "project": "AI+X 과정 실습",
+    "local": true
+  },
+  "Git": {
+    "file": "AGENTS.md",
+    "lang": "md",
+    "caption": "커밋 메시지 형식과 한 커밋에 한 목적 규칙. 이 포트폴리오의 커밋은 모두 이 규칙을 따른다",
+    "code": "## 7. 커밋\n\n- 형식: `type: 요약` (예: `feat: 프로젝트 카드 추가`, `fix: 모바일 메뉴 겹침 수정`)\n- type: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`\n- 한 커밋에는 하나의 목적만 담는다."
+  },
+  "Sass": {
+    "file": "scss/promotion/_block.scss",
+    "lang": "scss",
+    "caption": "회사 코드는 공개할 수 없어, 실무에서 한 방식을 간단히 다시 쓴 예시입니다. 기획전 블록을 테마 맵과 믹스인으로 나눠, 색만 바꿔 다시 쓰는 구조입니다.",
+    "code": "// 기획전 공통 블록: 색과 간격만 바꿔 다음 기획전에서 그대로 쓴다\n@use 'sass:map';\n\n$themes: (\n  default: (bg: #fff, point: #111),\n  sale: (bg: #fff4f4, point: #e03131),\n);\n\n@mixin promo-theme($name) {\n  $theme: map.get($themes, $name);\n  background: map.get($theme, bg);\n\n  .promo__title { color: map.get($theme, point); }\n}\n\n.promo {\n  padding: 40px 20px;\n\n  &--sale { @include promo-theme(sale); }\n\n  &__title {\n    font-size: 24px;\n    font-weight: 700;\n  }\n}",
+    "example": true
+  },
+  "Vue.js": {
+    "file": "components/ProductOption.vue",
+    "lang": "vue",
+    "caption": "회사 코드는 공개할 수 없어, 실무에서 한 방식을 간단히 다시 쓴 예시입니다. 상품 옵션 선택을 v-model로 묶고, 버튼 클릭을 부모 컴포넌트에 이벤트(emit)로 알리는 구조입니다.",
+    "code": "<template>\n  <div class=\"option\">\n    <select v-model=\"selectedSize\" @change=\"resetCount\">\n      <option v-for=\"size in sizes\" :key=\"size\" :value=\"size\">{{ size }}</option>\n    </select>\n    <button type=\"button\" :disabled=\"!selectedSize\" @click=\"addCart\">\n      장바구니 담기 ({{ count }})\n    </button>\n  </div>\n</template>\n\n<script>\nexport default {\n  props: { sizes: { type: Array, required: true } },\n  data() {\n    return { selectedSize: '', count: 1 }\n  },\n  methods: {\n    resetCount() { this.count = 1 },\n    addCart() { this.$emit('add', { size: this.selectedSize, count: this.count }) },\n  },\n}\n</script>",
+    "example": true
+  },
+  "GTM": {
+    "file": "js/tracking.js",
+    "lang": "js",
+    "caption": "회사 코드는 공개할 수 없어, 실무에서 한 방식을 간단히 다시 쓴 예시입니다. 클릭 추적을 data 속성 기준으로 잡아 GTM 트리거가 문구 변경에 깨지지 않게 하는 방식입니다.",
+    "code": "// 버튼에 data-track 속성만 달면 GTM 맞춤 이벤트로 보낸다.\n// 문구나 클래스명이 바뀌어도 트리거가 깨지지 않게 속성 기준으로 잡는다.\nwindow.dataLayer = window.dataLayer || []\n\ndocument.addEventListener('click', (event) => {\n  const target = event.target.closest('[data-track]')\n  if (!target) return\n\n  window.dataLayer.push({\n    event: 'promo_click',\n    promo_name: target.dataset.track,\n  })\n})",
+    "example": true
+  },
+  "GA4": {
+    "file": "GTM 태그 설정 (GA4 이벤트)",
+    "lang": "js",
+    "caption": "회사 코드는 공개할 수 없어, 실무에서 한 방식을 간단히 다시 쓴 예시입니다. dataLayer 이벤트를 GA4 이벤트로 보내는 태그 구성과 확인 순서를 정리한 것입니다.",
+    "code": "// GTM 맞춤 이벤트 트리거: promo_click\n// GA4 이벤트 태그\n{\n  \"tag\": \"GA4 이벤트\",\n  \"event_name\": \"promo_click\",\n  \"parameters\": {\n    \"promo_name\": \"{{DLV - promo_name}}\"\n  },\n  \"trigger\": \"맞춤 이벤트 = promo_click\"\n}\n// 확인: GTM 미리보기 모드 → GA4 DebugView에서 이벤트와 매개변수 수집 확인",
+    "example": true
+  }
+}

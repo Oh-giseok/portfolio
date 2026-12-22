@@ -1,5 +1,5 @@
 {
-  "lead": "실무에서 매일 쓴 기술과, 과정에서 새로 배워 프로젝트에 쓴 기술을 나눠 적었습니다.",
+  "lead": "약 7년 실무로 다진 화면 기술 위에, 팀 프로젝트로 React·백엔드·AI까지 넓혔습니다. 교육 과정에서 실습한 기술은 \"과정 실습\"으로 구분했고, 기술마다 어디에 썼는지 함께 적었습니다.",
   "tile": {
     "practice": [
       "HTML",
@@ -27,6 +27,7 @@
   "groups": [
     {
       "title": "실무 (약 7년)",
+      "where": "피너툰·패션플러스 화면 구현, CSS 표준화, Vue.js 데이터 바인딩",
       "items": [
         "HTML",
         "CSS",
@@ -38,6 +39,7 @@
     },
     {
       "title": "웹 분석",
+      "where": "패션플러스에서 GTM으로 GA4 이벤트 추적 설정",
       "items": [
         "GA4",
         "GTM"
@@ -45,6 +47,7 @@
     },
     {
       "title": "프론트엔드",
+      "where": "Eatlog(팀 프로젝트) 고객 화면 전담, 이 포트폴리오 구현",
       "items": [
         "React",
         "TypeScript",
@@ -55,6 +58,7 @@
     },
     {
       "title": "백엔드",
+      "where": "Eatlog(팀 프로젝트) 웨이팅 처리, Story(팀 프로젝트) 업로드·배포",
       "items": [
         "FastAPI",
         "Flask",
@@ -64,6 +68,7 @@
     },
     {
       "title": "AI·데이터",
+      "where": "Eatlog(팀 프로젝트) AI 버그 수정, GEM(팀 프로젝트) 예측 화면",
       "items": [
         "OpenAI API",
         "Streamlit",
@@ -71,19 +76,430 @@
       ]
     },
     {
+      "title": "과정 실습 · 웹",
+      "where": "AI+X 과정에서 쇼핑몰·게시판을 만들며 실습",
+      "items": [
+        "Fetch API",
+        "React Router",
+        "Redux Toolkit",
+        "axios",
+        "styled-components",
+        "Jinja2",
+        "Alembic",
+        "SQLite"
+      ]
+    },
+    {
+      "title": "과정 실습 · AI·데이터",
+      "where": "AI+X 과정에서 데이터 분석부터 LLM 서비스까지 실습",
+      "items": [
+        "pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Folium",
+        "BeautifulSoup",
+        "Selenium",
+        "scikit-learn",
+        "XGBoost",
+        "LightGBM",
+        "TensorFlow·Keras",
+        "OpenCV",
+        "YOLO",
+        "Hugging Face Transformers",
+        "LangChain",
+        "LangGraph",
+        "Pinecone",
+        "MongoDB"
+      ]
+    },
+    {
       "title": "협업·도구",
+      "where": "피너툰 Jira·Confluence, 패션플러스 Notion, Git·Sourcetree",
       "items": [
         "Git",
         "Sourcetree",
+        "Jira",
+        "Confluence",
         "Notion"
       ]
     },
     {
       "title": "AI 협업 개발",
+      "where": "이 포트폴리오를 AGENTS.md 규칙으로 AI 에이전트와 개발",
       "items": [
         "하네스 엔지니어링 (AGENTS.md)",
         "검증 명령 자동화"
       ]
     }
-  ]
+  ],
+  "details": {
+    "HTML": [
+      {
+        "what": "웹툰 플랫폼 전반(메인, 작품 상세, 뷰어, 결제) 퍼블리싱",
+        "where": "피너툰"
+      },
+      {
+        "what": "쇼핑몰 3곳(패션플러스, 모다아울렛, 스타일크루)의 공통 마크업 구조 정리",
+        "where": "패션플러스"
+      },
+      {
+        "what": "기획전 템플릿을 직접 만들어 표준화",
+        "where": "패션플러스"
+      },
+      {
+        "what": "의미에 맞는 태그와 키보드 이동을 지킨 화면 구현",
+        "where": "이 포트폴리오"
+      }
+    ],
+    "CSS": [
+      {
+        "what": "사이트 리뉴얼에서 UI 구조 개선과 반응형 구현",
+        "where": "피너툰"
+      },
+      {
+        "what": "쇼핑몰 3곳의 CSS 표준화",
+        "where": "패션플러스"
+      },
+      {
+        "what": "반응형 고도화와 크로스 브라우징 이슈 개선",
+        "where": "패션플러스"
+      }
+    ],
+    "Sass": [
+      {
+        "what": "기획전 SCSS를 모듈로 나눠 다음 기획전에서 다시 쓰게 함. 기획전 제작 시간 30% 단축",
+        "where": "패션플러스"
+      }
+    ],
+    "JavaScript": [
+      {
+        "what": "게시물·리포스트·마이페이지·스토리 화면 구현",
+        "where": "Story(팀 프로젝트)"
+      },
+      {
+        "what": "게시물과 마이페이지 상세 모달을 공통 모달 하나로 통일",
+        "where": "Story(팀 프로젝트)"
+      }
+    ],
+    "Vue.js": [
+      {
+        "what": "Vue.js 기반 화면 구현: 컴포넌트 마크업, 데이터 바인딩, 이벤트 처리",
+        "where": "패션플러스"
+      }
+    ],
+    "GA4": [
+      {
+        "what": "GTM으로 GA4 이벤트 추적 설정",
+        "where": "패션플러스"
+      }
+    ],
+    "GTM": [
+      {
+        "what": "GTM으로 GA4 이벤트 추적 설정",
+        "where": "패션플러스"
+      }
+    ],
+    "React": [
+      {
+        "what": "고객 화면 프론트엔드 대부분(메인, 매장 상세, 예약·웨이팅, 리뷰, 알림함) 구현",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "검색창 입력 지연: 검색 상태를 컴포넌트로 분리하고 React.memo 적용",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "타일이 커지며 섹션이 열리는 전환(View Transitions API + flushSync)",
+        "where": "이 포트폴리오"
+      },
+      {
+        "what": "블로그·쇼핑몰 실습(컴포넌트, 상태, React Router, Redux Toolkit)",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "TypeScript": [
+      {
+        "what": "고객 화면을 React·TypeScript로 구현",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "화면, 데이터, 주소 해석 함수를 TypeScript로 작성",
+        "where": "이 포트폴리오"
+      }
+    ],
+    "Vite": [
+      {
+        "what": "프론트엔드 개발·빌드 환경",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "프론트엔드 개발·빌드 환경",
+        "where": "이 포트폴리오"
+      }
+    ],
+    "MUI": [
+      {
+        "what": "고객 화면 컴포넌트 구성",
+        "where": "Eatlog(팀 프로젝트)"
+      }
+    ],
+    "Tailwind CSS": [
+      {
+        "what": "디자인 토큰(@theme)으로 색·간격·모션을 정해 전체 화면 구현",
+        "where": "이 포트폴리오"
+      }
+    ],
+    "FastAPI": [
+      {
+        "what": "웨이팅으로 처음 입장한 고객을 매장 고객과 연결하는 백엔드 수정",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "챗봇용 백엔드 기본 틀(상태 확인, CORS 설정)",
+        "where": "이 포트폴리오"
+      },
+      {
+        "what": "게시판(pybo) 실습: 라우터·스키마·서비스 계층 나누기, SQLAlchemy·Alembic",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Flask": [
+      {
+        "what": "Supabase Storage 업로드 모듈 작성과 게시물·스토리·릴스·프로필 연결",
+        "where": "Story(팀 프로젝트)"
+      },
+      {
+        "what": "Render 배포 설정과 배포 환경 오류 수정",
+        "where": "Story(팀 프로젝트)"
+      },
+      {
+        "what": "게시판(pybo) 실습과 Flask-Migrate 마이그레이션",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "PostgreSQL": [
+      {
+        "what": "동시 요청에도 중복 고객이 생기지 않게 SELECT … FOR UPDATE로 행 잠금, 테스트 추가",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "Postgres에서 알림 스키마 마이그레이션 지원",
+        "where": "Story(팀 프로젝트)"
+      }
+    ],
+    "OpenAI API": [
+      {
+        "what": "매장 AI 기능에 남아 있던 버그(#4·#6·#7) 수정",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "“분석해서 PDF로 저장해줘” 요청에서 저장 의도를 서버가 판별하도록 고치고 판단 흐름 테스트 추가",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "도구 호출(Tavily 검색)과 병렬 도구 호출을 쓰는 챗봇 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Streamlit": [
+      {
+        "what": "Streamlit 화면 첫 구성(페이지 6개, 데이터 로딩, 공통 컴포넌트)",
+        "where": "GEM(팀 프로젝트)"
+      },
+      {
+        "what": "Streamlit Community Cloud 배포 준비",
+        "where": "GEM(팀 프로젝트)"
+      },
+      {
+        "what": "CNN·YOLO 모델을 Streamlit 앱으로 서빙하는 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "CatBoost": [
+      {
+        "what": "CatBoost 학습 스크립트와 실행 문서 작성",
+        "where": "GEM(팀 프로젝트)"
+      }
+    ],
+    "하네스 엔지니어링 (AGENTS.md)": [
+      {
+        "what": "AGENTS.md에 스택·작업 범위·보고 규칙·검증 명령·결정 절차를 정해 사람과 AI 에이전트가 같은 규칙을 따르게 함",
+        "where": "이 포트폴리오"
+      }
+    ],
+    "검증 명령 자동화": [
+      {
+        "what": "변경 뒤 린트·타입 검사·테스트·빌드를 실행하고, 실제로 실행한 결과만 보고하도록 규칙화",
+        "where": "이 포트폴리오"
+      }
+    ],
+    "Jira": [
+      {
+        "what": "디자인·개발팀과 협업할 때 업무 관리 도구로 사용",
+        "where": "피너툰"
+      }
+    ],
+    "Confluence": [
+      {
+        "what": "디자인·개발팀과 협업할 때 문서 공유 도구로 사용",
+        "where": "피너툰"
+      }
+    ],
+    "Notion": [
+      {
+        "what": "디자인·개발·마케팅팀과 협업할 때 사용",
+        "where": "패션플러스"
+      }
+    ],
+    "Fetch API": [
+      {
+        "what": "Fetch API와 async/await로 JSON 데이터를 받아 표·검색·필터 화면 만들기",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "React Router": [
+      {
+        "what": "쇼핑몰 실습에서 페이지 이동과 상세 페이지 라우팅",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Redux Toolkit": [
+      {
+        "what": "쇼핑몰 실습에서 장바구니·사용자 상태를 slice로 관리",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "axios": [
+      {
+        "what": "쇼핑몰 실습에서 서버 데이터 요청",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "styled-components": [
+      {
+        "what": "쇼핑몰 실습에서 컴포넌트 단위 스타일 작성",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Jinja2": [
+      {
+        "what": "Flask·FastAPI 게시판 실습에서 서버 템플릿 렌더링",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Alembic": [
+      {
+        "what": "FastAPI 게시판 실습에서 SQLAlchemy 모델 변경을 마이그레이션으로 관리",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "SQLite": [
+      {
+        "what": "Flask·FastAPI 게시판 실습의 데이터베이스",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "pandas": [
+      {
+        "what": "데이터 전처리 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Matplotlib": [
+      {
+        "what": "그래프 구성 요소와 유형별 시각화 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Seaborn": [
+      {
+        "what": "통계 시각화 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Folium": [
+      {
+        "what": "지도 위에 데이터를 표시하는 시각화 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "BeautifulSoup": [
+      {
+        "what": "웹 페이지에서 영화·도서·뉴스 정보를 수집하는 크롤링 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Selenium": [
+      {
+        "what": "브라우저 자동화로 비동기 페이지의 데이터를 수집하는 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "scikit-learn": [
+      {
+        "what": "선형·로지스틱 회귀, KNN, 나이브 베이즈, 결정 트리, 랜덤 포레스트, K-평균, PCA 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "XGBoost": [
+      {
+        "what": "부스팅 모델 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "LightGBM": [
+      {
+        "what": "부스팅 모델 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "TensorFlow·Keras": [
+      {
+        "what": "인공 신경망과 CNN 이미지 분류(CIFAR-10, 고양이·개) 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "OpenCV": [
+      {
+        "what": "이미지·영상 처리 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "YOLO": [
+      {
+        "what": "객체 탐지 모델 학습과 Streamlit 앱으로 서빙하는 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Hugging Face Transformers": [
+      {
+        "what": "Transformer 모델과 pipeline으로 자연어 처리 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "LangChain": [
+      {
+        "what": "LLM 호출 흐름 구성과 문서 요약 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "LangGraph": [
+      {
+        "what": "AI 에이전트 흐름 구성 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "Pinecone": [
+      {
+        "what": "대화 내용을 임베딩으로 저장해 기억하는 챗봇 실습(벡터 검색)",
+        "where": "AI+X 과정 실습"
+      }
+    ],
+    "MongoDB": [
+      {
+        "what": "챗봇 대화 기록 저장 실습",
+        "where": "AI+X 과정 실습"
+      }
+    ]
+  }
 }
