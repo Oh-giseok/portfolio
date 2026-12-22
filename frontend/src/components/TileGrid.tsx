@@ -222,7 +222,7 @@ function AboutPreview() {
 
 /**
  * Skills 타일: 실무로 다진 기술과 React부터 AI까지 확장한 기술이 서로 반대 방향으로 흐르는 두 줄.
- * 타일에 마우스를 올리면 멈춘다. '동작 줄이기' 설정에서는 전역 규칙으로 애니메이션이 꺼져 멈춘 줄로 보인다.
+ * '동작 줄이기' 설정에서는 전역 규칙으로 애니메이션이 꺼져 멈춘 줄로 보인다.
  */
 function SkillsPreview() {
   return (
@@ -243,7 +243,7 @@ function SkillRow({ label, items, chip, motion }: { label: string; items: string
     <div className="min-w-0">
       <p className="mb-2 text-xs font-bold tracking-wide text-subtle">{label}</p>
       <div className="mask-fade-x overflow-hidden">
-        <div className={`flex w-max ${motion} group-hover:[animation-play-state:paused]`}>
+        <div className={`flex w-max ${motion}`}>
           {/* 같은 목록 두 벌: 앞 벌이 다 지나가면 뒷 벌이 그 자리를 이어받는다 */}
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0 gap-2 pr-2">
