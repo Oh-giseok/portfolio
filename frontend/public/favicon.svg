@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>오</title>
-  <!-- 성 '오'. 진한 바탕(ink #14161a)에 ㅇ은 포인트 파랑, ㅗ는 흰색으로 두 색을 나눴다.
-       글꼴 없이 도형으로 그려 어떤 환경에서도 같게 보인다 -->
-  <rect width="64" height="64" rx="16" fill="#14161a"/>
-  <!-- ㅇ: 파란 굵은 원 -->
-  <circle cx="32" cy="24.5" r="11.5" fill="none" stroke="#4d7bff" stroke-width="7.5"/>
-  <!-- ㅗ: 흰 세로획과 가로획, 끝을 둥글게 -->
-  <g stroke="#fff" stroke-width="7" stroke-linecap="round">
-    <line x1="32" y1="40" x2="32" y2="46"/>
-    <line x1="17" y1="49" x2="47" y2="49"/>
-  </g>
+  <title>minimap</title>
+  <!-- 편집기 미니맵: 들여쓰기된 코드 줄 가운데 지금 보고 있는 한 줄만 파랗게.
+       16px 탭에서도 보이도록 줄을 4개로 줄이고 두껍고 밝게 그린다 -->
+  <rect width="64" height="64" rx="14" fill="#14161a"/>
+  <rect x="10" y="10" width="32" height="8" rx="4" fill="#a3aab8"/>
+  <rect x="18" y="22" width="28" height="8" rx="4" fill="#a3aab8"/>
+  <rect x="26" y="34" width="28" height="8" rx="4" fill="#6b9bff"/>
+  <rect x="10" y="46" width="22" height="8" rx="4" fill="#a3aab8"/>
 </svg>
