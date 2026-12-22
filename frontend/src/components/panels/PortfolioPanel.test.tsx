@@ -32,6 +32,18 @@ describe('PortfolioPanel', () => {
     expect(html).toContain('href="/portfolio"')
   })
 
+  it('href가 있는 링크는 새 탭으로 열리는 링크가 된다', () => {
+    for (const p of projects.filter((p) => p.slug)) {
+      const html = render(p.slug)
+      for (const link of p.links.filter((l) => l.href)) {
+        expect(html).toContain(`href="${link.href}" target="_blank" rel="noreferrer"`)
+      }
+      // GitHub 링크는 제목 아래와 맨 아래 링크 줄, 두 곳에 있다
+      const github = p.links.find((l) => l.label === 'GitHub' && l.href)
+      if (github) expect(html.split(`href="${github.href}"`).length - 1).toBe(2)
+    }
+  })
+
   it('팀 프로젝트는 팀원 담당을 따로 보여 준다', () => {
     for (const p of projects.filter((p) => p.slug && p.team.length > 0)) {
       expect(render(p.slug)).toContain('팀원 담당')

@@ -38,7 +38,8 @@ export type Project = {
   cases: ProjectCase[]
   others: string[]
   note: string
-  links: { label: string; status: string }[]
+  /** href가 있으면 링크로, 없으면 status(미정·미구현 등)를 보여 준다 */
+  links: { label: string; status: string; href?: string }[]
   status: string
 }
 

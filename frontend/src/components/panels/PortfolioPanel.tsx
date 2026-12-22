@@ -135,6 +135,7 @@ function BackLink({ onBack }: { onBack: () => void }) {
 }
 
 function ProjectDetail({ project, onBack, heading }: { project: Project; onBack: () => void; heading: PanelProps }) {
+  const github = project.links.find((link) => link.label === 'GitHub')
   return (
     <article>
       <BackLink onBack={onBack} />
@@ -146,6 +147,12 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
         <PanelHeading {...heading}>{project.name}</PanelHeading>
       </div>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{project.description}</p>
+      {/* 코드를 먼저 보고 싶은 사람을 위해 GitHub 링크를 제목 아래에도 둔다 (맨 아래 링크 줄과 같은 주소) */}
+      {github?.href && (
+        <div className="mt-6">
+          <ExternalLinkButton href={github.href} label={github.label} detail={github.status} />
+        </div>
+      )}
 
       <ChipList label="사용 기술" items={project.stack} />
 
@@ -183,13 +190,38 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
       {project.links.length > 0 && (
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="링크">
           {project.links.map((link) => (
-            <li key={link.label} className="rounded-full bg-white/10 px-3.5 py-2 text-sm">
-              <span className="font-bold">{link.label}</span> <span className="text-white/60">· {link.status}</span>
+            <li key={link.label}>
+              {link.href ? (
+                <ExternalLinkButton href={link.href} label={link.label} detail={link.status} />
+              ) : (
+                <span className="inline-block rounded-full bg-white/10 px-3.5 py-2 text-sm">
+                  <span className="font-bold">{link.label}</span> <span className="text-white/60">· {link.status}</span>
+                </span>
+              )}
             </li>
           ))}
         </ul>
       )}
     </article>
+  )
+}
+
+/** 새 탭에서 열리는 흰 알약 링크 버튼 */
+function ExternalLinkButton({ href, label, detail }: { href: string; label: string; detail: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink transition duration-200 ease-snap hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white"
+    >
+      {label}
+      <span className="font-medium text-muted">{detail}</span>
+      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+        ↗
+      </span>
+      <span className="sr-only">(새 탭에서 열림)</span>
+    </a>
   )
 }
 

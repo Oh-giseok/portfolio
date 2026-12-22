@@ -85,7 +85,8 @@
     "links": [
       {
         "label": "GitHub",
-        "status": "미정"
+        "href": "https://github.com/Oh-giseok/Eatlog",
+        "status": "Oh-giseok/Eatlog"
       },
       {
         "label": "화면 캡처",
@@ -138,7 +139,8 @@
     "links": [
       {
         "label": "GitHub",
-        "status": "미정"
+        "href": "https://github.com/Oh-giseok/story",
+        "status": "Oh-giseok/story"
       },
       {
         "label": "화면 캡처",
@@ -182,7 +184,8 @@
     "links": [
       {
         "label": "GitHub",
-        "status": "미정"
+        "href": "https://github.com/Oh-giseok/five-stack",
+        "status": "Oh-giseok/five-stack"
       },
       {
         "label": "화면 캡처",
@@ -274,7 +277,8 @@
     "links": [
       {
         "label": "GitHub",
-        "status": "미정"
+        "href": "https://github.com/Oh-giseok/portfolio",
+        "status": "Oh-giseok/portfolio"
       },
       {
         "label": "배포 주소",
