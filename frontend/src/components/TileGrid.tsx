@@ -220,22 +220,52 @@ function AboutPreview() {
   )
 }
 
-const CHIP_TILT = ['-rotate-4', 'rotate-3', '-rotate-2', 'rotate-5', '-rotate-3', 'rotate-2']
+/**
+ * Skills 타일: 실무로 다진 기술과 React부터 AI까지 확장한 기술이 서로 반대 방향으로 흐르는 두 줄.
+ * 타일에 마우스를 올리면 멈춘다. '동작 줄이기' 설정에서는 전역 규칙으로 애니메이션이 꺼져 멈춘 줄로 보인다.
+ */
+function SkillsPreview() {
+  return (
+    <div className="grid w-full min-w-0 gap-4">
+      <SkillRow label="실무 약 7년으로 다진 기술" items={skills.tile.practice} chip="bg-page text-ink" motion="animate-marquee" />
+      <SkillRow
+        label="React부터 AI까지 확장한 기술"
+        items={skills.tile.learned}
+        chip="bg-accent/10 text-accent-strong"
+        motion="animate-marquee-reverse"
+      />
+    </div>
+  )
+}
+
+function SkillRow({ label, items, chip, motion }: { label: string; items: string[]; chip: string; motion: string }) {
+  return (
+    <div className="min-w-0">
+      <p className="mb-2 text-xs font-bold tracking-wide text-subtle">{label}</p>
+      <div className="mask-fade-x overflow-hidden">
+        <div className={`flex w-max ${motion} group-hover:[animation-play-state:paused]`}>
+          {/* 같은 목록 두 벌: 앞 벌이 다 지나가면 뒷 벌이 그 자리를 이어받는다 */}
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="flex shrink-0 gap-2 pr-2">
+              {items.map((item) => (
+                <li key={item} className={`rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap ${chip}`}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function Preview({ section }: { section: Exclude<SectionId, 'intro'> }) {
   switch (section) {
     case 'about':
       return <AboutPreview />
     case 'skills':
-      return (
-        <ul className="flex max-w-80 flex-wrap justify-center gap-2">
-          {skills.preview.map((skill, i) => (
-            <li key={skill} className={`rounded-full bg-page px-3.5 py-2 text-sm font-bold ${CHIP_TILT[i % CHIP_TILT.length]}`}>
-              {skill}
-            </li>
-          ))}
-        </ul>
-      )
+      return <SkillsPreview />
     case 'experience':
       return (
         <ol className="grid w-full max-w-80 gap-2.5">

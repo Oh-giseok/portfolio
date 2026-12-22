@@ -1,13 +1,29 @@
 {
   "lead": "실무에서 매일 쓴 기술과, 과정에서 새로 배워 프로젝트에 쓴 기술을 나눠 적었습니다.",
-  "preview": [
-    "React",
-    "TypeScript",
-    "Vue.js",
-    "Sass",
-    "FastAPI",
-    "GA4 · GTM"
-  ],
+  "tile": {
+    "practice": [
+      "HTML",
+      "CSS",
+      "Sass",
+      "JavaScript",
+      "jQuery",
+      "Vue.js",
+      "GA4",
+      "GTM"
+    ],
+    "learned": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "FastAPI",
+      "Flask",
+      "PostgreSQL",
+      "OpenAI API",
+      "Streamlit",
+      "CatBoost"
+    ]
+  },
   "groups": [
     {
       "title": "실무 (약 7년)",
