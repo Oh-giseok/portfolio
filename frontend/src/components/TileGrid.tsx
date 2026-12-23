@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { experience, keywords, profile, projects, skills } from '../data'
+import { projectShots } from '../data/projectShots'
 import { pathFor, SECTION_IDS, type SectionId } from '../lib/routes'
 import { SECTIONS, TONE } from '../lib/sections'
 
@@ -11,6 +12,9 @@ type Props = {
   /** 닫은 뒤 포커스를 돌려줄 타일 링크 */
   linkRef: (section: SectionId, el: HTMLAnchorElement | null) => void
 }
+
+/** Portfolio 타일에 겹쳐 놓을 프로젝트(slug), 뒤에서 앞 순서 */
+const DECK = ['story', 'gem', 'eatlicious', 'eatlog', 'portfolio-site']
 
 export function TileGrid({ hidden, onOpen, surfaceRef, linkRef }: Props) {
   return (
@@ -279,15 +283,36 @@ function Preview({ section }: { section: Exclude<SectionId, 'intro'> }) {
         </ol>
       )
     case 'portfolio': {
-      const names = projects.slice(0, 3).map((p) => p.name).reverse()
-      const layers = ['-translate-x-7 translate-y-2.5 -rotate-8 bg-white/10', '-translate-y-1 rotate-2 bg-white/15', 'translate-x-7 -translate-y-4 rotate-9 bg-surface text-ink']
+      // 뒤에서 앞 순서로 쌓는다. 마지막이 맨 앞 카드
+      const deck = DECK.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined)
+      // 같은 각도로 계단처럼 쌓아, 뒤 카드의 이름(왼쪽 아래)이 앞 카드에 가리지 않게 한다
+      const layers = [
+        '-translate-x-14 translate-y-12',
+        '-translate-x-7 translate-y-6',
+        '',
+        'translate-x-7 -translate-y-6',
+        'translate-x-14 -translate-y-12',
+      ]
       return (
-        <div className="relative h-32 w-48">
-          {names.map((name, i) => (
-            <span key={name} className={`absolute inset-0 flex items-end rounded-xl p-3 text-sm font-extrabold ring-1 ring-white/15 ${layers[i]}`}>
-              {name}
-            </span>
-          ))}
+        // 카드가 위아래로 퍼진 만큼 my로 자리를 잡아, 모바일에서 타일 높이가 모자라지 않게 한다
+        <div className="relative my-14 h-22 w-40 -rotate-3">
+          {deck.map((p, i) => {
+            const shot = projectShots[p.slug]
+            return (
+              <span key={p.slug} className={`absolute inset-0 flex items-end overflow-hidden rounded-lg bg-ink px-2.5 pb-1 text-xs leading-5 font-extrabold shadow-lg shadow-black/40 ring-1 ring-white/15 ${layers[i]}`}>
+                {shot ? (
+                  <>
+                    <img src={shot.src} width={shot.width} height={shot.height} alt="" className="absolute inset-0 size-full object-cover object-top" />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-ink/80 to-transparent" />
+                  </>
+                ) : (
+                  // 캡처가 없는 카드는 불투명하게 칠해 뒤 카드가 비치지 않게 한다
+                  <span aria-hidden="true" className="absolute inset-0 bg-white/15" />
+                )}
+                <span className="relative text-white">{p.name}</span>
+              </span>
+            )
+          })}
         </div>
       )
     }
