@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react'
 import { findProject, projects, type Project, type ProjectCase } from '../../data'
 import { pathFor } from '../../lib/routes'
+import { projectScreens, type ProjectScreen } from '../../data/projectShots'
 import { PanelHeading, type PanelProps } from '../PanelParts'
 
 type Props = PanelProps & {
@@ -136,6 +137,8 @@ function BackLink({ onBack }: { onBack: () => void }) {
 
 function ProjectDetail({ project, onBack, heading }: { project: Project; onBack: () => void; heading: PanelProps }) {
   const github = project.links.find((link) => link.label === 'GitHub')
+  const screens = projectScreens[project.slug] ?? []
+  const site = project.links.find((link) => link.label === '배포 주소' && link.href)
   return (
     <article>
       <BackLink onBack={onBack} />
@@ -155,6 +158,19 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
       )}
 
       <ChipList label="사용 기술" items={project.stack} />
+
+      {screens.length > 0 && (
+        <section className="mt-10" aria-label="화면">
+          <ScreenShot screen={screens[0]} host={site?.status} />
+          {screens.length > 1 && (
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {screens.slice(1).map((s) => (
+                <ScreenShot key={s.caption} screen={s} small />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       <Block title="담당 범위">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -203,6 +219,26 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
         </ul>
       )}
     </article>
+  )
+}
+
+/** 브라우저 창 모양 틀에 넣은 화면 캡처. host가 있으면 주소창에 보여 준다. small은 아래 추가 화면용 */
+function ScreenShot({ screen, host, small = false }: { screen: ProjectScreen; host?: string; small?: boolean }) {
+  return (
+    <figure>
+      <div className="overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/15">
+        <div className={`flex items-center gap-3 ${small ? 'px-3 py-2' : 'px-4 py-2.5'}`} aria-hidden="true">
+          <span className="flex gap-1.5">
+            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-white/25`} />
+            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-white/25`} />
+            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-white/25`} />
+          </span>
+          {host && <span className="min-w-0 truncate rounded-md bg-white/10 px-3 py-0.5 text-xs text-white/65">{host}</span>}
+        </div>
+        <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" className="block h-auto w-full" />
+      </div>
+      <figcaption className={`mt-2.5 text-white/65 ${small ? 'text-xs' : 'text-sm'}`}>{screen.caption}</figcaption>
+    </figure>
   )
 }
 

@@ -1,28 +1,126 @@
-// 프로젝트 메인 화면 캡처. 메인 타일 카드에 쓴다. 캡처가 없는 프로젝트는 이름만 보인다.
-import eatliciousMain from '../assets/projects/eatlicious-main.png'
-import gemMain from '../assets/projects/gem-main.png'
-import portfolioMain from '../assets/projects/portfolio-main.png'
+// 프로젝트 화면 캡처. 첫 장은 메인 Portfolio 타일과 상세 맨 위에, 나머지는 상세의 추가 화면에 쓴다.
+// 2026-12-23에 배포 사이트(포트폴리오는 로컬 개발 서버)를 1262×704로 캡처했다.
+// Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진은 흐리게 처리했다.
+import eatliciousRecipeDetail from '../assets/projects/eatlicious-recipe-detail.jpg'
+import eatliciousRecipes from '../assets/projects/eatlicious-recipes.jpg'
+import eatliciousScreen from '../assets/projects/eatlicious-screen.jpg'
+import eatlogCrm from '../assets/projects/eatlog-crm.jpg'
+import eatlogHome from '../assets/projects/eatlog-home.jpg'
+import eatlogScreen from '../assets/projects/eatlog-screen.jpg'
+import gemCountry from '../assets/projects/gem-country.jpg'
+import gemModels from '../assets/projects/gem-models.jpg'
+import gemScenario from '../assets/projects/gem-scenario.jpg'
+import gemScreen from '../assets/projects/gem-screen.jpg'
+import portfolioAbout from '../assets/projects/portfolio-about.jpg'
+import portfolioScreen from '../assets/projects/portfolio-screen.jpg'
+import portfolioSkills from '../assets/projects/portfolio-skills.jpg'
+import storyFeed from '../assets/projects/story-feed.jpg'
+import storyScreen from '../assets/projects/story-screen.jpg'
 
-export type ProjectShot = { src: string; width: number; height: number; alt: string }
+export type ProjectScreen = { src: string; width: number; height: number; alt: string; caption: string }
+
+const SIZE = { width: 1262, height: 704 }
 
 /** key는 projects.json의 slug */
-export const projectShots: Record<string, ProjectShot> = {
-  eatlicious: {
-    src: eatliciousMain,
-    width: 630,
-    height: 352,
-    alt: 'Eatlicious 메인 화면. "냉장고를 열면 오늘의 메뉴가 보여요" 제목, 냉장고 사진으로 재료를 기록하는 버튼, 선반 네 칸에 식재료가 놓인 그림이 있다.',
-  },
-  gem: {
-    src: gemMain,
-    width: 630,
-    height: 352,
-    alt: 'GEM(글로벌 수출 관리) 메인 화면. 왼쪽 메뉴와 국가별 분석, 품목별 수요, 생산 시나리오 세 카드가 놓여 있다.',
-  },
-  'portfolio-site': {
-    src: portfolioMain,
-    width: 640,
-    height: 400,
-    alt: '포트폴리오 메인 화면. Intro, About, Skills, Experience, Portfolio, Contact 여섯 타일이 3열 2행으로 놓여 있다.',
-  },
+export const projectScreens: Record<string, ProjectScreen[]> = {
+  eatlog: [
+    {
+      src: eatlogHome,
+      ...SIZE,
+      alt: 'Eatlog 고객 홈 화면. 상단에 eatlog 로고와 음식점·메뉴 검색창, 지역(수원) 선택, "단골 매장 소식 놓치지 마세요" 배너, 다가오는 일정에 MBC 웨이팅 1번 카드가 있다.',
+      caption: '고객 홈 (로그인 후)',
+    },
+    {
+      src: eatlogCrm,
+      ...SIZE,
+      alt: 'Eatlog 매장 CRM 대시보드. 왼쪽 메뉴(대시보드, 예약·좌석, 웨이팅, 고객 CRM, 이벤트·쿠폰, 불편 접수, 리뷰, 분석 리포트, 매장 설정, 직원 관리)와 테이블 현황, 웨이팅 현황, 오늘 방문, 오늘 예약 현황, 매출·방문 추이 카드가 있다.',
+      caption: '매장 CRM 대시보드 · 화면은 팀원 담당(초기 레이아웃 참여), 오른쪽 아래 매장 AI 에이전트는 시세 판정·보고서 저장 버그(#4·#6·#7) 수정',
+    },
+    {
+      src: eatlogScreen,
+      ...SIZE,
+      alt: 'Eatlog 배포 사이트 첫 화면. eatlog 로고, "당신의 다음 맛집은?" 제목, 카카오·네이버·구글 간편 로그인 버튼이 카드 안에 놓여 있다.',
+      caption: '첫 화면 (간편 로그인)',
+    },
+  ],
+  story: [
+    {
+      src: storyFeed,
+      ...SIZE,
+      alt: 'Story 메인 피드 화면. 검색창, 스토리 줄(얼굴 사진은 흐리게 처리), 크리스마스 트리가 있는 식당 사진 게시물이 있다.',
+      caption: '메인 피드 (로그인 후, 스토리 얼굴 사진은 흐리게 처리)',
+    },
+    {
+      src: storyScreen,
+      ...SIZE,
+      alt: 'Story 배포 사이트 첫 화면. 5story 로고 아래에 아이디·비밀번호 입력칸과 로그인 버튼이 있다.',
+      caption: '첫 화면 (로그인)',
+    },
+  ],
+  gem: [
+    {
+      src: gemScreen,
+      ...SIZE,
+      alt: 'GEM 배포 사이트 메인 화면. 왼쪽 메뉴(메인, 국가별 분석, 품목별 수요, 생산 시나리오, 모델 비교)와 "GEM | 글로벌 수출 관리" 제목, 국가별 분석·품목별 수요·생산 시나리오 세 카드가 있다.',
+      caption: '메인',
+    },
+    {
+      src: gemCountry,
+      ...SIZE,
+      alt: 'GEM 국가별 분석 화면. 국가·품목·연도·분기 선택 칸 아래에 2024년 1분기 국가별 실제 수출액 막대그래프(중국, 미국, 일본 순)와 중국의 과거 수출 실적 그래프가 있다.',
+      caption: '국가별 분석',
+    },
+    {
+      src: gemScenario,
+      ...SIZE,
+      alt: 'GEM 생산 시나리오 화면. 국가·품목·목표 비중·기업 단가·시작 재고·안전재고율과 분기별 입고량·생산능력 입력칸, 시나리오 계산 버튼이 있다.',
+      caption: '생산 시나리오',
+    },
+    {
+      src: gemModels,
+      ...SIZE,
+      alt: 'GEM 모델 비교 화면. 세부지표(검증 WAPE)와 정렬을 고르는 칸 아래에 XGBoost, Extra Trees, Random Forest 설정별 검증 WAPE 막대그래프가 있다.',
+      caption: '모델 비교',
+    },
+  ],
+  eatlicious: [
+    {
+      src: eatliciousScreen,
+      ...SIZE,
+      alt: 'Eatlicious 배포 사이트 메인 화면. "냉장고를 열면 오늘의 메뉴가 보여요" 제목과 냉장고 사진으로 재료를 기록하는 버튼, 선반 네 칸에 식재료가 놓인 그림, 아래에 내 냉장고·먼저 먹기·추천 메뉴 개수가 있다.',
+      caption: '메인',
+    },
+    {
+      src: eatliciousRecipes,
+      ...SIZE,
+      alt: 'Eatlicious 레시피 찾기 화면. 내 냉장고 재료를 활용한 추천 아래에 채소 달걀말이(18분), 두부 달걀국(20분) 카드와 보유 재료 표시가 있다.',
+      caption: '레시피 찾기',
+    },
+    {
+      src: eatliciousRecipeDetail,
+      ...SIZE,
+      alt: 'Eatlicious 레시피 상세 창. 채소 달걀말이의 필요한 재료(달걀·당근·대파 보유 중, 소금 기본 양념)와 만드는 순서 네 단계가 있다.',
+      caption: '레시피 상세',
+    },
+  ],
+  'portfolio-site': [
+    {
+      src: portfolioScreen,
+      ...SIZE,
+      alt: '포트폴리오 메인 화면. Intro, About, Skills, Experience, Portfolio, Contact 여섯 타일이 3열 2행으로 놓여 있다.',
+      caption: '메인 (로컬 개발 서버, 배포 전)',
+    },
+    {
+      src: portfolioAbout,
+      ...SIZE,
+      alt: '포트폴리오 About 화면. "퍼블리싱으로 시작해, 화면 뒤까지 다루는 개발자" 제목과 소개 문장, 약 7년·3곳·+15%·30% 네 개 성과 카드, 걸어온 흐름 타임라인 시작 부분이 있다.',
+      caption: 'About',
+    },
+    {
+      src: portfolioSkills,
+      ...SIZE,
+      alt: '포트폴리오 Skills 화면. 소개 문장과 분야 필터 버튼(전체 54, 실무, 웹 분석, 프론트엔드 등) 아래에 HTML, CSS, Sass, JavaScript, Vue.js, React 같은 기술 이름이 큰 글자로 이어져 있다.',
+      caption: 'Skills',
+    },
+  ],
 }

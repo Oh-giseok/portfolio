@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { experience, keywords, profile, projects, skills } from '../data'
-import { projectShots } from '../data/projectShots'
+import { projectScreens } from '../data/projectShots'
 import { pathFor, SECTION_IDS, type SectionId } from '../lib/routes'
 import { SECTIONS, TONE } from '../lib/sections'
 
@@ -13,8 +13,9 @@ type Props = {
   linkRef: (section: SectionId, el: HTMLAnchorElement | null) => void
 }
 
-/** Portfolio 타일에 겹쳐 놓을 프로젝트(slug), 뒤에서 앞 순서 */
-const DECK = ['story', 'gem', 'eatlicious', 'eatlog', 'portfolio-site']
+/** Portfolio 타일에서 차례로 보여 줄 프로젝트(slug) */
+const DECK = ['story', 'gem', 'eatlicious', 'eatlog']
+const SHOWCASE_MS = 3000
 
 export function TileGrid({ hidden, onOpen, surfaceRef, linkRef }: Props) {
   return (
@@ -165,6 +166,78 @@ function IntroHeadline() {
 const STEP_MS = 2500
 
 /**
+ * 새 화면은 위에서 내려와 이전 화면을 덮는다. 이전 화면은 그 아래 그대로 두고,
+ * 나머지는 전환 없이 창 위쪽 밖에서 기다린다.
+ */
+function slideClass(i: number, active: number, count: number) {
+  if (i === active) return 'z-10 translate-y-0 shadow-xl shadow-black/40 transition-transform duration-700 ease-out'
+  if (i === (active - 1 + count) % count) return 'translate-y-0'
+  return '-translate-y-full'
+}
+
+/** 큰 브라우저 창 하나에 프로젝트 화면을 차례로 보여 주고, 아래 이름 줄로 지금 보이는 프로젝트를 표시한다 */
+function PortfolioPreview() {
+  const deck = DECK.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined)
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActive((i) => (i + 1) % deck.length)
+    }, SHOWCASE_MS)
+    return () => window.clearInterval(timer)
+  }, [deck.length])
+
+  const host = deck[active]?.links.find((link) => link.label === '배포 주소' && link.href)?.status
+
+  return (
+    <div className="w-full max-w-72">
+      <div className="relative">
+        {/* 뒤에 겹친 두 장: 프로젝트가 여러 개라는 느낌만 준다 */}
+        <span className="absolute inset-x-5 -top-3 h-full rounded-xl bg-white/5 ring-1 ring-white/10" />
+        <span className="absolute inset-x-2.5 -top-1.5 h-full rounded-xl bg-white/10 ring-1 ring-white/10" />
+        <div className="relative overflow-hidden rounded-xl bg-ink shadow-2xl shadow-black/60 ring-1 ring-white/20">
+          <div className="flex items-center gap-2 bg-white/10 px-2.5 py-1.5">
+            <span className="flex gap-1">
+              <span className="size-1.5 rounded-full bg-white/35" />
+              <span className="size-1.5 rounded-full bg-white/35" />
+              <span className="size-1.5 rounded-full bg-white/35" />
+            </span>
+            <span className="min-w-0 flex-1 truncate rounded bg-white/10 px-2 py-px text-[0.625rem] text-white/60">{host}</span>
+          </div>
+          <div className="relative aspect-video overflow-hidden">
+            {deck.map((p, i) => {
+              const shot = projectScreens[p.slug]?.[0]
+              return (
+                shot && (
+                  <img
+                    key={p.slug}
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt=""
+                    loading="lazy"
+                    className={`absolute inset-0 size-full object-cover object-top ${slideClass(i, active, deck.length)}`}
+                  />
+                )
+              )
+            })}
+          </div>
+        </div>
+      </div>
+      <ol className="mt-4 grid grid-cols-4 gap-2 text-center text-xs font-bold">
+        {deck.map((p, i) => (
+          <li key={p.slug} className={`transition-colors duration-500 ${i === active ? 'text-white' : 'text-white/40'}`}>
+            {p.name}
+            <span className={`mx-auto mt-1.5 block h-0.5 rounded-full transition-all duration-500 ${i === active ? 'w-6 bg-white' : 'w-1.5 bg-white/30'}`} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+/**
  * About 타일: "퍼블리싱 → Vue.js → React → FastAPI·AI" 성장 흐름을 한 단계씩 따라가는 진행선.
  * 점이 차례로 켜지고 선이 채워지며, 아래에 그 단계의 설명이 바뀐다. 끝까지 가면 처음부터 다시 한다.
  * '동작 줄이기' 설정에서는 마지막 단계까지 모두 켜진 상태로 멈춰 있다.
@@ -282,40 +355,8 @@ function Preview({ section }: { section: Exclude<SectionId, 'intro'> }) {
           ))}
         </ol>
       )
-    case 'portfolio': {
-      // 뒤에서 앞 순서로 쌓는다. 마지막이 맨 앞 카드
-      const deck = DECK.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined)
-      // 같은 각도로 계단처럼 쌓아, 뒤 카드의 이름(왼쪽 아래)이 앞 카드에 가리지 않게 한다
-      const layers = [
-        '-translate-x-14 translate-y-12',
-        '-translate-x-7 translate-y-6',
-        '',
-        'translate-x-7 -translate-y-6',
-        'translate-x-14 -translate-y-12',
-      ]
-      return (
-        // 카드가 위아래로 퍼진 만큼 my로 자리를 잡아, 모바일에서 타일 높이가 모자라지 않게 한다
-        <div className="relative my-14 h-22 w-40 -rotate-3">
-          {deck.map((p, i) => {
-            const shot = projectShots[p.slug]
-            return (
-              <span key={p.slug} className={`absolute inset-0 flex items-end overflow-hidden rounded-lg bg-ink px-2.5 pb-1 text-xs leading-5 font-extrabold shadow-lg shadow-black/40 ring-1 ring-white/15 ${layers[i]}`}>
-                {shot ? (
-                  <>
-                    <img src={shot.src} width={shot.width} height={shot.height} alt="" className="absolute inset-0 size-full object-cover object-top" />
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-ink/80 to-transparent" />
-                  </>
-                ) : (
-                  // 캡처가 없는 카드는 불투명하게 칠해 뒤 카드가 비치지 않게 한다
-                  <span aria-hidden="true" className="absolute inset-0 bg-white/15" />
-                )}
-                <span className="relative text-white">{p.name}</span>
-              </span>
-            )
-          })}
-        </div>
-      )
-    }
+    case 'portfolio':
+      return <PortfolioPreview />
     case 'contact':
       return (
         <p className="text-center text-2xl leading-snug font-extrabold tracking-tight">

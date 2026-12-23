@@ -50,7 +50,7 @@ block-beta
     about["About (파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
     skills["Skills<br/>대표 기술 6개"]
     exp["Experience<br/>회사별 기간"]
-    port["Portfolio (검정)<br/>프로젝트 카드 3장 겹침"]
+    port["Portfolio (검정)<br/>브라우저 창 하나에 프로젝트 4개가 위에서 내려오며 바뀜"]
     contact["Contact<br/>함께 만들 화면이 있다면"]
     space:2
     chat["챗봇 버튼 (미구현)<br/>오른쪽 아래 고정"]
@@ -120,7 +120,9 @@ block-beta
     meta["팀 프로젝트 · 인원 · 기간"]
     title["프로젝트 이름 h1"]
     desc["한 줄 소개"]
+    github["GitHub 버튼"]
     stack["사용 기술 칩"]
+    screen["화면 캡처 (브라우저 창 틀 · 주소 · 설명)"]
     block:role
         columns 2
         mine["내 담당"]
@@ -128,11 +130,12 @@ block-beta
     end
     cases["해결한 문제 카드<br/>영역 · 제목 · 문제 / 원인 / 해결 / 결과 · 키워드"]
     others["그 밖에 한 일"]
-    links["링크 (GitHub 미정, 화면 캡처 미구현)"]
+    links["링크 (GitHub · 배포 주소, 새 탭)"]
 ```
 
 - 문제·원인·결과는 원자료에 있을 때만 보입니다. 없는 내용을 채우지 않습니다.
 - 퍼블리싱 실무는 화면 캡처와 사이트 주소 없이 글로만 소개합니다([경력](career.md) 참고).
+- 화면 캡처는 2026-12-23에 배포 사이트를 찍은 것입니다. Eatlog·Story의 로그인 후 화면은 본인이 캡처한 것을 16:9로 맞췄고(Story 스토리 줄의 얼굴 사진은 흐리게 처리), 포트폴리오는 배포 전이라 로컬 화면입니다.
 
 ## 6. 모바일 (360px)
 
