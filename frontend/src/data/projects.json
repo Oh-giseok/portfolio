@@ -89,6 +89,11 @@
         "status": "Oh-giseok/Eatlog"
       },
       {
+        "label": "배포 주소",
+        "href": "https://eatlog-ten.vercel.app",
+        "status": "eatlog-ten.vercel.app"
+      },
+      {
         "label": "화면 캡처",
         "status": "미구현"
       }
@@ -143,6 +148,11 @@
         "status": "Oh-giseok/story"
       },
       {
+        "label": "배포 주소",
+        "href": "https://story-sns.onrender.com",
+        "status": "story-sns.onrender.com"
+      },
+      {
         "label": "화면 캡처",
         "status": "미구현"
       }
@@ -186,6 +196,11 @@
         "label": "GitHub",
         "href": "https://github.com/Oh-giseok/five-stack",
         "status": "Oh-giseok/five-stack"
+      },
+      {
+        "label": "배포 주소",
+        "href": "https://gem-export-management.streamlit.app/",
+        "status": "gem-export-management.streamlit.app"
       },
       {
         "label": "화면 캡처",
