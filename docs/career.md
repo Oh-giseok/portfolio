@@ -62,7 +62,7 @@ ABOUT의 "걸어온 흐름" (About 흐름에서는 회사 이름 대신 업종�
   - 데이터: pandas, Matplotlib·Seaborn·Folium, BeautifulSoup·Selenium 크롤링
   - 머신러닝·딥러닝: scikit-learn, XGBoost, LightGBM, TensorFlow·Keras CNN, OpenCV, YOLO, Streamlit 서빙
   - 자연어·LLM: Hugging Face Transformers, OpenAI API, LangChain, LangGraph, 도구 호출(Tavily), Pinecone 벡터 검색, MongoDB 대화 기록
-- 개인 프로젝트: 이 포트폴리오 사이트와 "저에 대해 물어보세요" 챗봇
+- 개인 프로젝트: 이 포트폴리오 사이트와 "저에 대해 물어보세요" 챗봇, Eatlicious(냉장고 재료 기록·레시피 추천 웹 앱, Flask·OpenAI API, 2026.11~, https://github.com/Oh-giseok/Eatlicious)
 
 ---
 
