@@ -269,7 +269,8 @@
     ],
     "others": [
       "화면은 프레임워크 없이 HTML·CSS·JavaScript로 만들었고, 사용자 입력은 이스케이프해서 화면에 넣습니다.",
-      "Railway에 배포했습니다. DB 파일은 Railway 볼륨 경로를 따르게 해 두었습니다(Procfile, gunicorn)."
+      "Railway에 배포했습니다. DB 파일은 Railway 볼륨 경로를 따르게 해 두었습니다(Procfile, gunicorn).",
+      "배포 사이트는 API 비용 때문에 사진 인식을 \"예시 결과\"로 보여 줍니다. 사진은 보내거나 저장하지 않고, OPENAI_API_KEY를 넣은 환경에서만 실제 AI 인식을 합니다."
     ],
     "note": "레시피는 앱 안에 적어 둔 7개 중에서 추천합니다.",
     "links": [
