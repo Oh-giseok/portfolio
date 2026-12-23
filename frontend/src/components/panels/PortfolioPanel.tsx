@@ -73,12 +73,12 @@ function ProjectCard({
   const body = (
     <>
       <h2 className="text-xl font-bold">{project.name}</h2>
-      <p className="mt-1 text-sm text-white/65">{project.meta}</p>
-      <p className="mt-3 leading-relaxed text-white/90">{project.summary}</p>
+      <p className="mt-1 text-sm text-muted">{project.meta}</p>
+      <p className="mt-3 leading-relaxed text-ink">{project.summary}</p>
       {project.tags.length > 0 && (
         <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="담당과 기술">
           {project.tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-white/10 px-2.5 py-1 text-xs">
+            <li key={tag} className="rounded-full bg-page px-2.5 py-1 text-xs">
               {tag}
             </li>
           ))}
@@ -86,13 +86,13 @@ function ProjectCard({
       )}
     </>
   )
-  const box = 'flex h-full flex-col rounded-2xl bg-white/5 p-6 ring-1 ring-white/10'
+  const box = 'flex h-full flex-col rounded-2xl bg-surface p-6 ring-1 ring-line'
 
   if (!project.slug) {
     return (
       <article className={box}>
         {body}
-        <p className="mt-auto pt-3.5 text-sm text-white/60">{project.status}</p>
+        <p className="mt-auto pt-3.5 text-sm text-muted">{project.status}</p>
       </article>
     )
   }
@@ -106,10 +106,10 @@ function ProjectCard({
         e.preventDefault()
         onOpen()
       }}
-      className={`${box} group transition-colors hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white`}
+      className={`${box} group transition-colors hover:bg-page focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink`}
     >
       {body}
-      <p className="mt-auto pt-3.5 text-sm font-bold text-white/80">
+      <p className="mt-auto pt-3.5 text-sm font-bold text-ink">
         {project.status}{' '}
         <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
           →
@@ -128,7 +128,7 @@ function BackLink({ onBack }: { onBack: () => void }) {
         e.preventDefault()
         onBack()
       }}
-      className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-white/80 underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white"
+      className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-ink underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
       <span aria-hidden="true">←</span> 프로젝트 목록
     </a>
@@ -142,14 +142,14 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
   return (
     <article>
       <BackLink onBack={onBack} />
-      <p className="mt-8 text-sm text-white/65">
+      <p className="mt-8 text-sm text-muted">
         {project.meta}
         {project.period && ` · ${project.period}`}
       </p>
       <div className="mt-2">
         <PanelHeading {...heading}>{project.name}</PanelHeading>
       </div>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{project.description}</p>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink">{project.description}</p>
       {/* 코드를 먼저 보고 싶은 사람을 위해 GitHub 링크를 제목 아래에도 둔다 (맨 아래 링크 줄과 같은 주소) */}
       {github?.href && (
         <div className="mt-6">
@@ -193,7 +193,7 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
 
       {project.others.length > 0 && (
         <Block title={project.cases.length > 0 ? '그 밖에 한 일' : '한 일'}>
-          <ul className="list-disc pl-5 leading-loose text-white/90">
+          <ul className="list-disc pl-5 leading-loose text-ink">
             {project.others.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -201,7 +201,7 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
         </Block>
       )}
 
-      {project.note && <p className="mt-10 text-sm text-white/60">{project.note}</p>}
+      {project.note && <p className="mt-10 text-sm text-muted">{project.note}</p>}
 
       {project.links.length > 0 && (
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="링크">
@@ -210,8 +210,8 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
               {link.href ? (
                 <ExternalLinkButton href={link.href} label={link.label} detail={link.status} />
               ) : (
-                <span className="inline-block rounded-full bg-white/10 px-3.5 py-2 text-sm">
-                  <span className="font-bold">{link.label}</span> <span className="text-white/60">· {link.status}</span>
+                <span className="inline-block rounded-full bg-page px-3.5 py-2 text-sm">
+                  <span className="font-bold">{link.label}</span> <span className="text-muted">· {link.status}</span>
                 </span>
               )}
             </li>
@@ -226,18 +226,18 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
 function ScreenShot({ screen, host, small = false }: { screen: ProjectScreen; host?: string; small?: boolean }) {
   return (
     <figure>
-      <div className="overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/15">
+      <div className="overflow-hidden rounded-xl bg-page ring-1 ring-line">
         <div className={`flex items-center gap-3 ${small ? 'px-3 py-2' : 'px-4 py-2.5'}`} aria-hidden="true">
           <span className="flex gap-1.5">
-            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-white/25`} />
-            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-white/25`} />
-            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-white/25`} />
+            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-line`} />
+            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-line`} />
+            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-line`} />
           </span>
-          {host && <span className="min-w-0 truncate rounded-md bg-white/10 px-3 py-0.5 text-xs text-white/65">{host}</span>}
+          {host && <span className="min-w-0 truncate rounded-md bg-surface px-3 py-0.5 text-xs text-muted">{host}</span>}
         </div>
         <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" className="block h-auto w-full" />
       </div>
-      <figcaption className={`mt-2.5 text-white/65 ${small ? 'text-xs' : 'text-sm'}`}>{screen.caption}</figcaption>
+      <figcaption className={`mt-2.5 text-muted ${small ? 'text-xs' : 'text-sm'}`}>{screen.caption}</figcaption>
     </figure>
   )
 }
@@ -249,10 +249,10 @@ function ExternalLinkButton({ href, label, detail }: { href: string; label: stri
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink transition duration-200 ease-snap hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30 active:translate-y-0 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white"
+      className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition duration-200 ease-snap hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/20 active:translate-y-0 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
       {label}
-      <span className="font-medium text-muted">{detail}</span>
+      <span className="font-medium text-white/70">{detail}</span>
       <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
         ↗
       </span>
@@ -274,7 +274,7 @@ function ChipList({ label, items }: { label: string; items: string[] }) {
   return (
     <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={label}>
       {items.map((item) => (
-        <li key={item} className="rounded-full bg-white/10 px-3 py-1.5 text-sm">
+        <li key={item} className="rounded-full bg-page px-3 py-1.5 text-sm">
           {item}
         </li>
       ))}
@@ -284,9 +284,9 @@ function ChipList({ label, items }: { label: string; items: string[] }) {
 
 function RoleList({ title, items, muted = false }: { title: string; items: string[]; muted?: boolean }) {
   return (
-    <div className={`rounded-2xl p-5 ring-1 ${muted ? 'ring-white/10' : 'bg-white/5 ring-white/15'}`}>
-      <h3 className={`text-sm font-bold ${muted ? 'text-white/60' : 'text-white'}`}>{title}</h3>
-      <ul className={`mt-2 list-disc pl-5 leading-relaxed ${muted ? 'text-white/60' : 'text-white/90'}`}>
+    <div className={`rounded-2xl p-5 ring-1 ${muted ? 'ring-line' : 'bg-page ring-line'}`}>
+      <h3 className={`text-sm font-bold ${muted ? 'text-muted' : 'text-ink'}`}>{title}</h3>
+      <ul className={`mt-2 list-disc pl-5 leading-relaxed ${muted ? 'text-muted' : 'text-ink'}`}>
         {items.map((item) => (
           <li key={item} className="mt-1">
             {item}
@@ -305,22 +305,22 @@ function CaseCard({ item }: { item: ProjectCase }) {
     ['결과', item.result],
   ]
   return (
-    <article className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-      <p className="text-xs font-bold tracking-wide text-white/60">{item.area}</p>
+    <article className="rounded-2xl bg-surface p-6 ring-1 ring-line">
+      <p className="text-xs font-bold tracking-wide text-muted">{item.area}</p>
       <h3 className="mt-1 text-lg font-bold">{item.title}</h3>
       <dl className="mt-4 grid gap-3 sm:grid-cols-[3.5rem_1fr]">
         {rows
           .filter((row): row is [string, string] => Boolean(row[1]))
           .map(([term, desc]) => (
             <div key={term} className="contents">
-              <dt className="text-sm font-bold text-white/60 sm:pt-0.5">{term}</dt>
-              <dd className="leading-relaxed text-white/90">{desc}</dd>
+              <dt className="text-sm font-bold text-muted sm:pt-0.5">{term}</dt>
+              <dd className="leading-relaxed text-ink">{desc}</dd>
             </div>
           ))}
       </dl>
       <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="키워드">
         {item.keywords.map((k) => (
-          <li key={k} className="rounded-full bg-white/10 px-2.5 py-1 text-xs">
+          <li key={k} className="rounded-full bg-page px-2.5 py-1 text-xs">
             {k}
           </li>
         ))}

@@ -16,6 +16,8 @@ export type SectionMeta = {
   title: string
   sub: string
   tone: Tone
+  /** 펼친 화면만 타일과 다른 톤을 쓸 때 */
+  panelTone?: Tone
   /** 타일 링크의 접근 가능한 이름 */
   label: string
 }
@@ -25,6 +27,6 @@ export const SECTIONS: Record<SectionId, SectionMeta> = {
   about: { title: 'About', sub: '퍼블리싱에서 화면 뒤까지', tone: 'accent', label: 'About 열기: 퍼블리싱에서 화면 뒤까지' },
   skills: { title: 'Skills', sub: '화면부터 서버까지', tone: 'light', label: 'Skills 열기: 화면부터 서버까지 다루는 기술' },
   experience: { title: 'Experience', sub: '약 7년의 실무', tone: 'light', label: 'Experience 열기: 약 7년의 실무' },
-  portfolio: { title: 'Portfolio', sub: '팀·개인 프로젝트와 실무', tone: 'ink', label: 'Portfolio 열기: 팀·개인 프로젝트와 실무' },
+  portfolio: { title: 'Portfolio', sub: '팀·개인 프로젝트와 실무', tone: 'ink', panelTone: 'light', label: 'Portfolio 열기: 팀·개인 프로젝트와 실무' },
   contact: { title: 'Contact', sub: '이메일 · GitHub · 이력서', tone: 'light', label: 'Contact 열기: 이메일, GitHub, 이력서' },
 }

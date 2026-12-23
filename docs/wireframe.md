@@ -50,7 +50,7 @@ block-beta
     about["About (파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
     skills["Skills<br/>대표 기술 6개"]
     exp["Experience<br/>회사별 기간"]
-    port["Portfolio (검정)<br/>브라우저 창 하나에 프로젝트 4개가 위에서 내려오며 바뀜"]
+    port["Portfolio (검정, 펼친 화면은 흰색)<br/>브라우저 창 하나에 프로젝트 4개가 위에서 내려오며 바뀜"]
     contact["Contact<br/>함께 만들 화면이 있다면"]
     space:2
     chat["챗봇 버튼 (미구현)<br/>오른쪽 아래 고정"]

@@ -22,7 +22,7 @@ type Props = {
 
 export function SectionPanel({ section, project, onOpenProject, onClose, surfaceRef, headingRef }: Props) {
   const meta = SECTIONS[section]
-  const tone = TONE[meta.tone]
+  const tone = TONE[meta.panelTone ?? meta.tone]
   const isIntro = section === 'intro'
 
   return (
