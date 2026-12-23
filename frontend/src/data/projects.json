@@ -9,6 +9,7 @@
     "tags": [
       "FE",
       "BE 일부",
+      "배포",
       "React",
       "TypeScript",
       "FastAPI"
@@ -21,13 +22,17 @@
       "Swiper",
       "FastAPI",
       "PostgreSQL",
-      "OpenAI API"
+      "OpenAI API",
+      "Docker",
+      "Vercel",
+      "Railway"
     ],
     "mine": [
       "고객 화면 프론트엔드 대부분 (메인, 매장 상세, 예약·웨이팅, 리뷰, 알림함)",
       "인증 흐름의 웹 연결과 고객/매장 모드 전환",
       "웨이팅으로 입장한 고객을 매장 고객과 연결하는 백엔드 수정",
-      "매장 AI 기능에 남아 있던 버그(#4·#6·#7) 수정"
+      "매장 AI 기능에 남아 있던 버그(#4·#6·#7) 수정",
+      "개인 배포 환경 구성: 웹은 Vercel, FastAPI는 Railway(Dockerfile, 배포 전 마이그레이션, 헬스체크, 미디어 볼륨), DB는 Neon. Vercel rewrite로 API와 소셜 로그인 콜백을 Railway로 연결하고 Google·Naver·Kakao 로그인 확인"
     ],
     "team": [
       "매장 AI 에이전트 구조, 시세 판정·보고서 기능의 최초 설계와 구현",
@@ -134,6 +139,7 @@
       "Postgres에서 알림 스키마 마이그레이션 지원",
       "스토리 영상의 저장소 경로와 미디어 타입 처리",
       "Render 미디어 경로와 Socket.IO 요청 오류 수정",
+      "외부 Postgres(Neon)로 옮겨 Render 배포 복구, SQLite에서 Postgres로 데이터를 옮기는 스크립트 작성",
       "알림함, DM 창 모바일 UI"
     ],
     "note": "",
@@ -161,6 +167,7 @@
     "tags": [
       "FE",
       "모델",
+      "배포",
       "Streamlit"
     ],
     "stack": [
@@ -172,7 +179,7 @@
     "mine": [
       "Streamlit 화면 첫 구성 (페이지 6개, 데이터 로딩, 공통 컴포넌트)",
       "CatBoost 학습 스크립트와 실행 문서",
-      "Streamlit Community Cloud 배포 준비"
+      "Streamlit Community Cloud 배포 (의존성·Streamlit 설정 정리)"
     ],
     "team": [
       "데이터 수집·전처리, 다른 모델, 화면 설계 문서 등"

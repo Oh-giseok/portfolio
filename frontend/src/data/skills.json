@@ -68,6 +68,18 @@
       ]
     },
     {
+      "title": "배포",
+      "where": "Eatlog·Story·GEM(팀 프로젝트)과 Eatlicious(개인 프로젝트)를 직접 배포해 주소로 공개",
+      "items": [
+        "Vercel",
+        "Railway",
+        "Render",
+        "Streamlit Community Cloud",
+        "Docker",
+        "Neon"
+      ]
+    },
+    {
       "title": "AI·데이터",
       "where": "Eatlog(팀 프로젝트) AI 버그 수정, GEM(팀 프로젝트) 예측 화면",
       "items": [
@@ -289,6 +301,54 @@
         "where": "Story(팀 프로젝트)"
       }
     ],
+    "Vercel": [
+      {
+        "what": "웹 배포, rewrite로 API와 소셜 로그인 콜백을 Railway 백엔드로 연결",
+        "where": "Eatlog(팀 프로젝트)"
+      }
+    ],
+    "Railway": [
+      {
+        "what": "FastAPI를 Dockerfile로 배포, 배포 전 마이그레이션·헬스체크·미디어 볼륨 설정",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "Flask 앱 배포(Procfile·gunicorn), DB 파일을 볼륨 경로에 저장",
+        "where": "Eatlicious(개인 프로젝트)"
+      }
+    ],
+    "Render": [
+      {
+        "what": "Render 배포 설정과 배포 환경 오류 수정(미디어 경로, Socket.IO 요청)",
+        "where": "Story(팀 프로젝트)"
+      },
+      {
+        "what": "외부 Postgres(Neon)로 옮겨 배포 복구, SQLite에서 Postgres로 데이터를 옮기는 스크립트 작성",
+        "where": "Story(팀 프로젝트)"
+      }
+    ],
+    "Streamlit Community Cloud": [
+      {
+        "what": "Streamlit 앱 배포 (의존성·Streamlit 설정 정리)",
+        "where": "GEM(팀 프로젝트)"
+      }
+    ],
+    "Docker": [
+      {
+        "what": "FastAPI 배포 이미지(Dockerfile, .dockerignore) 작성",
+        "where": "Eatlog(팀 프로젝트)"
+      }
+    ],
+    "Neon": [
+      {
+        "what": "개인 배포 DB로 연결",
+        "where": "Eatlog(팀 프로젝트)"
+      },
+      {
+        "what": "Render 배포 복구 때 외부 Postgres로 사용",
+        "where": "Story(팀 프로젝트)"
+      }
+    ],
     "OpenAI API": [
       {
         "what": "매장 AI 기능에 남아 있던 버그(#4·#6·#7) 수정",
@@ -309,7 +369,7 @@
         "where": "GEM(팀 프로젝트)"
       },
       {
-        "what": "Streamlit Community Cloud 배포 준비",
+        "what": "Streamlit Community Cloud 배포 (의존성·Streamlit 설정 정리)",
         "where": "GEM(팀 프로젝트)"
       },
       {
