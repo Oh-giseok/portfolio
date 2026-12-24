@@ -38,8 +38,8 @@
   "FastAPI": {
     "file": "backend/app/main.py",
     "lang": "py",
-    "caption": "CORS는 허용한 주소만 받고, 상태 확인 엔드포인트를 둔다",
-    "code": "def create_app() -> FastAPI:\n    app = FastAPI(title=\"Portfolio API\", docs_url=\"/docs\", redoc_url=None)\n    app.add_middleware(\n        CORSMiddleware,\n        allow_origins=allowed_origins(),\n        allow_methods=[\"GET\", \"POST\"],\n        allow_headers=[\"Content-Type\"],\n    )\n\n    @app.get(\"/health\")\n    def health() -> dict[str, str]:\n        return {\"status\": \"ok\"}\n\n    return app"
+    "caption": "AI 설정과 요청 제한을 붙이고, CORS는 허용한 주소만 받는다",
+    "code": "def create_app(answer: Answerer | None = None, limiter: RateLimiter | None = None) -> FastAPI:\n    \"\"\"answer를 넘기지 않으면 환경 변수(AI_*)로 만든다. 테스트에서는 가짜 응답을 넘긴다.\"\"\"\n    app = FastAPI(title=\"Portfolio API\", docs_url=\"/docs\", redoc_url=None)\n    if answer is None:\n        config = AIConfig.from_env()\n        answer = make_answerer(config) if config else None\n    app.state.answer = answer\n    app.state.limiter = limiter or RateLimiter()\n    app.state.profile_text = load_profile_text()\n    app.add_middleware(\n        CORSMiddleware,\n        allow_origins=allowed_origins(),\n        allow_methods=[\"GET\", \"POST\"],\n        allow_headers=[\"Content-Type\"],\n    )\n\n    # 잘못된 요청은 422 대신 400과 안내 문구로 돌려준다(docs/chatbot.md 5장)\n    @app.exception_handler(RequestValidationError)\n    def invalid_request(_request: Request, _exc: RequestValidationError):\n        return error(\"invalid\")\n\n    app.include_router(router)\n\n    @app.get(\"/health\")\n    def health() -> dict[str, str]:\n        return {\"status\": \"ok\"}\n\n    return app"
   },
   "하네스 엔지니어링 (AGENTS.md)": {
     "file": "AGENTS.md",
