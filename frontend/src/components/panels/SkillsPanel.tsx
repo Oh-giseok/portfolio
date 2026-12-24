@@ -21,18 +21,37 @@ const groupByPlace = (works: Work[]) => {
 }
 
 const ALL = -1
+
+/** 화면 위쪽에 떠 있는 "목록으로" 버튼에 가리지 않게 남겨 둘 여백(px). 기술 항목의 scroll-mt-28(112px)과 같게 둔다 */
+const TOP_GAP = 112
 const total = skills.groups.reduce((sum, group) => sum + group.items.length, 0)
 
 /**
  * 기술 전체를 큰 글자로 한 화면에 흘려 쓰는 "포스터" 방식.
  * 위의 분야 버튼을 고르면 그 분야 기술만 진하게 남고 나머지는 흐려지며,
  * 그 기술을 어디에 썼는지 아래에 바뀌어 나타난다(aria-live로 읽힘).
+ * 고른 분야의 기술이 화면 밖에 있으면 그 첫 기술이 보이게 스크롤한다.
  */
 export function SkillsPanel(props: PanelProps) {
   const [picked, setPicked] = useState(ALL)
   const group = picked === ALL ? null : skills.groups[picked]
   const [opened, setOpened] = useState<{ item: string; group: number } | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const posterRef = useRef<HTMLUListElement>(null)
+
+  const pick = (index: number) => {
+    setPicked(index)
+    if (index === ALL) return
+    const items = [...(posterRef.current?.querySelectorAll<HTMLElement>(`[data-group="${index}"]`) ?? [])]
+    if (items.length === 0) return
+    const hidden = items.some((el) => {
+      const rect = el.getBoundingClientRect()
+      return rect.top < TOP_GAP || rect.bottom > window.innerHeight
+    })
+    if (!hidden) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    items[0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }
 
   const openSkill = (item: string, groupIndex: number) => {
     setOpened({ item, group: groupIndex })
@@ -53,7 +72,7 @@ export function SkillsPanel(props: PanelProps) {
                 key={title}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setPicked(index)}
+                onClick={() => pick(index)}
                 className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold transition duration-200 ease-snap active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                   on ? 'bg-ink text-white' : 'bg-surface text-muted ring-1 ring-line hover:text-ink hover:ring-ink/30'
                 }`}
@@ -81,7 +100,7 @@ export function SkillsPanel(props: PanelProps) {
       </p>
 
       {/* 포스터: 모든 기술을 한 흐름으로. 실무 기술은 한 단계 크게 */}
-      <ul className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 sm:gap-x-7">
+      <ul ref={posterRef} className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 sm:gap-x-7">
         {skills.groups.flatMap((g, gi) =>
           g.items.map((item, ii) => {
             const dim = picked !== ALL && picked !== gi
@@ -89,8 +108,9 @@ export function SkillsPanel(props: PanelProps) {
             return (
               <li
                 key={`${g.title}-${item}`}
-                className={`animate-rise ${gi === 0 ? 'text-4xl sm:text-6xl' : 'text-3xl sm:text-5xl'}`}
+                data-group={gi}
                 style={{ animationDelay: `${250 + (gi * 4 + ii) * 25}ms` }}
+                className={`animate-rise scroll-mt-28 ${gi === 0 ? 'text-4xl sm:text-6xl' : 'text-3xl sm:text-5xl'}`}
               >
                 <button
                   type="button"
