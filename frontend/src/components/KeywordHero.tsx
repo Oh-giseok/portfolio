@@ -49,7 +49,7 @@ export function KeywordHero() {
             {selected.skills.join(' · ')}
           </span>
         </p>
-        <p className="flex flex-wrap items-center gap-x-[0.28em] gap-y-[0.15em] text-4xl leading-tight font-semibold tracking-tight text-subtle sm:text-5xl lg:text-6xl">
+        <p className="flex flex-wrap items-center gap-x-[0.28em] gap-y-[0.15em] text-3xl leading-tight font-semibold tracking-tight text-subtle sm:text-5xl lg:text-6xl">
           <span>저는</span>
           <button
             ref={slotRef}
