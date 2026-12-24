@@ -29,6 +29,8 @@ export type Project = {
   meta: string
   period: string
   summary: string
+  /** 목록에 보여 줄 한 줄 소개. 어떤 서비스의 웹사이트인지만 적는다 */
+  oneLine: string
   description: string
   tags: string[]
   stack: string[]

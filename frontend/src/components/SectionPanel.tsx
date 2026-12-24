@@ -24,6 +24,8 @@ export function SectionPanel({ section, project, onOpenProject, onClose, surface
   const meta = SECTIONS[section]
   const tone = TONE[meta.panelTone ?? meta.tone]
   const isIntro = section === 'intro'
+  // Portfolio 목록은 시연 화면을 크게 보여 주려고 다른 섹션보다 넓게 쓴다(상세는 다른 섹션과 같은 폭)
+  const width = section === 'portfolio' && !project ? 'max-w-7xl' : 'max-w-5xl'
 
   return (
     <section aria-labelledby={`heading-${section}`} className={`relative min-h-screen ${tone.text}`}>
@@ -40,7 +42,7 @@ export function SectionPanel({ section, project, onOpenProject, onClose, surface
         목록으로
       </button>
 
-      <div className={`relative animate-content-in ${isIntro ? '' : 'mx-auto max-w-5xl px-5 pt-20 pb-32 sm:px-10 lg:pt-28'}`}>
+      <div className={`relative animate-content-in ${isIntro ? '' : `mx-auto ${width} px-5 pt-20 pb-32 sm:px-10 lg:pt-28`}`}>
         <PanelBody section={section} project={project} onOpenProject={onOpenProject} headingRef={headingRef} />
       </div>
     </section>

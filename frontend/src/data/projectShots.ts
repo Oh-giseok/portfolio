@@ -1,6 +1,7 @@
 // 프로젝트 화면 캡처. 첫 장은 메인 Portfolio 타일과 상세 맨 위에, 나머지는 상세의 추가 화면에 쓴다.
 // 2026-12-23에 배포 사이트(포트폴리오는 로컬 개발 서버)를 1262×704로 캡처했다.
 // Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진은 흐리게 처리했다.
+// 퍼블리싱 실무는 패션플러스 기획전(fashionplus.co.kr/exhibition/23037)을 본인이 전체 캡처해 준 것에서 세 구간을 16:9로 잘랐다(2026-12-24).
 import eatliciousRecipeDetail from '../assets/projects/eatlicious-recipe-detail.jpg'
 import eatliciousRecipes from '../assets/projects/eatlicious-recipes.jpg'
 import eatliciousScreen from '../assets/projects/eatlicious-screen.jpg'
@@ -14,10 +15,25 @@ import gemScreen from '../assets/projects/gem-screen.jpg'
 import portfolioAbout from '../assets/projects/portfolio-about.jpg'
 import portfolioScreen from '../assets/projects/portfolio-screen.jpg'
 import portfolioSkills from '../assets/projects/portfolio-skills.jpg'
+import publishingBrands from '../assets/projects/publishing-brands.jpg'
+import publishingCoupon from '../assets/projects/publishing-coupon.jpg'
+import publishingLike from '../assets/projects/publishing-like.jpg'
 import storyFeed from '../assets/projects/story-feed.jpg'
 import storyScreen from '../assets/projects/story-screen.jpg'
 
-export type ProjectScreen = { src: string; width: number; height: number; alt: string; caption: string }
+/**
+ * preview: false면 Portfolio 목록의 마우스 오버 미리보기에서는 빼고 상세에만 보여 준다.
+ * zoom: 가운데에 좁은 모바일 화면만 있는 캡처를 목록 미리보기에서 위 가운데 기준으로 확대하는 배율.
+ */
+export type ProjectScreen = {
+  src: string
+  width: number
+  height: number
+  alt: string
+  caption: string
+  preview?: false
+  zoom?: number
+}
 
 const SIZE = { width: 1262, height: 704 }
 
@@ -29,6 +45,7 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
       ...SIZE,
       alt: 'Eatlog 고객 홈 화면. 상단에 eatlog 로고와 음식점·메뉴 검색창, 지역(수원) 선택, "단골 매장 소식 놓치지 마세요" 배너, 다가오는 일정에 MBC 웨이팅 1번 카드가 있다.',
       caption: '고객 홈 (로그인 후)',
+      zoom: 1.3,
     },
     {
       src: eatlogCrm,
@@ -41,6 +58,7 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
       ...SIZE,
       alt: 'Eatlog 배포 사이트 첫 화면. eatlog 로고, "당신의 다음 맛집은?" 제목, 카카오·네이버·구글 간편 로그인 버튼이 카드 안에 놓여 있다.',
       caption: '첫 화면 (간편 로그인)',
+      preview: false,
     },
   ],
   story: [
@@ -49,12 +67,14 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
       ...SIZE,
       alt: 'Story 메인 피드 화면. 검색창, 스토리 줄(얼굴 사진은 흐리게 처리), 크리스마스 트리가 있는 식당 사진 게시물이 있다.',
       caption: '메인 피드 (로그인 후, 스토리 얼굴 사진은 흐리게 처리)',
+      zoom: 1.3,
     },
     {
       src: storyScreen,
       ...SIZE,
       alt: 'Story 배포 사이트 첫 화면. 5story 로고 아래에 아이디·비밀번호 입력칸과 로그인 버튼이 있다.',
       caption: '첫 화면 (로그인)',
+      preview: false,
     },
   ],
   gem: [
@@ -121,6 +141,26 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
       ...SIZE,
       alt: '포트폴리오 Skills 화면. 소개 문장과 분야 필터 버튼(전체 54, 실무, 웹 분석, 프론트엔드 등) 아래에 HTML, CSS, Sass, JavaScript, Vue.js, React 같은 기술 이름이 큰 글자로 이어져 있다.',
       caption: 'Skills',
+    },
+  ],
+  publishing: [
+    {
+      src: publishingCoupon,
+      ...SIZE,
+      alt: '패션플러스 패밀리세일 기획전의 쿠폰 혜택 구간. HAGO × FASHION PLUS 소개 띠 아래에 "패밀리세일 쿠폰 혜택" 제목과 30% 쿠폰, 중복 1천원 쿠폰 두 장이 있다.',
+      caption: '패션플러스 기획전 · 쿠폰 혜택',
+    },
+    {
+      src: publishingLike,
+      ...SIZE,
+      alt: '같은 기획전의 검은 배경 구간. "새로운 단골 맺고 쿠폰 받기" 제목, 나의 좋아요 브랜드 수와 좋아요 쿠폰 받기 버튼, 하트를 누를 수 있는 브랜드 목록이 있다.',
+      caption: '브랜드 좋아요 쿠폰',
+    },
+    {
+      src: publishingBrands,
+      ...SIZE,
+      alt: '같은 기획전의 브랜드 소개 구간. "family sale" 글씨와 "패밀리 브랜드를 소개합니다" 제목 아래에 마뗑킴·메종마레·트리밍버드 대표 이미지와 상품 목록이 있다.',
+      caption: '패밀리 브랜드 소개',
     },
   ],
 }

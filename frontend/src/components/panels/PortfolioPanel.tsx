@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { findProject, projects, type Project, type ProjectCase } from '../../data'
 import { pathFor } from '../../lib/routes'
 import { projectScreens, type ProjectScreen } from '../../data/projectShots'
-import { PanelHeading, type PanelProps } from '../PanelParts'
+import { projectDemos, type ProjectDemo } from '../../data/projectDemos'
+import { Lead, PanelHeading, type PanelProps } from '../PanelParts'
 
 type Props = PanelProps & {
   project: string | null
@@ -43,79 +44,472 @@ export function PortfolioPanel({ project, onOpenProject, ...heading }: Props) {
   return (
     <>
       <PanelHeading {...heading}>Portfolio</PanelHeading>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {projects.map((p) => (
-          <li key={p.name}>
-            <ProjectCard
-              project={p}
-              linkRef={(el) => {
-                if (el) cardLinks.current.set(p.slug, el)
-                else cardLinks.current.delete(p.slug)
-              }}
-              onOpen={() => onOpenProject(p.slug)}
-            />
-          </li>
-        ))}
-      </ul>
+      <Lead>
+        팀 프로젝트 3개와 개인 프로젝트 2개, 약 7년의 퍼블리싱 실무입니다. 직접 배포한 사이트의 시연 화면을 보고, 누르면 맡은 범위와 작업
+        내용을 확인할 수 있습니다.
+      </Lead>
+      <ProjectShowcase
+        linkRef={(slug, el) => {
+          if (el) cardLinks.current.set(slug, el)
+          else cardLinks.current.delete(slug)
+        }}
+        onOpen={(slug) => onOpenProject(slug)}
+      />
     </>
   )
 }
 
-function ProjectCard({
+/** 아무것도 고르지 않을 때 다음 프로젝트로 넘어가기까지의 시간 */
+const AUTO_MS = 9000
+
+/** 큰 화면 탭 줄에 보여 줄 프로젝트 이름들 */
+const TAB_TITLES = projects.map((p) => p.name)
+
+/** 배포 주소가 있으면 미리보기 창 주소 줄에 보여 줄 도메인. 아직 배포 전('미정')이면 비워 두고 프로젝트 이름을 쓴다 */
+const siteLabel = (project: Project) => {
+  const link = project.links.find((l) => l.label === '배포 주소')
+  return link?.href ? link.status : ''
+}
+
+/**
+ * Portfolio 목록. 넓은 화면에서는 왼쪽에 프로젝트 이름 목록, 오른쪽에 고른 프로젝트의 시연 영상과 한 줄 소개를 둔다.
+ * 이름에 마우스를 올리거나 키보드로 포커스하면 오른쪽이 그 프로젝트로 바뀌고 영상이 재생된다.
+ * 이름(링크)이나 오른쪽 영상을 누르면 담당 범위와 작업 내용이 있는 상세로 간다. 팀·기간은 상세에서 보여 준다.
+ * 좁은 화면에서는 오른쪽 큰 화면 대신 줄마다 작은 영상을 붙인다.
+ */
+function ProjectShowcase({
+  linkRef,
+  onOpen,
+}: {
+  linkRef: (slug: string, el: HTMLAnchorElement | null) => void
+  onOpen: (slug: string) => void
+}) {
+  const [selected, setSelected] = useState(0)
+  // 마우스를 올리거나 포커스가 들어오면 자동 넘김을 멈춘다
+  const [paused, setPaused] = useState(false)
+  // 넓은 화면이고 동작 줄이기 설정이 아닐 때만 자동으로 넘긴다
+  const [auto, setAuto] = useState(false)
+  const current = projects[selected]
+
+  useEffect(() => {
+    const wide = window.matchMedia?.('(min-width: 64rem)')
+    const update = () => setAuto(!!wide?.matches && !prefersReducedMotion())
+    update()
+    wide?.addEventListener('change', update)
+    return () => wide?.removeEventListener('change', update)
+  }, [])
+
+  const cycling = auto && !paused
+  useEffect(() => {
+    if (!cycling) return
+    const timer = window.setTimeout(() => setSelected((i) => (i + 1) % projects.length), AUTO_MS)
+    return () => window.clearTimeout(timer)
+  }, [cycling, selected])
+
+  return (
+    <div
+      className="mt-12 grid gap-10 lg:grid-cols-5 lg:gap-14 xl:grid-cols-3 xl:gap-12"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false)
+      }}
+    >
+      <ol className="lg:col-span-2 xl:col-span-1">
+        {projects.map((p, i) => (
+          <ShowcaseItem
+            key={p.name}
+            project={p}
+            index={i}
+            active={i === selected}
+            progress={cycling && i === selected}
+            onSelect={() => setSelected(i)}
+            linkRef={(el) => linkRef(p.slug, el)}
+            onOpen={() => onOpen(p.slug)}
+          />
+        ))}
+      </ol>
+      <div className="hidden lg:col-span-3 lg:block xl:col-span-2">
+        <div className="sticky top-24">
+          <ShowcaseStage project={current} index={selected} onSelect={setSelected} onOpen={() => onOpen(current.slug)} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** 왼쪽 목록의 한 줄. 상세가 있으면 상세 링크다. 좁은 화면에서는 이름 위에 작은 시연 화면이 붙는다. */
+function ShowcaseItem({
   project,
+  index,
+  active,
+  progress,
+  onSelect,
   linkRef,
   onOpen,
 }: {
   project: Project
+  index: number
+  active: boolean
+  /** 자동 넘김 중이면 다음 프로젝트까지 남은 시간을 진행선으로 보여 준다 */
+  progress: boolean
+  onSelect: () => void
   linkRef: (el: HTMLAnchorElement | null) => void
   onOpen: () => void
 }) {
+  // 좁은 화면의 작은 미리보기 재생 여부
+  const [playing, setPlaying] = useState(false)
   const body = (
     <>
-      <h2 className="text-xl font-bold">{project.name}</h2>
-      <p className="mt-1 text-sm text-muted">{project.meta}</p>
-      <p className="mt-3 leading-relaxed text-ink">{project.summary}</p>
-      {project.tags.length > 0 && (
-        <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="담당과 기술">
-          {project.tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-page px-2.5 py-1 text-xs">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="mb-5 lg:hidden">
+        <PreviewWindow project={project} playing={playing} />
+      </div>
+      <div className="flex items-baseline gap-4">
+        <span className={`font-mono text-sm font-bold ${active ? 'text-accent' : 'text-subtle'}`}>
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span
+            className={`block text-2xl font-extrabold tracking-tight transition-colors duration-200 sm:text-3xl ${
+              active ? 'text-ink' : 'text-ink lg:text-placeholder'
+            }`}
+          >
+            {project.name}
+          </span>
+          <span className="mt-1.5 block text-base text-muted lg:hidden">{project.oneLine}</span>
+        </span>
+        {project.slug && (
+          <span
+            aria-hidden="true"
+            className={`text-xl transition-[opacity,translate] duration-200 ${active ? 'lg:translate-x-0 lg:opacity-100' : 'lg:-translate-x-2 lg:opacity-0'}`}
+          >
+            →
+          </span>
+        )}
+      </div>
     </>
   )
-  const box = 'flex h-full flex-col rounded-2xl bg-surface p-6 ring-1 ring-line'
-
-  if (!project.slug) {
-    return (
-      <article className={box}>
-        {body}
-        <p className="mt-auto pt-3.5 text-sm text-muted">{project.status}</p>
-      </article>
-    )
-  }
+  const row = 'block py-5 sm:py-6 lg:pl-5'
 
   return (
-    <a
-      ref={linkRef}
-      href={pathFor('portfolio', project.slug)}
-      onClick={(e) => {
-        if (!plainClick(e)) return
-        e.preventDefault()
-        onOpen()
-      }}
-      className={`${box} group transition-colors hover:bg-page focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink`}
-    >
-      {body}
-      <p className="mt-auto pt-3.5 text-sm font-bold text-ink">
-        {project.status}{' '}
-        <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
-          →
+    <li className="relative border-b border-line" onMouseEnter={onSelect}>
+      {/* 넓은 화면: 고른 줄 왼쪽의 파란 막대 */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-3 left-0 hidden w-1 rounded-full bg-accent transition-opacity duration-300 lg:block ${active ? 'opacity-100' : 'opacity-0'}`}
+      />
+      {progress && (
+        <span aria-hidden="true" className="absolute inset-x-0 -bottom-px hidden h-0.5 overflow-hidden lg:block">
+          <span className="block h-full origin-left animate-fill-x bg-accent" style={{ animationDuration: `${AUTO_MS}ms` }} />
         </span>
-      </p>
-    </a>
+      )}
+      {project.slug ? (
+        <a
+          ref={linkRef}
+          href={pathFor('portfolio', project.slug)}
+          onClick={(e) => {
+            if (!plainClick(e)) return
+            e.preventDefault()
+            onOpen()
+          }}
+          onMouseEnter={() => setPlaying(true)}
+          onMouseLeave={() => setPlaying(false)}
+          onFocus={() => {
+            onSelect()
+            setPlaying(true)
+          }}
+          onBlur={() => setPlaying(false)}
+          className={`${row} rounded-lg focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink`}
+        >
+          {body}
+        </a>
+      ) : (
+        <div className={row}>{body}</div>
+      )}
+    </li>
+  )
+}
+
+/**
+ * 오른쪽 큰 화면. 고른 프로젝트의 시연 영상을 바로 재생하고, 아래에 한 줄 소개와 태그를 둔다.
+ * 영상을 누르면 상세로 간다(같은 상세 링크는 왼쪽 이름에 있어 여기서는 버튼으로 둔다).
+ */
+function ShowcaseStage({
+  project,
+  index,
+  onSelect,
+  onOpen,
+}: {
+  project: Project
+  index: number
+  onSelect: (index: number) => void
+  onOpen: () => void
+}) {
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null)
+  return (
+    <div>
+      <div
+        className={`relative ${project.slug ? 'cursor-pointer' : ''}`}
+        aria-hidden="true"
+        onClick={project.slug ? onOpen : undefined}
+        onMouseMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect()
+          setCursor({ x: e.clientX - r.left, y: e.clientY - r.top })
+        }}
+        onMouseLeave={() => setCursor(null)}
+      >
+        <PreviewWindow project={project} playing tabs={TAB_TITLES} active={index} onSelectTab={onSelect} />
+        {project.slug && cursor && (
+          <span
+            className="pointer-events-none absolute top-0 left-0 grid size-24 place-items-center rounded-full bg-ink/85 text-sm font-bold text-white shadow-lg"
+            style={{ translate: `${cursor.x - 48}px ${cursor.y - 48}px` }}
+          >
+            상세 보기 →
+          </span>
+        )}
+      </div>
+      {/* 고른 프로젝트가 바뀔 때마다 아래 소개가 살짝 떠오르며 바뀐다 */}
+      <div
+        key={project.name}
+        className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 transition-[opacity,translate] duration-300 starting:translate-y-1 starting:opacity-0"
+      >
+        <div className="min-w-0">
+          <p className="text-lg leading-relaxed text-ink/80">{project.oneLine}</p>
+          {project.tags.length > 0 && (
+            <p className="mt-2 text-sm text-muted">
+              <span className="sr-only">담당과 기술: </span>
+              {project.tags.join(' · ')}
+            </p>
+          )}
+        </div>
+        {project.slug && (
+          <button
+            type="button"
+            onClick={onOpen}
+            className="group inline-flex shrink-0 items-center gap-3 rounded-full text-sm font-bold focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            {project.status}
+            <span
+              aria-hidden="true"
+              className="grid size-11 place-items-center rounded-full ring-1 ring-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-white"
+            >
+              →
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/** 줄 아이콘 하나(24px 격자). 브라우저 윗줄의 뒤로·앞으로·새로고침·자물쇠에 쓴다 */
+function BarIcon({ d, className = 'size-4' }: { d: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d={d} />
+    </svg>
+  )
+}
+
+/**
+ * 크롬 같은 브라우저 윗줄. 위에는 탭 줄, 아래에는 이동 버튼과 배포 주소가 든 둥근 주소창.
+ * tabs를 주면 프로젝트마다 탭을 두고 지금 프로젝트 탭을 활성화한다. 탭을 누르면 그 프로젝트로 바뀐다(마우스 전용 장식,
+ * 키보드로는 왼쪽 목록에서 고른다).
+ */
+function BrowserBar({
+  title,
+  site,
+  tabs,
+  active = 0,
+  onSelectTab,
+}: {
+  title: string
+  site: string
+  tabs?: string[]
+  active?: number
+  onSelectTab?: (index: number) => void
+}) {
+  const list = tabs ?? [title]
+  const current = tabs ? active : 0
+  return (
+    <div className="bg-page">
+      <div className="flex items-end gap-1 px-3 pt-2">
+        <span className="flex gap-1.5 self-center pr-2">
+          <span className="size-2.5 rounded-full bg-placeholder/60" />
+          <span className="size-2.5 rounded-full bg-placeholder/60" />
+          <span className="size-2.5 rounded-full bg-placeholder/60" />
+        </span>
+        {list.map((name, i) => {
+          const on = i === current
+          return (
+            <span
+              key={name}
+              onClick={
+                onSelectTab
+                  ? (e) => {
+                      // 영상 칸을 누르면 상세로 가므로, 탭을 누를 때는 프로젝트만 바꾼다
+                      e.stopPropagation()
+                      onSelectTab(i)
+                    }
+                  : undefined
+              }
+              // 지금 탭은 이름이 다 보이고, 나머지 탭이 남은 폭을 나눠 줄어든다
+              className={`flex min-w-0 items-center gap-2 rounded-t-lg py-1.5 text-xs transition-colors duration-200 ${
+                on ? 'max-w-48 flex-none bg-surface px-3 font-semibold text-ink' : 'max-w-36 flex-1 px-2.5 text-muted hover:bg-surface/60'
+              } ${onSelectTab && !on ? 'cursor-pointer' : ''}`}
+            >
+              <span className={`size-2.5 shrink-0 rounded-full ${on ? 'bg-accent' : 'bg-placeholder'}`} />
+              <span className="min-w-0 flex-1 truncate">{name}</span>
+              {on && <BarIcon d="M6 6l12 12M18 6L6 18" className="size-3 shrink-0 text-subtle" />}
+            </span>
+          )
+        })}
+        <BarIcon d="M12 5v14M5 12h14" className="mb-1.5 ml-1 size-3.5 shrink-0 text-subtle" />
+      </div>
+      <div className="flex items-center gap-3 border-b border-line bg-surface px-3 py-1.5">
+        <span className="hidden items-center gap-2.5 text-muted sm:flex">
+          <BarIcon d="M15 18l-6-6 6-6" />
+          <BarIcon d="M9 18l6-6-6-6" className="size-4 text-placeholder" />
+          <BarIcon d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
+        </span>
+        <span className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-page px-3 py-1 text-xs text-ink">
+          <BarIcon d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" className="size-3.5 shrink-0 text-muted" />
+          <span className="min-w-0 truncate">{site || title}</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/** 브라우저 창 모양 틀 안의 시연 화면. 화면 캡처가 없는 프로젝트는 파란 칸에 실적을 크게 둔다. */
+function PreviewWindow({
+  project,
+  playing,
+  tabs,
+  active,
+  onSelectTab,
+}: {
+  project: Project
+  playing: boolean
+  tabs?: string[]
+  active?: number
+  onSelectTab?: (index: number) => void
+}) {
+  const hasScreens = (projectScreens[project.slug]?.length ?? 0) > 0
+  const site = siteLabel(project)
+  return (
+    <div className="overflow-hidden rounded-2xl bg-surface shadow-sm ring-1 ring-line" aria-hidden="true">
+      <BrowserBar title={project.name} site={site} tabs={tabs} active={active} onSelectTab={onSelectTab} />
+      {/* 프로젝트가 바뀌면 화면만 새로 그리며 서서히 나타난다 */}
+      <div key={project.name} className="aspect-video transition-opacity duration-300 starting:opacity-0">
+        {hasScreens ? (
+          <ScreenPlayer slug={project.slug} playing={playing} />
+        ) : (
+          <div className="flex size-full flex-col justify-end bg-accent p-8 text-white sm:p-10">
+            <p className="text-sm font-bold text-white/80">{project.name}</p>
+            <p className="mt-3 text-2xl leading-snug font-extrabold tracking-tight sm:text-3xl">{project.summary}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/** 미리보기에서 화면 한 장을 보여 주는 시간 */
+const PLAY_MS = 2200
+/** 마우스를 올린 뒤 첫 장이 넘어가기까지의 시간 */
+const FIRST_MS = 400
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
+
+/**
+ * 마우스를 올리면 기능 시연 영상(data/projectDemos)을 처음부터 소리 없이 반복 재생한다.
+ * 영상이 없는 프로젝트는 캡처를 차례로 넘기고, 멈추면 첫 화면으로 돌아간다.
+ * '동작 줄이기' 설정이면 서서히 바뀌는 효과 없이 바로 바뀐다. 장식이라 화면 읽기 프로그램에는 숨긴다(부모가 aria-hidden).
+ */
+function ScreenPlayer({ slug, playing }: { slug: string; playing: boolean }) {
+  const demo = projectDemos[slug]
+  return demo ? <DemoVideo demo={demo} playing={playing} /> : <ScreenSlides slug={slug} playing={playing} />
+}
+
+/**
+ * 기능 시연 영상. 평소에는 첫 화면에 멈춰 있고, 마우스를 올리면 처음부터 소리 없이 반복 재생한다.
+ * 세로 영상은 가운데에 두고, 양옆은 같은 영상을 크게 흐리게 깔아 칸을 채운다.
+ */
+function DemoVideo({ demo, playing }: { demo: ProjectDemo; playing: boolean }) {
+  const mainRef = useRef<HTMLVideoElement>(null)
+  const backRef = useRef<HTMLVideoElement>(null)
+  // 일부 브라우저도 멈춘 상태에서 첫 화면을 그리도록 시작 위치를 붙인다
+  const src = `${demo.src}#t=0.001`
+
+  useEffect(() => {
+    for (const video of [mainRef.current, backRef.current]) {
+      if (!video) continue
+      if (playing) {
+        video.currentTime = 0
+        // 자동 재생이 막혀도 첫 화면이 그대로 보이므로 오류는 무시한다
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+        video.currentTime = 0
+      }
+    }
+  }, [playing])
+
+  const common = { src, muted: true, loop: true, playsInline: true, preload: 'metadata' } as const
+
+  if (!demo.portrait) {
+    return <video ref={mainRef} {...common} className="size-full object-cover object-top" />
+  }
+  return (
+    <div className="relative size-full overflow-hidden bg-ink">
+      <video ref={backRef} {...common} className="absolute inset-0 size-full scale-125 object-cover opacity-70 blur-2xl" />
+      <video ref={mainRef} {...common} className="relative mx-auto h-full w-auto shadow-2xl" />
+    </div>
+  )
+}
+
+/** 시연 영상이 없는 프로젝트: 캡처를 차례로 넘기고, 멈추면 첫 화면으로 돌아간다. */
+function ScreenSlides({ slug, playing }: { slug: string; playing: boolean }) {
+  const screens = (projectScreens[slug] ?? []).filter((s) => s.preview !== false)
+  const [active, setActive] = useState(0)
+  const motion = playing && screens.length > 1
+
+  useEffect(() => {
+    if (!motion) return
+    const next = () => setActive((i) => (i + 1) % screens.length)
+    // 올리자마자 반응이 보이도록 첫 장은 짧게 넘기고, 이후는 PLAY_MS마다
+    let timer = window.setTimeout(function tick() {
+      next()
+      timer = window.setTimeout(tick, PLAY_MS)
+    }, FIRST_MS)
+    return () => {
+      window.clearTimeout(timer)
+      setActive(0)
+    }
+  }, [motion, screens.length])
+
+  const fade = prefersReducedMotion() ? '' : 'transition-opacity duration-500 ease-out'
+
+  return (
+    <div className="relative size-full">
+      {screens.map((screen, i) => (
+        <img
+          key={screen.src}
+          src={screen.src}
+          width={screen.width}
+          height={screen.height}
+          alt=""
+          loading="lazy"
+          style={screen.zoom ? { scale: String(screen.zoom) } : undefined}
+          className={`absolute inset-0 size-full origin-top object-cover object-top ${fade} ${
+            i === active ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      ))}
+    </div>
   )
 }
 

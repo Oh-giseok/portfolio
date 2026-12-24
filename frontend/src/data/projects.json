@@ -1,10 +1,207 @@
 [
   {
+    "slug": "story",
+    "name": "Story",
+    "meta": "팀 프로젝트 · 5명",
+    "period": "2026.09 ~ 2026.10",
+    "summary": "SNS 웹앱. 게시물·모달 UI와 Supabase 미디어 연동, Render 배포를 맡았습니다.",
+    "oneLine": "게시물·스토리·릴스·DM을 나누는 SNS 웹사이트",
+    "description": "게시물, 스토리, 릴스, DM, 알림을 제공하는 SNS 웹앱입니다.",
+    "tags": [
+      "FE",
+      "BE 일부",
+      "배포",
+      "Flask"
+    ],
+    "stack": [
+      "Flask",
+      "Jinja",
+      "JavaScript",
+      "SQLAlchemy",
+      "Flask-SocketIO",
+      "PostgreSQL",
+      "Supabase Storage",
+      "Render"
+    ],
+    "mine": [
+      "게시물·리포스트·마이페이지·스토리 화면",
+      "게시물과 마이페이지 상세 모달을 공통 모달 하나로 통일",
+      "Supabase Storage 업로드 모듈 작성과 게시물·스토리·릴스·프로필 연결",
+      "Render 배포 설정과 배포 환경 오류 수정"
+    ],
+    "team": [
+      "인증, 친구, DM, 알림 서버 로직 등 그 밖의 기능"
+    ],
+    "cases": [],
+    "others": [
+      "모바일 게시물·릴스 업로드 속도 개선",
+      "Postgres에서 알림 스키마 마이그레이션 지원",
+      "스토리 영상의 저장소 경로와 미디어 타입 처리",
+      "Render 미디어 경로와 Socket.IO 요청 오류 수정",
+      "외부 Postgres(Neon)로 옮겨 Render 배포 복구, SQLite에서 Postgres로 데이터를 옮기는 스크립트 작성",
+      "알림함, DM 창 모바일 UI"
+    ],
+    "note": "",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Oh-giseok/story",
+        "status": "Oh-giseok/story"
+      },
+      {
+        "label": "배포 주소",
+        "href": "https://story-sns.onrender.com",
+        "status": "story-sns.onrender.com"
+      }
+    ],
+    "status": "자세히 보기"
+  },
+  {
+    "slug": "gem",
+    "name": "GEM",
+    "meta": "팀 프로젝트 · 5명",
+    "period": "2026.11",
+    "summary": "화장품 수출 예측 서비스. Streamlit 화면을 처음부터 구성하고 CatBoost 학습 코드를 작성했습니다.",
+    "oneLine": "화장품 수출을 예측하는 데이터 대시보드 웹사이트",
+    "description": "화장품 수출 예측과 생산 계획 지원 서비스입니다. 20개국·8개 제품의 수출금액을 예측해 2027년 분기별 비교를 보여 줍니다.",
+    "tags": [
+      "FE",
+      "모델",
+      "배포",
+      "Streamlit"
+    ],
+    "stack": [
+      "Python",
+      "Streamlit",
+      "CatBoost",
+      "pandas"
+    ],
+    "mine": [
+      "Streamlit 화면 첫 구성 (페이지 6개, 데이터 로딩, 공통 컴포넌트)",
+      "CatBoost 학습 스크립트와 실행 문서",
+      "Streamlit Community Cloud 배포 (의존성·Streamlit 설정 정리)"
+    ],
+    "team": [
+      "데이터 수집·전처리, 다른 모델, 화면 설계 문서 등"
+    ],
+    "cases": [],
+    "others": [
+      "메인 카드 개선과 로딩 상태 표시",
+      "화면 데이터 테스트 작성"
+    ],
+    "note": "",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Oh-giseok/five-stack",
+        "status": "Oh-giseok/five-stack"
+      },
+      {
+        "label": "배포 주소",
+        "href": "https://gem-export-management.streamlit.app/",
+        "status": "gem-export-management.streamlit.app"
+      }
+    ],
+    "status": "자세히 보기"
+  },
+  {
+    "slug": "eatlicious",
+    "name": "Eatlicious",
+    "meta": "개인 프로젝트",
+    "period": "2026.11 ~ 진행 중",
+    "summary": "냉장고 재료를 기록하면 먼저 먹을 재료와 만들 수 있는 메뉴를 보여 주는 웹 앱. 혼자 만들고 있습니다.",
+    "oneLine": "냉장고 재료로 만들 메뉴를 추천하는 웹사이트",
+    "description": "식재료의 구매일과 소비 권장일을 적어 두면 3일 안에 먹어야 할 재료를 먼저 보여 주고, 가진 재료로 만들 수 있는 레시피를 추천합니다. 냉장고 사진을 올리면 OpenAI 비전 모델이 재료 이름을 찾아 주고, 사용자가 확인하고 고친 뒤 등록합니다.",
+    "tags": [
+      "개인",
+      "Flask",
+      "JavaScript",
+      "OpenAI API"
+    ],
+    "stack": [
+      "Flask",
+      "SQLite",
+      "JavaScript",
+      "HTML·CSS",
+      "OpenAI Responses API",
+      "gunicorn"
+    ],
+    "mine": [
+      "기획, 디자인, 프론트엔드, 백엔드 전체"
+    ],
+    "team": [],
+    "cases": [
+      {
+        "title": "AI 인식 결과를 확인한 뒤 등록하는 흐름",
+        "area": "AI 기능",
+        "problem": "사진 속 재료를 AI가 찾아 주지만, 이름을 틀리거나 개수를 잘못 셀 수 있습니다. 결과를 그대로 저장하면 냉장고 기록이 틀어집니다.",
+        "solution": "프롬프트에서 개수는 세지 말고 브랜드 없이 일반 식품 이름만 JSON으로 돌려 달라고 정했습니다. 서버는 응답 형식을 검사하고 중복을 없앤 뒤 최대 20개, 이름 40자로 자릅니다. 화면에서는 인식한 재료를 체크박스와 입력칸으로 보여 줘 사용자가 고르고 고친 것만 한 번에 등록(bulk API)합니다.",
+        "keywords": [
+          "OpenAI Responses API",
+          "비전 입력",
+          "응답 검증"
+        ]
+      },
+      {
+        "title": "API 오류를 이해할 수 있는 안내로",
+        "area": "백엔드",
+        "problem": "API 키가 없거나 틀렸을 때, 요청 한도나 크레딧이 찼을 때, 연결이 끊겼을 때 모두 같은 실패로 보이면 무엇을 해야 할지 알 수 없습니다.",
+        "solution": "HTTP 상태와 OpenAI 오류 코드를 나눠 401·403은 키 확인, 429는 잠시 뒤 재시도와 크레딧·지출 한도 확인으로 안내했습니다. 키가 없으면 사진 인식만 503으로 막고 나머지 기능은 그대로 씁니다. 사진 형식과 8MB 제한은 프론트와 서버 양쪽에서 검사하고, 사진은 DB에 저장하지 않습니다.",
+        "keywords": [
+          "오류 처리",
+          "입력 검증",
+          "Flask"
+        ]
+      },
+      {
+        "title": "먼저 먹을 재료와 레시피 추천",
+        "area": "프론트엔드",
+        "problem": "재료가 많아지면 무엇을 먼저 먹어야 하는지, 지금 재료로 무엇을 만들 수 있는지 한눈에 보기 어렵습니다.",
+        "solution": "소비 권장일까지 남은 날로 정렬하고 3일 이내 재료는 '먼저 먹기'로 따로 모았습니다. '계란'과 '달걀', '표고버섯'과 '버섯'처럼 이름이 달라도 같은 재료로 보고, 가진 재료가 많고 조리 시간이 짧은 레시피부터 보여 줍니다.",
+        "keywords": [
+          "정렬",
+          "이름 정규화",
+          "Vanilla JS"
+        ]
+      },
+      {
+        "title": "재시작해도 지운 기록이 되살아나지 않게",
+        "area": "백엔드",
+        "problem": "처음 실행할 때 예시 재료를 넣으면, 사용자가 냉장고를 비워도 서버를 다시 켤 때 예시가 다시 들어갈 수 있습니다.",
+        "solution": "예시 재료는 테이블을 처음 만들 때만 넣도록 했습니다. DB 경로는 환경 변수로 받아, 배포 환경의 볼륨에 두면 재배포 뒤에도 기록이 남게 했습니다.",
+        "keywords": [
+          "SQLite",
+          "환경 변수"
+        ]
+      }
+    ],
+    "others": [
+      "화면은 프레임워크 없이 HTML·CSS·JavaScript로 만들었고, 사용자 입력은 이스케이프해서 화면에 넣습니다.",
+      "Railway에 배포했습니다. DB 파일은 Railway 볼륨 경로를 따르게 해 두었습니다(Procfile, gunicorn).",
+      "배포 사이트는 API 비용 때문에 사진 인식을 \"예시 결과\"로 보여 줍니다. 사진은 보내거나 저장하지 않고, OPENAI_API_KEY를 넣은 환경에서만 실제 AI 인식을 합니다."
+    ],
+    "note": "레시피는 앱 안에 적어 둔 7개 중에서 추천합니다.",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Oh-giseok/Eatlicious",
+        "status": "Oh-giseok/Eatlicious"
+      },
+      {
+        "label": "배포 주소",
+        "href": "https://eatlicious-production.up.railway.app",
+        "status": "eatlicious-production.up.railway.app"
+      }
+    ],
+    "status": "자세히 보기"
+  },
+  {
     "slug": "eatlog",
     "name": "Eatlog",
     "meta": "팀 프로젝트 · 4명 · 진행 중",
     "period": "2026.12 ~ 진행 중",
     "summary": "식당 CRM과 고객 예약·웨이팅 서비스. 고객 화면 프론트엔드를 맡고, 웨이팅 백엔드와 매장 AI 버그를 고쳤습니다.",
+    "oneLine": "식당 예약·웨이팅과 매장 관리(CRM) 웹사이트",
     "description": "식당 운영자용 CRM과 고객 예약·웨이팅 서비스입니다. 한 계정에서 고객 모드와 매장 모드를 전환합니다.",
     "tags": [
       "FE",
@@ -102,204 +299,12 @@
     "status": "자세히 보기"
   },
   {
-    "slug": "story",
-    "name": "Story",
-    "meta": "팀 프로젝트 · 5명",
-    "period": "2026.09 ~ 2026.10",
-    "summary": "SNS 웹앱. 게시물·모달 UI와 Supabase 미디어 연동, Render 배포를 맡았습니다.",
-    "description": "게시물, 스토리, 릴스, DM, 알림을 제공하는 SNS 웹앱입니다.",
-    "tags": [
-      "FE",
-      "BE 일부",
-      "배포",
-      "Flask"
-    ],
-    "stack": [
-      "Flask",
-      "Jinja",
-      "JavaScript",
-      "SQLAlchemy",
-      "Flask-SocketIO",
-      "PostgreSQL",
-      "Supabase Storage",
-      "Render"
-    ],
-    "mine": [
-      "게시물·리포스트·마이페이지·스토리 화면",
-      "게시물과 마이페이지 상세 모달을 공통 모달 하나로 통일",
-      "Supabase Storage 업로드 모듈 작성과 게시물·스토리·릴스·프로필 연결",
-      "Render 배포 설정과 배포 환경 오류 수정"
-    ],
-    "team": [
-      "인증, 친구, DM, 알림 서버 로직 등 그 밖의 기능"
-    ],
-    "cases": [],
-    "others": [
-      "모바일 게시물·릴스 업로드 속도 개선",
-      "Postgres에서 알림 스키마 마이그레이션 지원",
-      "스토리 영상의 저장소 경로와 미디어 타입 처리",
-      "Render 미디어 경로와 Socket.IO 요청 오류 수정",
-      "외부 Postgres(Neon)로 옮겨 Render 배포 복구, SQLite에서 Postgres로 데이터를 옮기는 스크립트 작성",
-      "알림함, DM 창 모바일 UI"
-    ],
-    "note": "",
-    "links": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/Oh-giseok/story",
-        "status": "Oh-giseok/story"
-      },
-      {
-        "label": "배포 주소",
-        "href": "https://story-sns.onrender.com",
-        "status": "story-sns.onrender.com"
-      }
-    ],
-    "status": "자세히 보기"
-  },
-  {
-    "slug": "gem",
-    "name": "GEM",
-    "meta": "팀 프로젝트 · 5명",
-    "period": "2026.11",
-    "summary": "화장품 수출 예측 서비스. Streamlit 화면을 처음부터 구성하고 CatBoost 학습 코드를 작성했습니다.",
-    "description": "화장품 수출 예측과 생산 계획 지원 서비스입니다. 20개국·8개 제품의 수출금액을 예측해 2027년 분기별 비교를 보여 줍니다.",
-    "tags": [
-      "FE",
-      "모델",
-      "배포",
-      "Streamlit"
-    ],
-    "stack": [
-      "Python",
-      "Streamlit",
-      "CatBoost",
-      "pandas"
-    ],
-    "mine": [
-      "Streamlit 화면 첫 구성 (페이지 6개, 데이터 로딩, 공통 컴포넌트)",
-      "CatBoost 학습 스크립트와 실행 문서",
-      "Streamlit Community Cloud 배포 (의존성·Streamlit 설정 정리)"
-    ],
-    "team": [
-      "데이터 수집·전처리, 다른 모델, 화면 설계 문서 등"
-    ],
-    "cases": [],
-    "others": [
-      "메인 카드 개선과 로딩 상태 표시",
-      "화면 데이터 테스트 작성"
-    ],
-    "note": "",
-    "links": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/Oh-giseok/five-stack",
-        "status": "Oh-giseok/five-stack"
-      },
-      {
-        "label": "배포 주소",
-        "href": "https://gem-export-management.streamlit.app/",
-        "status": "gem-export-management.streamlit.app"
-      }
-    ],
-    "status": "자세히 보기"
-  },
-  {
-    "slug": "eatlicious",
-    "name": "Eatlicious",
-    "meta": "개인 프로젝트",
-    "period": "2026.11 ~ 진행 중",
-    "summary": "냉장고 재료를 기록하면 먼저 먹을 재료와 만들 수 있는 메뉴를 보여 주는 웹 앱. 혼자 만들고 있습니다.",
-    "description": "식재료의 구매일과 소비 권장일을 적어 두면 3일 안에 먹어야 할 재료를 먼저 보여 주고, 가진 재료로 만들 수 있는 레시피를 추천합니다. 냉장고 사진을 올리면 OpenAI 비전 모델이 재료 이름을 찾아 주고, 사용자가 확인하고 고친 뒤 등록합니다.",
-    "tags": [
-      "개인",
-      "Flask",
-      "JavaScript",
-      "OpenAI API"
-    ],
-    "stack": [
-      "Flask",
-      "SQLite",
-      "JavaScript",
-      "HTML·CSS",
-      "OpenAI Responses API",
-      "gunicorn"
-    ],
-    "mine": [
-      "기획, 디자인, 프론트엔드, 백엔드 전체"
-    ],
-    "team": [],
-    "cases": [
-      {
-        "title": "AI 인식 결과를 확인한 뒤 등록하는 흐름",
-        "area": "AI 기능",
-        "problem": "사진 속 재료를 AI가 찾아 주지만, 이름을 틀리거나 개수를 잘못 셀 수 있습니다. 결과를 그대로 저장하면 냉장고 기록이 틀어집니다.",
-        "solution": "프롬프트에서 개수는 세지 말고 브랜드 없이 일반 식품 이름만 JSON으로 돌려 달라고 정했습니다. 서버는 응답 형식을 검사하고 중복을 없앤 뒤 최대 20개, 이름 40자로 자릅니다. 화면에서는 인식한 재료를 체크박스와 입력칸으로 보여 줘 사용자가 고르고 고친 것만 한 번에 등록(bulk API)합니다.",
-        "keywords": [
-          "OpenAI Responses API",
-          "비전 입력",
-          "응답 검증"
-        ]
-      },
-      {
-        "title": "API 오류를 이해할 수 있는 안내로",
-        "area": "백엔드",
-        "problem": "API 키가 없거나 틀렸을 때, 요청 한도나 크레딧이 찼을 때, 연결이 끊겼을 때 모두 같은 실패로 보이면 무엇을 해야 할지 알 수 없습니다.",
-        "solution": "HTTP 상태와 OpenAI 오류 코드를 나눠 401·403은 키 확인, 429는 잠시 뒤 재시도와 크레딧·지출 한도 확인으로 안내했습니다. 키가 없으면 사진 인식만 503으로 막고 나머지 기능은 그대로 씁니다. 사진 형식과 8MB 제한은 프론트와 서버 양쪽에서 검사하고, 사진은 DB에 저장하지 않습니다.",
-        "keywords": [
-          "오류 처리",
-          "입력 검증",
-          "Flask"
-        ]
-      },
-      {
-        "title": "먼저 먹을 재료와 레시피 추천",
-        "area": "프론트엔드",
-        "problem": "재료가 많아지면 무엇을 먼저 먹어야 하는지, 지금 재료로 무엇을 만들 수 있는지 한눈에 보기 어렵습니다.",
-        "solution": "소비 권장일까지 남은 날로 정렬하고 3일 이내 재료는 '먼저 먹기'로 따로 모았습니다. '계란'과 '달걀', '표고버섯'과 '버섯'처럼 이름이 달라도 같은 재료로 보고, 가진 재료가 많고 조리 시간이 짧은 레시피부터 보여 줍니다.",
-        "keywords": [
-          "정렬",
-          "이름 정규화",
-          "Vanilla JS"
-        ]
-      },
-      {
-        "title": "재시작해도 지운 기록이 되살아나지 않게",
-        "area": "백엔드",
-        "problem": "처음 실행할 때 예시 재료를 넣으면, 사용자가 냉장고를 비워도 서버를 다시 켤 때 예시가 다시 들어갈 수 있습니다.",
-        "solution": "예시 재료는 테이블을 처음 만들 때만 넣도록 했습니다. DB 경로는 환경 변수로 받아, 배포 환경의 볼륨에 두면 재배포 뒤에도 기록이 남게 했습니다.",
-        "keywords": [
-          "SQLite",
-          "환경 변수"
-        ]
-      }
-    ],
-    "others": [
-      "화면은 프레임워크 없이 HTML·CSS·JavaScript로 만들었고, 사용자 입력은 이스케이프해서 화면에 넣습니다.",
-      "Railway에 배포했습니다. DB 파일은 Railway 볼륨 경로를 따르게 해 두었습니다(Procfile, gunicorn).",
-      "배포 사이트는 API 비용 때문에 사진 인식을 \"예시 결과\"로 보여 줍니다. 사진은 보내거나 저장하지 않고, OPENAI_API_KEY를 넣은 환경에서만 실제 AI 인식을 합니다."
-    ],
-    "note": "레시피는 앱 안에 적어 둔 7개 중에서 추천합니다.",
-    "links": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/Oh-giseok/Eatlicious",
-        "status": "Oh-giseok/Eatlicious"
-      },
-      {
-        "label": "배포 주소",
-        "href": "https://eatlicious-production.up.railway.app",
-        "status": "eatlicious-production.up.railway.app"
-      }
-    ],
-    "status": "자세히 보기"
-  },
-  {
     "slug": "portfolio-site",
     "name": "포트폴리오",
     "meta": "개인 프로젝트 · 진행 중",
     "period": "2026.12 ~ 진행 중",
     "summary": "지금 보고 있는 사이트. 기획·디자인·프론트엔드·백엔드를 혼자 만들고 있습니다.",
+    "oneLine": "지금 보고 있는 개인 포트폴리오 웹사이트",
     "description": "타일을 누르면 그 타일이 화면 전체로 커지며 섹션이 열리는 포트폴리오입니다. 저에 대해 답하는 챗봇을 붙일 예정입니다.",
     "tags": [
       "개인",
@@ -393,9 +398,14 @@
     "meta": "피너툰 · 패션플러스 · 약 7년",
     "period": "",
     "summary": "패션플러스몰 메인 리뉴얼로 신규 회원 유입 15% 증가, 기획전 템플릿 표준화로 제작 시간 30% 단축.",
-    "description": "콘텐츠 플랫폼과 이커머스 인하우스 환경에서 정보 구조를 다시 정의하고 사용자 동선을 다듬어 온 실무 경험입니다. 화면 캡처와 사이트 주소 없이 글로 소개합니다.",
+    "oneLine": "웹툰 플랫폼과 이커머스 패션 쇼핑몰의 인하우스 퍼블리싱",
+    "description": "콘텐츠 플랫폼과 이커머스 인하우스 환경에서 정보 구조를 다시 정의하고 사용자 동선을 다듬어 온 실무 경험입니다. 화면은 패션플러스 기획전 페이지 캡처입니다(출처: 패션플러스).",
     "tags": [
       "퍼블리싱",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "jQuery",
       "Vue.js",
       "SCSS",
       "GA4"

@@ -40,6 +40,8 @@
   /* Skills 타일의 흐르는 기술 줄 */
   --animate-marquee: marquee 26s linear infinite;
   --animate-marquee-reverse: marquee 30s linear infinite reverse;
+  /* Portfolio 목록 자동 넘김의 진행선이 왼쪽부터 차오름(길이는 요소의 animation-duration으로) */
+  --animate-fill-x: fill-x 9s linear forwards;
 
   @keyframes content-in {
     from { opacity: 0; transform: translateY(16px); }
@@ -71,6 +73,10 @@
   @keyframes marquee {
     from { translate: 0 0; }
     to { translate: -50% 0; }
+  }
+  @keyframes fill-x {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
   }
   @keyframes draw-down {
     from { scale: 1 0; }
