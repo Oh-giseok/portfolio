@@ -38,9 +38,9 @@ describe('PortfolioPanel', () => {
       for (const link of p.links.filter((l) => l.href)) {
         expect(html).toContain(`href="${link.href}" target="_blank" rel="noreferrer"`)
       }
-      // GitHub 링크는 제목 아래와 맨 아래 링크 줄, 두 곳에 있다
+      // GitHub 링크는 제목 아래 한 곳에만 있다 (맨 아래에서 반복하지 않는다)
       const github = p.links.find((l) => l.label === 'GitHub' && l.href)
-      if (github) expect(html.split(`href="${github.href}"`).length - 1).toBe(2)
+      if (github) expect(html.split(`href="${github.href}"`).length - 1).toBe(1)
     }
   })
 

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { findProject, projects, type Project, type ProjectCase } from '../../data'
 import { pathFor } from '../../lib/routes'
-import { projectScreens, type ProjectScreen } from '../../data/projectShots'
+import { projectScreens } from '../../data/projectShots'
 import { projectDemos, type ProjectDemo } from '../../data/projectDemos'
 import { Lead, PanelHeading, type PanelProps } from '../PanelParts'
 
@@ -531,108 +531,107 @@ function BackLink({ onBack }: { onBack: () => void }) {
 
 function ProjectDetail({ project, onBack, heading }: { project: Project; onBack: () => void; heading: PanelProps }) {
   const github = project.links.find((link) => link.label === 'GitHub')
-  const screens = projectScreens[project.slug] ?? []
   const site = project.links.find((link) => link.label === '배포 주소' && link.href)
+  // 동작 줄이기 설정이면 첫 화면 시연 영상을 멈춘 첫 장면으로 둔다
+  const [playing] = useState(() => !prefersReducedMotion())
   return (
     <article>
       <BackLink onBack={onBack} />
-      <p className="mt-8 text-sm text-muted">
-        {project.meta}
-        {project.period && ` · ${project.period}`}
-      </p>
-      <div className="mt-2">
-        <PanelHeading {...heading}>{project.name}</PanelHeading>
-      </div>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink">{project.description}</p>
-      {/* 코드를 먼저 보고 싶은 사람을 위해 GitHub 링크를 제목 아래에도 둔다 (맨 아래 링크 줄과 같은 주소) */}
-      {github?.href && (
-        <div className="mt-6">
-          <ExternalLinkButton href={github.href} label={github.label} detail={github.status} />
-        </div>
-      )}
-
-      <ChipList label="사용 기술" items={project.stack} />
-
-      {screens.length > 0 && (
-        <section className="mt-10" aria-label="화면">
-          <ScreenShot screen={screens[0]} host={site?.status} />
-          {screens.length > 1 && (
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {screens.slice(1).map((s) => (
-                <ScreenShot key={s.caption} screen={s} small />
-              ))}
+      {/* 첫 화면: 왼쪽에 이름·소개·링크·기술, 오른쪽에 목록과 같은 시연 화면 */}
+      <div className="mt-8 grid gap-10 lg:grid-cols-5 lg:items-center lg:gap-12">
+        <div className="lg:col-span-2">
+          <p className="text-sm text-muted">
+            {project.meta}
+            {project.period && ` · ${project.period}`}
+          </p>
+          <div className="mt-2">
+            <PanelHeading {...heading}>{project.name}</PanelHeading>
+          </div>
+          <p className="mt-5 text-lg leading-relaxed text-ink">{project.description}</p>
+          {/* 코드나 사이트를 바로 볼 수 있게 링크를 제목 아래에 둔다 */}
+          {(github?.href || site?.href) && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {github?.href && <ExternalLinkButton href={github.href} label={github.label} detail={github.status} />}
+              {site?.href && <ExternalLinkButton href={site.href} label={site.label} detail={site.status} />}
             </div>
           )}
-        </section>
-      )}
-
-      <Block title="담당 범위">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <RoleList title="내 담당" items={project.mine} />
-          {project.team.length > 0 && <RoleList title="팀원 담당" items={project.team} muted />}
+          <ChipList label="사용 기술" items={project.stack} />
         </div>
-      </Block>
+        <div className="lg:col-span-3">
+          <PreviewWindow project={project} playing={playing} />
+        </div>
+      </div>
 
-      {project.cases.length > 0 && (
-        <Block title="해결한 문제">
-          <ol className="grid gap-4">
-            {project.cases.map((c) => (
-              <li key={c.title}>
-                <CaseCard item={c} />
-              </li>
-            ))}
-          </ol>
-        </Block>
-      )}
-
-      {project.others.length > 0 && (
-        <Block title={project.cases.length > 0 ? '그 밖에 한 일' : '한 일'}>
-          <ul className="list-disc pl-5 leading-loose text-ink">
-            {project.others.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Block>
-      )}
-
-      {project.note && <p className="mt-10 text-sm text-muted">{project.note}</p>}
-
-      {project.links.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="링크">
-          {project.links.map((link) => (
-            <li key={link.label}>
-              {link.href ? (
-                <ExternalLinkButton href={link.href} label={link.label} detail={link.status} />
-              ) : (
-                <span className="inline-block rounded-full bg-page px-3.5 py-2 text-sm">
-                  <span className="font-bold">{link.label}</span> <span className="text-muted">· {link.status}</span>
-                </span>
+      {/* 아래 본문: 섹션마다 왼쪽에 번호와 제목, 오른쪽에 내용을 둔다. 내용이 없는 섹션은 빼고 번호를 이어 붙인다 */}
+      {[
+        {
+          title: '담당 범위',
+          body: (
+            <>
+              <h3 className="mb-3 text-sm font-bold text-ink">내 담당</h3>
+              <PointList items={project.mine} />
+              {project.team.length > 0 && (
+                <div className="mt-6 rounded-2xl bg-page p-5">
+                  <h3 className="text-sm font-bold text-muted">팀원 담당</h3>
+                  <ul className="mt-2 grid gap-1 text-muted">
+                    {project.team.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               )}
-            </li>
-          ))}
-        </ul>
+            </>
+          ),
+        },
+        project.cases.length > 0 && {
+          title: '해결한 문제',
+          body: (
+            <ol className="grid gap-3">
+              {project.cases.map((c, i) => (
+                <li key={c.title}>
+                  <CaseCard item={c} index={i} />
+                </li>
+              ))}
+            </ol>
+          ),
+        },
+        project.others.length > 0 && {
+          title: project.cases.length > 0 ? '그 밖에 한 일' : '한 일',
+          body: (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {project.others.map((item) => {
+                const [head, rest] = splitPoint(item)
+                return (
+                  <li key={item} className="rounded-2xl p-5 ring-1 ring-line">
+                    {rest ? (
+                      <>
+                        <span className="block font-bold text-ink">{head}</span>
+                        <span className="mt-1.5 block text-sm leading-relaxed text-muted">{rest}</span>
+                      </>
+                    ) : (
+                      <span className="block leading-relaxed text-ink">{head}</span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          ),
+        },
+      ]
+        .filter((section) => section !== false)
+        .map((section, i) => (
+          <DetailSection key={section.title} index={i} title={section.title}>
+            {section.body}
+          </DetailSection>
+        ))}
+
+      {/* 맨 아래 안내 문구. GitHub·배포 주소 링크는 첫 화면 제목 아래에 있어 여기서는 반복하지 않는다 */}
+      {project.note && (
+        <div className="mt-16 border-t border-line pt-8 lg:grid lg:grid-cols-4 lg:gap-12">
+          <p className="text-sm text-muted lg:col-span-3 lg:col-start-2">{project.note}</p>
+        </div>
       )}
     </article>
-  )
-}
-
-/** 브라우저 창 모양 틀에 넣은 화면 캡처. host가 있으면 주소창에 보여 준다. small은 아래 추가 화면용 */
-function ScreenShot({ screen, host, small = false }: { screen: ProjectScreen; host?: string; small?: boolean }) {
-  return (
-    <figure>
-      <div className="overflow-hidden rounded-xl bg-page ring-1 ring-line">
-        <div className={`flex items-center gap-3 ${small ? 'px-3 py-2' : 'px-4 py-2.5'}`} aria-hidden="true">
-          <span className="flex gap-1.5">
-            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-line`} />
-            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-line`} />
-            <span className={`${small ? 'size-2' : 'size-2.5'} rounded-full bg-line`} />
-          </span>
-          {host && <span className="min-w-0 truncate rounded-md bg-surface px-3 py-0.5 text-xs text-muted">{host}</span>}
-        </div>
-        <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" className="block h-auto w-full" />
-      </div>
-      <figcaption className={`mt-2.5 text-muted ${small ? 'text-xs' : 'text-sm'}`}>{screen.caption}</figcaption>
-    </figure>
   )
 }
 
@@ -655,12 +654,50 @@ function ExternalLinkButton({ href, label, detail }: { href: string; label: stri
   )
 }
 
-function Block({ title, children }: { title: string; children: ReactNode }) {
+/** 상세 본문 섹션. 넓은 화면에서는 왼쪽에 번호와 제목을 붙여 두고 오른쪽에 내용을 둔다 */
+function DetailSection({ index, title, children }: { index: number; title: string; children: ReactNode }) {
   return (
-    <section className="mt-12">
-      <h2 className="mb-4 text-xl font-bold tracking-tight">{title}</h2>
-      {children}
+    <section className="mt-16 border-t border-line pt-8 lg:grid lg:grid-cols-4 lg:gap-12">
+      <div className="mb-6 lg:mb-0">
+        <div className="lg:sticky lg:top-24">
+          <p className="font-mono text-sm font-bold text-accent">{String(index + 1).padStart(2, '0')}</p>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight">{title}</h2>
+        </div>
+      </div>
+      <div className="lg:col-span-3">{children}</div>
     </section>
+  )
+}
+
+/**
+ * "핵심: 설명" 또는 "핵심 (설명)" 꼴의 항목을 핵심과 설명으로 나눈다. 나눌 곳이 없으면 설명은 빈 문자열.
+ * 예: "알림 배지: 화면이 보일 때만…" → ["알림 배지", "화면이 보일 때만…"]
+ */
+function splitPoint(item: string): [string, string] {
+  const colon = item.indexOf(': ')
+  if (colon > 0 && colon <= 30) return [item.slice(0, colon), item.slice(colon + 2)]
+  const paren = item.match(/^(.{2,30}?) \((.+)\)$/)
+  if (paren) return [paren[1], paren[2]]
+  return [item, '']
+}
+
+/** 내 담당 목록. 줄마다 파란 점을 두고, 핵심과 설명이 나뉘면 설명을 흐리게 붙인다 */
+function PointList({ items }: { items: string[] }) {
+  return (
+    <ul className="divide-y divide-line border-y border-line">
+      {items.map((item) => {
+        const [head, rest] = splitPoint(item)
+        return (
+          <li key={item} className="flex gap-4 py-4">
+            <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none rounded-full bg-accent" />
+            <span className="leading-relaxed">
+              <span className="font-bold text-ink">{head}</span>
+              {rest && <span className="mt-1 block text-muted">{rest}</span>}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -676,49 +713,60 @@ function ChipList({ label, items }: { label: string; items: string[] }) {
   )
 }
 
-function RoleList({ title, items, muted = false }: { title: string; items: string[]; muted?: boolean }) {
+/**
+ * 해결한 문제 하나. 접힌 상태에서는 번호·분야·제목만 보이고, 펼치면 문제 → 원인 → 해결을 나란히 보여 준다.
+ * 결과가 있으면 그 아래에 강조해 둔다. 첫 번째 문제는 펼친 채로 시작한다.
+ */
+function CaseCard({ item, index }: { item: ProjectCase; index: number }) {
+  const steps = (
+    [
+      ['문제', item.problem],
+      ['원인', item.cause],
+      ['해결', item.solution],
+    ] as [string, string | undefined][]
+  ).filter((step): step is [string, string] => Boolean(step[1]))
+  const cols = steps.length >= 3 ? 'lg:grid-cols-3' : steps.length === 2 ? 'lg:grid-cols-2' : ''
   return (
-    <div className={`rounded-2xl p-5 ring-1 ${muted ? 'ring-line' : 'bg-page ring-line'}`}>
-      <h3 className={`text-sm font-bold ${muted ? 'text-muted' : 'text-ink'}`}>{title}</h3>
-      <ul className={`mt-2 list-disc pl-5 leading-relaxed ${muted ? 'text-muted' : 'text-ink'}`}>
-        {items.map((item) => (
-          <li key={item} className="mt-1">
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-function CaseCard({ item }: { item: ProjectCase }) {
-  const rows: [string, string | undefined][] = [
-    ['문제', item.problem],
-    ['원인', item.cause],
-    ['해결', item.solution],
-    ['결과', item.result],
-  ]
-  return (
-    <article className="rounded-2xl bg-surface p-6 ring-1 ring-line">
-      <p className="text-xs font-bold tracking-wide text-muted">{item.area}</p>
-      <h3 className="mt-1 text-lg font-bold">{item.title}</h3>
-      <dl className="mt-4 grid gap-3 sm:grid-cols-[3.5rem_1fr]">
-        {rows
-          .filter((row): row is [string, string] => Boolean(row[1]))
-          .map(([term, desc]) => (
-            <div key={term} className="contents">
-              <dt className="text-sm font-bold text-muted sm:pt-0.5">{term}</dt>
-              <dd className="leading-relaxed text-ink">{desc}</dd>
-            </div>
+    <details open={index === 0} className="group rounded-2xl ring-1 ring-line transition-colors open:bg-surface open:shadow-sm">
+      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl p-5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-6 [&::-webkit-details-marker]:hidden">
+        <span className="font-mono text-sm font-bold text-accent">{String(index + 1).padStart(2, '0')}</span>
+        <span className="min-w-0 flex-1">
+          <span className="text-xs font-bold text-muted">{item.area}</span>
+          <span className="mt-0.5 block text-lg font-bold text-ink">{item.title}</span>
+        </span>
+        <span
+          aria-hidden="true"
+          className="grid size-9 flex-none place-items-center rounded-full text-xl ring-1 ring-line transition-transform duration-200 group-open:rotate-45"
+        >
+          +
+        </span>
+      </summary>
+      <div className="px-5 pb-6 sm:px-6">
+        <ol className={`grid gap-3 ${cols}`}>
+          {steps.map(([term, desc], i) => (
+            <li key={term} className="rounded-xl bg-page p-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-ink">
+                {steps.length > 1 && <span className="grid size-6 place-items-center rounded-full bg-ink text-xs text-white">{i + 1}</span>}
+                {term}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/80">{desc}</p>
+            </li>
           ))}
-      </dl>
-      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="키워드">
-        {item.keywords.map((k) => (
-          <li key={k} className="rounded-full bg-page px-2.5 py-1 text-xs">
-            {k}
-          </li>
-        ))}
-      </ul>
-    </article>
+        </ol>
+        {item.result && (
+          <p className="mt-3 rounded-xl bg-accent p-4 text-sm font-bold text-white">
+            <span className="mr-2 text-white/80">결과</span>
+            {item.result}
+          </p>
+        )}
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="키워드">
+          {item.keywords.map((k) => (
+            <li key={k} className="rounded-full px-2.5 py-1 text-xs text-muted ring-1 ring-line">
+              {k}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   )
 }
