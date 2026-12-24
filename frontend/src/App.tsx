@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ChatbotButton } from './components/ChatbotButton'
+import { Chatbot } from './components/Chatbot'
 import { SectionPanel } from './components/SectionPanel'
 import { TileGrid } from './components/TileGrid'
 import { parsePath, pathFor, type Route, type SectionId } from './lib/routes'
@@ -144,7 +144,7 @@ export default function App() {
           />
         )}
       </main>
-      <ChatbotButton />
+      <Chatbot />
     </>
   )
 }
