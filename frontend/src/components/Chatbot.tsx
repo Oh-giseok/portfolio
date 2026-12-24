@@ -1,17 +1,29 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { profile } from '../data'
+import { askChat, type Turn } from '../lib/chat'
 
 /** 질문 글자 수 한도(AGENTS.md 5장 입력 길이 제한). 서버에서도 같은 한도로 다시 막는다 */
 const MAX_LENGTH = 300
 
-type Message = { id: number; from: 'visitor' | 'me'; text: string; notice?: boolean }
+/** 이 시간보다 오래 걸리면 서버가 잠에서 깨는 중이라고 안내한다(무료 배포처의 콜드 스타트) */
+const WAKING_AFTER_MS = 5000
+
+type Message = {
+  id: number
+  from: 'visitor' | 'me'
+  text: string
+  /** 답의 근거 섹션(About, Skills, Portfolio) */
+  sources?: string[]
+  /** 실패 안내. 이메일을 함께 보여 줄지 */
+  notice?: { email: boolean }
+}
 
 /**
  * "저에 대해 물어보세요" 챗봇. 오른쪽 아래 버튼을 누르면 대화창이 열린다.
  * 넓은 화면에서는 오른쪽 아래 패널, 좁은 화면에서는 화면 전체를 덮는다.
  *
- * 답변(백엔드 /api/chat)은 아직 만들지 않았다(미구현). 지금은 질문을 보내면 연결 전이라는 안내만 보여 준다.
- * AI는 Gemini API로 정했다(D-08). 배포처(D-02)와 하루 사용 한도(D-09)를 정한 뒤 연결한다(docs/decisions.md).
+ * 답은 백엔드 /api/chat(Gemini, docs/decisions.md D-08)이 만든다. 서버가 꺼졌거나 한도를 넘으면
+ * 대화창 안에만 안내를 보여 주고, 사이트의 나머지 화면은 그대로 동작한다(docs/chatbot.md 5장).
  */
 export function Chatbot() {
   const { chatbot, contact, name, nameEn } = profile
@@ -25,6 +37,7 @@ export function Chatbot() {
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState('')
   const [messages, setMessages] = useState<Message[]>([])
+  const [pending, setPending] = useState<'idle' | 'thinking' | 'waking'>('idle')
 
   useEffect(() => {
     if (open) {
@@ -40,17 +53,33 @@ export function Chatbot() {
     logEnd.current?.scrollIntoView({ block: 'end' })
   }, [messages])
 
-  const ask = (question: string) => {
+  // 기다리는 중 표시가 생기면 그것도 보이게 내린다
+  useEffect(() => {
+    if (pending !== 'idle') logEnd.current?.scrollIntoView({ block: 'end' })
+  }, [pending])
+
+  const add = (message: Omit<Message, 'id'>) => {
+    const id = nextId.current++
+    setMessages((prev) => [...prev, { ...message, id }])
+  }
+
+  const ask = async (question: string) => {
     const text = question.trim().slice(0, MAX_LENGTH)
-    if (!text) return
-    const id = nextId.current
-    nextId.current += 2
-    setMessages((prev) => [
-      ...prev,
-      { id, from: 'visitor', text },
-      { id: id + 1, from: 'me', text: chatbot.unavailable, notice: true },
-    ])
+    if (!text || pending !== 'idle') return
+    // 이어 묻기용 최근 대화. 실패 안내는 대화가 아니므로 빼고 보낸다
+    const history: Turn[] = messages
+      .filter((message) => !message.notice)
+      .slice(-6)
+      .map((message) => ({ role: message.from === 'visitor' ? 'user' : 'assistant', content: message.text }))
+    add({ from: 'visitor', text })
     setDraft('')
+    setPending('thinking')
+    const waking = window.setTimeout(() => setPending('waking'), WAKING_AFTER_MS)
+    const result = await askChat(text, history)
+    window.clearTimeout(waking)
+    setPending('idle')
+    if (result.ok) add({ from: 'me', text: result.answer, sources: result.sources })
+    else add({ from: 'me', text: result.message, notice: { email: result.email } })
   }
 
   const submit = (event: FormEvent) => {
@@ -119,14 +148,26 @@ export function Chatbot() {
               initials={initials}
               continued={message.from === 'me' && messages[index - 1]?.from === 'me'}
             >
-              {message.text}
-              {message.notice && email && (
+              <span className="whitespace-pre-line">{message.text}</span>
+              {message.sources && message.sources.length > 0 && (
+                <span className="mt-2 block">
+                  <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-bold text-accent-strong">
+                    근거 · {message.sources.join(', ')}
+                  </span>
+                </span>
+              )}
+              {message.notice?.email && email && (
                 <a href={email.href} className="mt-1.5 block font-bold text-accent underline-offset-4 hover:underline">
                   {email.value}
                 </a>
               )}
             </Bubble>
           ))}
+          {pending !== 'idle' && (
+            <Bubble from="me" name={name} initials={initials} continued={false}>
+              <span className="text-muted">{pending === 'waking' ? chatbot.waking : chatbot.thinking}</span>
+            </Bubble>
+          )}
           <li ref={logEnd} aria-hidden="true" />
         </ol>
 
@@ -147,7 +188,7 @@ export function Chatbot() {
             />
             <button
               type="submit"
-              disabled={!draft.trim()}
+              disabled={!draft.trim() || pending !== 'idle'}
               aria-label="보내기"
               className="grid size-8.5 shrink-0 cursor-pointer place-items-center rounded-full bg-ink text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
