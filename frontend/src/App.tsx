@@ -89,6 +89,15 @@ export default function App() {
     [show],
   )
 
+  // 합치기 전 주소(/experience, /contact)로 들어오면 주소 줄을 지금 섹션 주소(/about)로 바꿔 둔다 (D-06)
+  useEffect(() => {
+    const first = parsePath(window.location.pathname)
+    const canonical = pathFor(first.section, first.project)
+    if (first.section && canonical !== window.location.pathname.replace(/\/+$/, '')) {
+      window.history.replaceState(window.history.state, '', canonical)
+    }
+  }, [])
+
   useEffect(() => {
     const onPopState = () => show(parsePath(window.location.pathname))
     window.addEventListener('popstate', onPopState)

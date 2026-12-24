@@ -15,7 +15,7 @@
     "file": "frontend/src/lib/routes.ts",
     "lang": "ts",
     "caption": "라우터 라이브러리 없이 주소를 읽는 함수와 타입 가드",
-    "code": "const isSectionId = (value: string): value is SectionId =>\n  (SECTION_IDS as readonly string[]).includes(value)\n\nconst SLUG = /^[a-z0-9-]+$/\n\n/** 주소를 읽는다. 모르는 섹션이면 격자, 형식이 맞지 않는 프로젝트 주소면 목록으로 본다. */\nexport function parsePath(pathname: string): Route {\n  const [first = '', second = ''] = pathname.replace(/^\\/+|\\/+$/g, '').split('/')\n  if (!isSectionId(first)) return { section: null, project: null }\n  const project = first === 'portfolio' && SLUG.test(second) ? second : null\n  return { section: first, project }\n}"
+    "code": "const isSectionId = (value: string): value is SectionId =>\n  (SECTION_IDS as readonly string[]).includes(value)\n\nconst SLUG = /^[a-z0-9-]+$/\n\n/** 섹션을 합치기 전 주소. 경력(Experience)은 About으로 옮겼고, 연락처(Contact)는 모든 화면 아래에 있어 About으로 보낸다 */\nconst LEGACY: Record<string, SectionId> = { experience: 'about', contact: 'about' }\n\n/** 주소를 읽는다. 모르는 섹션이면 격자, 형식이 맞지 않는 프로젝트 주소면 목록으로 본다. */\nexport function parsePath(pathname: string): Route {\n  const [raw = '', second = ''] = pathname.replace(/^\\/+|\\/+$/g, '').split('/')\n  const first = LEGACY[raw] ?? raw\n  if (!isSectionId(first)) return { section: null, project: null }\n  const project = first === 'portfolio' && SLUG.test(second) ? second : null\n  return { section: first, project }\n}"
   },
   "React": {
     "file": "frontend/src/App.tsx",

@@ -2,8 +2,6 @@ import type { Ref } from 'react'
 import type { SectionId } from '../lib/routes'
 import { SECTIONS, TONE } from '../lib/sections'
 import { AboutPanel } from './panels/AboutPanel'
-import { ContactPanel } from './panels/ContactPanel'
-import { ExperiencePanel } from './panels/ExperiencePanel'
 import { IntroPanel } from './panels/IntroPanel'
 import { PortfolioPanel } from './panels/PortfolioPanel'
 import { SkillsPanel } from './panels/SkillsPanel'
@@ -60,11 +58,7 @@ function PanelBody({ section, project, onOpenProject, headingRef }: BodyProps) {
       return <AboutPanel {...props} />
     case 'skills':
       return <SkillsPanel {...props} />
-    case 'experience':
-      return <ExperiencePanel {...props} />
     case 'portfolio':
       return <PortfolioPanel {...props} project={project} onOpenProject={onOpenProject} />
-    case 'contact':
-      return <ContactPanel {...props} />
   }
 }

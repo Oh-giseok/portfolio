@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { profile } from '../../data'
+import { experience, profile } from '../../data'
 import { Lead, PanelHeading, SubHeading, type PanelProps } from '../PanelParts'
 
 /** 차례로 떠오르게 할 때 쓰는 지연(ms). 패널이 열리는 움직임(content-in)이 끝난 뒤 시작한다 */
@@ -70,13 +70,40 @@ export function AboutPanel(props: PanelProps) {
         })}
       </ol>
 
+      {/* 회사별 경력. Experience 섹션을 합쳐 경력 이야기를 About 한 곳에 모은다 (D-06) */}
+      <SubHeading>경력</SubHeading>
+      <ol className="mt-5 grid gap-3">
+        {experience.map((job, i) => (
+          <li
+            key={job.org}
+            className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 animate-rise sm:p-6"
+            style={delay(1500 + i * 120)}
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-lg font-bold tracking-tight sm:text-xl">{job.org}</h3>
+              <p className="text-sm font-semibold opacity-80">
+                {job.role} · {job.period}
+              </p>
+            </div>
+            <ul className="mt-3 grid gap-1.5 leading-relaxed opacity-90 sm:grid-cols-2 sm:gap-x-8">
+              {job.items.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none rounded-full bg-white/70" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+
       <SubHeading>일하는 방식</SubHeading>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         {about.ways.map((way, i) => (
           <li
             key={way.title}
             className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 transition duration-200 ease-snap animate-rise hover:-translate-y-1 hover:bg-white/15 sm:p-6"
-            style={delay(1500 + i * 120)}
+            style={delay(1900 + i * 120)}
           >
             <span className="text-sm font-bold opacity-60" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}

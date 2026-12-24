@@ -12,6 +12,11 @@ describe('parsePath', () => {
     expect(parsePath('/portfolio/')).toEqual({ section: 'portfolio', project: null })
   })
 
+  it('합치기 전 섹션 주소는 About으로 본다', () => {
+    expect(parsePath('/experience')).toEqual({ section: 'about', project: null })
+    expect(parsePath('/contact/')).toEqual({ section: 'about', project: null })
+  })
+
   it('모르는 주소는 격자로 본다', () => {
     expect(parsePath('/unknown').section).toBeNull()
     expect(parsePath('/About').section).toBeNull()
@@ -31,7 +36,7 @@ describe('parsePath', () => {
 describe('pathFor', () => {
   it('주소와 해석이 서로 맞는다', () => {
     expect(pathFor(null)).toBe('/')
-    expect(pathFor('contact')).toBe('/contact')
+    expect(pathFor('skills')).toBe('/skills')
     expect(pathFor('portfolio', 'gem')).toBe('/portfolio/gem')
     expect(pathFor('about', 'gem')).toBe('/about')
     expect(parsePath(pathFor('portfolio', 'story'))).toEqual({ section: 'portfolio', project: 'story' })

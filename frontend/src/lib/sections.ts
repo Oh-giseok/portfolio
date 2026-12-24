@@ -23,10 +23,13 @@ export type SectionMeta = {
 }
 
 export const SECTIONS: Record<SectionId, SectionMeta> = {
-  intro: { title: '소개', sub: '키워드로 저를 바꿔 보세요', tone: 'light', label: '소개 열기: 키워드로 보는 오기석' },
-  about: { title: 'About', sub: '퍼블리싱에서 화면 뒤까지', tone: 'accent', label: 'About 열기: 퍼블리싱에서 화면 뒤까지' },
+  intro: { title: '소개', sub: '키워드로 저를 바꿔 보세요', tone: 'accent', label: '소개 열기: 키워드로 보는 오기석' },
+  about: { title: 'About', sub: '약 7년의 실무와 걸어온 길', tone: 'light', panelTone: 'accent', label: 'About 열기: 약 7년의 실무와 걸어온 길' },
   skills: { title: 'Skills', sub: '화면부터 서버까지', tone: 'light', label: 'Skills 열기: 화면부터 서버까지 다루는 기술' },
-  experience: { title: 'Experience', sub: '약 7년의 실무', tone: 'light', label: 'Experience 열기: 약 7년의 실무' },
-  portfolio: { title: 'Portfolio', sub: '팀·개인 프로젝트와 실무', tone: 'ink', panelTone: 'light', label: 'Portfolio 열기: 팀·개인 프로젝트와 실무' },
-  contact: { title: 'Contact', sub: '이메일 · GitHub · 이력서', tone: 'light', label: 'Contact 열기: 이메일, GitHub, 이력서' },
+  portfolio: {
+    title: 'Portfolio',
+    sub: '직접 배포한 프로젝트와 약 7년의 실무',
+    tone: 'light',
+    label: 'Portfolio 열기: 직접 배포한 프로젝트와 약 7년의 실무',
+  },
 }

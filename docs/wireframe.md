@@ -2,7 +2,7 @@
 
 지금 구현된 화면(`frontend/`)의 배치와 이동 흐름입니다. 색과 글꼴은 [결정 목록](decisions.md) D-03(D 구조 + "하늘 + 종이 질감" 톤)을 따르고, 여기서는 배치만 다룹니다.
 
-- 기준일: 2026-12-21
+- 기준일: 2026-12-21, 섹션 구성 변경 2026-12-24 ([결정 목록](decisions.md) D-06)
 - 화면이 바뀌면 이 문서도 함께 고칩니다.
 - 그림은 [Mermaid](https://mermaid.js.org/)로 그렸습니다. GitHub에서 그림으로 보입니다.
 
@@ -15,10 +15,8 @@ flowchart LR
     subgraph sections["섹션 (타일 배경이 화면 전체로 커지며 열림)"]
         intro["소개<br/>/intro"]
         about["About<br/>/about"]
-        skills["Skills<br/>/skills"]
-        exp["Experience<br/>/experience"]
+        skills["Skills (연한 파랑, 펼친 화면은 흰색)<br/>/skills"]
         port["Portfolio 목록<br/>/portfolio"]
-        contact["Contact<br/>/contact"]
     end
 
     detail["프로젝트 상세<br/>/portfolio/:slug"]
@@ -37,24 +35,24 @@ flowchart LR
 | 상세 → 목록 | → `/portfolio` | 바로 바뀜 | 방금 본 카드 |
 
 - 주소로 바로 들어와도 같은 화면이 열립니다. 모르는 주소는 격자로, 없는 프로젝트는 "없는 프로젝트예요" 안내로 갑니다.
+- 합치기 전 주소 `/experience`, `/contact`는 About을 열고 주소 줄을 `/about`으로 바꿉니다.
 - `prefers-reduced-motion` 설정이거나 View Transitions API를 지원하지 않는 브라우저에서는 전환 없이 바로 바뀝니다.
 
 ## 2. 메인 (타일 격자)
 
-데스크톱(1024px 이상)은 3열, 태블릿(640px 이상)은 2열, 모바일은 1열입니다.
+데스크톱(1024px 이상)은 3열 2줄, 태블릿(640px 이상)은 2열, 모바일은 1열입니다. 소개와 Portfolio는 두 칸을 차지하는 큰 타일입니다. 격자 아래에 연락처 카드가 있습니다.
 
 ```mermaid
 block-beta
     columns 3
-    intro["소개<br/>이름 · 한 줄 소개"]
-    about["About (파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
-    skills["Skills<br/>대표 기술 6개"]
-    exp["Experience<br/>회사별 기간"]
-    port["Portfolio (검정, 펼친 화면은 흰색)<br/>브라우저 창 하나에 프로젝트 4개가 위에서 내려오며 바뀜"]
-    contact["Contact<br/>함께 만들 화면이 있다면"]
-    space:2
-    chat["챗봇 버튼 (미구현)<br/>오른쪽 아래 고정"]
+    intro["소개 (파랑, 두 칸)<br/>이름 · 바뀌는 한 줄 소개"]:2
+    about["About (흰색, 펼친 화면은 파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
+    skills["Skills<br/>기술 두 줄이 반대로 흐름"]
+    port["Portfolio (흰색, 두 칸)<br/>왼쪽 프로젝트 이름 목록, 오른쪽 브라우저 창에 화면이 차례로 바뀜"]:2
+    contact["연락처 카드 (세 칸, 미리 쓴 대화 모양)<br/>방문자 질문 → 내 답: 이메일 · 메일 보내기 · 주소 복사 → 전화 · GitHub · 이력서(미구현)"]:3
 ```
+
+- 태블릿 2열은 [소개] / [About, Skills] / [Portfolio] 순서입니다.
 
 타일 하나의 구성:
 
@@ -80,11 +78,9 @@ block-beta
 | 섹션 | 본문 |
 |---|---|
 | 소개 | 키워드 드래그 히어로 (아래 4번) |
-| About | 핵심 수치 카드 4개, 걸어온 흐름(세로 타임라인), 일하는 방식 카드 4개(제목·설명·근거) |
+| About | 핵심 수치 카드 4개, 걸어온 흐름(세로 타임라인), 경력(회사별 직함·기간·업무), 일하는 방식 카드 4개(제목·설명·근거) |
 | Skills | 분야 버튼 + 큰 글자 기술 포스터 (분야를 고르면 해당 기술만 강조, 어디에 썼는지 표시) |
-| Experience | 세로 타임라인 (회사, 직함·기간, 업무 목록) |
-| Portfolio | 프로젝트 카드 목록 (2열 → 모바일 1열) |
-| Contact | 이메일 · 전화 · GitHub 링크, 이력서 PDF(미구현) |
+| Portfolio | 왼쪽 프로젝트 목록 + 오른쪽 시연 영상 (모바일은 줄마다 작은 영상) |
 
 ## 4. 소개 (키워드 드래그 히어로)
 
@@ -117,24 +113,20 @@ block-beta
 block-beta
     columns 1
     back["← 프로젝트 목록"]
-    meta["팀 프로젝트 · 인원 · 기간"]
-    title["프로젝트 이름 h1"]
-    desc["한 줄 소개"]
-    github["GitHub 버튼"]
-    stack["사용 기술 칩"]
-    screen["화면 캡처 (브라우저 창 틀 · 주소 · 설명)"]
-    block:role
+    block:hero
         columns 2
-        mine["내 담당"]
-        team["팀원 담당 (흐리게)"]
+        info["분류 · 기간 / 이름 h1 / 소개<br/>GitHub · 배포 주소 버튼 / 사용 기술 칩"]
+        video["시연 영상 (브라우저 창 틀)"]
     end
-    cases["해결한 문제 카드<br/>영역 · 제목 · 문제 / 원인 / 해결 / 결과 · 키워드"]
-    others["그 밖에 한 일"]
-    links["링크 (GitHub · 배포 주소, 새 탭)"]
+    role["01 담당 범위: 내 담당 목록 + 팀원 담당 (회색 상자)"]
+    cases["02 해결한 문제: 접고 펴는 목록<br/>펼치면 문제 → 원인 → 해결 칸 · 결과 · 키워드"]
+    others["03 그 밖에 한 일: 두 열 카드"]
+    note["안내 문구 (있을 때만)"]
 ```
 
+- 넓은 화면에서 섹션은 왼쪽에 번호·제목, 오른쪽에 내용을 둡니다. 내용이 없는 섹션은 빠지고 번호가 이어집니다.
 - 문제·원인·결과는 원자료에 있을 때만 보입니다. 없는 내용을 채우지 않습니다.
-- 퍼블리싱 실무는 화면 캡처와 사이트 주소 없이 글로만 소개합니다([경력](career.md) 참고).
+- 퍼블리싱 실무 화면은 패션플러스 기획전 페이지를 본인이 캡처한 것에서 잘라 썼습니다(출처: 패션플러스).
 - 화면 캡처는 2026-12-23에 배포 사이트를 찍은 것입니다. Eatlog·Story의 로그인 후 화면은 본인이 캡처한 것을 16:9로 맞췄고(Story 스토리 줄의 얼굴 사진은 흐리게 처리), 포트폴리오는 배포 전이라 로컬 화면입니다.
 
 ## 6. 모바일 (360px)
@@ -145,9 +137,8 @@ block-beta
     t1["소개"]
     t2["About"]
     t3["Skills"]
-    t4["Experience"]
-    t5["Portfolio"]
-    t6["Contact"]
+    t4["Portfolio"]
+    t5["연락처 카드"]
     chat["챗봇 버튼 (오른쪽 아래 고정)"]
 ```
 
