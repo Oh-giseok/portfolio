@@ -17,6 +17,10 @@
     "short": "패션플러스",
     "role": "퍼블리셔",
     "period": "3년 9개월",
+    "sites": [
+      { "label": "패션플러스", "href": "https://www.fashionplus.co.kr/" },
+      { "label": "모다아울렛", "href": "https://www.modaoutlet.com/" }
+    ],
     "items": [
       "Vue.js 기반 화면 구현: 컴포넌트 마크업, 데이터 바인딩, 이벤트 처리",
       "패션플러스·모다아울렛·스타일크루 쇼핑몰 3곳의 공통 마크업 구조 정리와 CSS 표준화",

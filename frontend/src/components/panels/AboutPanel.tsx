@@ -85,6 +85,23 @@ export function AboutPanel(props: PanelProps) {
                 {job.role} · {job.period}
               </p>
             </div>
+            {/* 일했던 서비스가 어떤 곳인지 보여 주는 링크. 지금 화면은 퇴사 뒤 바뀌었을 수 있다 */}
+            {job.sites && (
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${job.short} 서비스 사이트`}>
+                {job.sites.map((site) => (
+                  <li key={site.href}>
+                    <a
+                      href={site.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/25 transition hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      {site.label} ↗<span className="sr-only"> (새 탭에서 열림)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <ul className="mt-3 grid gap-1.5 leading-relaxed opacity-90 sm:grid-cols-2 sm:gap-x-8">
               {job.items.map((item) => (
                 <li key={item} className="flex gap-2.5">
