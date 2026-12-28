@@ -1,5 +1,6 @@
 import { useId, useState, type CSSProperties } from 'react'
-import { experience, profile, type Experience } from '../../data'
+import { experience, findProject, profile, type Experience } from '../../data'
+import { pathFor } from '../../lib/routes'
 import { Lead, PanelHeading, SubHeading, type PanelProps } from '../PanelParts'
 
 /** 차례로 떠오르게 할 때 쓰는 지연(ms). 패널이 열리는 움직임(content-in)이 끝난 뒤 시작한다 */
@@ -54,26 +55,32 @@ export function AboutPanel(props: PanelProps) {
         )}
       </ol>
 
+      {/* 일하는 방식: 원칙 문장을 크게, 사례는 한 줄로 줄이고 근거 프로젝트 상세로 바로 가게 한다. 긴 설명(desc)은 챗봇 근거로 쓴다 */}
       <SubHeading>일하는 방식</SubHeading>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <ol className="mt-5 border-t border-white/25">
         {about.ways.map((way, i) => (
           <li
             key={way.title}
-            className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 transition duration-200 ease-snap animate-rise hover:-translate-y-1 hover:bg-white/15 sm:p-6"
+            className="grid gap-x-8 gap-y-3 border-b border-white/25 py-7 animate-rise sm:grid-cols-[3rem_1fr] lg:grid-cols-[3rem_1fr_auto] lg:items-center"
             style={delay(1900 + i * 120)}
           >
-            <span className="text-sm font-bold opacity-60" aria-hidden="true">
+            <span className="font-mono text-sm font-bold opacity-60" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 className="mt-2 text-lg font-bold tracking-tight">{way.title}</h3>
-            <p className="mt-2 leading-relaxed opacity-90">{way.desc}</p>
-            <p className="mt-auto pt-4 text-sm font-semibold opacity-70">
-              <span className="sr-only">근거: </span>
-              {way.proof}
-            </p>
+            <div className="min-w-0">
+              <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{way.title}</h3>
+              <p className="mt-2 leading-relaxed opacity-85">{way.point}</p>
+            </div>
+            <ul className="flex flex-wrap gap-2 sm:col-start-2 lg:col-start-auto lg:justify-end" aria-label="근거 프로젝트">
+              {way.projects.map((slug) => (
+                <li key={slug}>
+                  <ProjectLink slug={slug} />
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
-      </ul>
+      </ol>
     </>
   )
 }
@@ -172,3 +179,27 @@ function BriefStep({ job, index }: { job: Experience; index: number }) {
   )
 }
 
+/**
+ * 근거 프로젝트 상세로 가는 알약 링크. 주소만 바꾸고 popstate를 알려 App이 그 주소의 화면을 띄우게 한다
+ * (뒤로 가기를 누르면 About으로 돌아온다). 새 탭 열기 같은 수정 키 클릭은 브라우저에 맡긴다.
+ */
+function ProjectLink({ slug }: { slug: string }) {
+  const project = findProject(slug)
+  if (!project) return null
+  const href = pathFor('portfolio', slug)
+  return (
+    <a
+      href={href}
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        e.preventDefault()
+        window.history.pushState(null, '', href)
+        window.dispatchEvent(new PopStateEvent('popstate'))
+      }}
+      className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-accent-strong transition duration-200 ease-snap hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      {project.name}
+      <span aria-hidden="true">→</span>
+    </a>
+  )
+}
