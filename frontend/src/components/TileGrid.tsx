@@ -15,7 +15,7 @@ type Props = {
 }
 
 /** Portfolio 타일에서 차례로 보여 줄 프로젝트(slug) */
-const DECK = ['story', 'gem', 'eatlicious', 'eatlog', 'publishing']
+const DECK = ['publishing', 'story', 'gem', 'eatlicious', 'eatlog']
 const SHOWCASE_MS = 3000
 
 /** 크게(두 칸) 보여 줄 타일. 첫인상(Intro)과 실제 작업(Portfolio)을 부각한다 (D-06) */
