@@ -47,7 +47,7 @@ export function PortfolioPanel({ project, onOpenProject, ...heading }: Props) {
     <>
       <PanelHeading {...heading}>Portfolio</PanelHeading>
       <Lead>
-        팀 프로젝트 3개와 개인 프로젝트 2개, 약 7년의 퍼블리싱 실무를 모았습니다.
+        7년 가까이 이어 온 퍼블리싱 실무, 그리고 그 위에 더한 다섯 개의 프로젝트입니다.
       </Lead>
       <ProjectGrid
         linkRef={(slug) => (el) => {
