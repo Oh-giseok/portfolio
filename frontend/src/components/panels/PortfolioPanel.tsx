@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { findProject, projects, type Project, type ProjectCase } from '../../data'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { findProject, projectCode, projects, type CodeSample, type Project, type ProjectCase } from '../../data'
 import { pathFor } from '../../lib/routes'
 import { projectScreens } from '../../data/projectShots'
 import { projectDemos, type ProjectDemo } from '../../data/projectDemos'
+import { CodeWindow } from '../CodeWindow'
 import { Lead, PanelHeading, type PanelProps } from '../PanelParts'
 
 type Props = PanelProps & {
@@ -569,7 +570,7 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
           body: (
             <>
               <h3 className="mb-3 text-sm font-bold text-ink">내 담당</h3>
-              <PointList items={project.mine} />
+              <PointList items={project.mine} codes={projectCode[project.slug]} />
               {project.team.length > 0 && (
                 <div className="mt-6 rounded-2xl bg-page p-5">
                   <h3 className="text-sm font-bold text-muted">팀원 담당</h3>
@@ -682,18 +683,57 @@ function splitPoint(item: string): [string, string] {
 }
 
 /** 내 담당 목록. 줄마다 파란 점을 두고, 핵심과 설명이 나뉘면 설명을 흐리게 붙인다 */
-function PointList({ items }: { items: string[] }) {
+/**
+ * 내 담당 목록. 코드가 있는 항목은 오른쪽 '코드' 버튼으로 그 아래에 코드 창을 펼친다.
+ * 코드를 볼 수 있다는 걸 알리려고 코드가 있는 첫 항목은 처음부터 펼쳐 둔다.
+ */
+function PointList({ items, codes = {} }: { items: string[]; codes?: Record<string, CodeSample> }) {
+  const baseId = useId()
+  const [open, setOpen] = useState(() => new Set(items.filter((item) => codes[item]).slice(0, 1)))
+  const toggle = (item: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(item)) next.add(item)
+      return next
+    })
   return (
     <ul className="divide-y divide-line border-y border-line">
-      {items.map((item) => {
+      {items.map((item, i) => {
         const [head, rest] = splitPoint(item)
+        const code = codes[item]
+        const shown = Boolean(code && open.has(item))
+        const panelId = `${baseId}-code-${i}`
         return (
-          <li key={item} className="flex gap-4 py-4">
-            <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none rounded-full bg-accent" />
-            <span className="leading-relaxed">
-              <span className="font-bold text-ink">{head}</span>
-              {rest && <span className="mt-1 block text-muted">{rest}</span>}
-            </span>
+          <li key={item} className="py-4">
+            <div className="flex items-start gap-4">
+              <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none rounded-full bg-accent" />
+              <span className="min-w-0 flex-1 leading-relaxed">
+                <span className="font-bold text-ink">{head}</span>
+                {rest && <span className="mt-1 block text-muted">{rest}</span>}
+              </span>
+              {code && (
+                <button
+                  type="button"
+                  aria-expanded={shown}
+                  aria-controls={panelId}
+                  onClick={() => toggle(item)}
+                  className={`inline-flex flex-none cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition duration-200 ease-snap active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                    shown ? 'bg-ink text-white' : 'bg-surface text-ink ring-1 ring-line hover:ring-ink/30'
+                  }`}
+                >
+                  <span aria-hidden="true" className="font-mono">
+                    {'</>'}
+                  </span>
+                  {shown ? '접기' : '코드'}
+                  <span className="sr-only"> ({head})</span>
+                </button>
+              )}
+            </div>
+            {code && shown && (
+              <div id={panelId} className="animate-fade-up sm:pl-5.5">
+                <CodeWindow sample={code} className="mt-4" />
+              </div>
+            )}
           </li>
         )
       })}

@@ -4,6 +4,7 @@ import codeSamplesJson from './codeSamples.json'
 import experienceJson from './experience.json'
 import keywordsJson from './keywords.json'
 import profileJson from './profile.json'
+import projectCodeJson from './projectCode.json'
 import projectsJson from './projects.json'
 import skillsJson from './skills.json'
 
@@ -81,3 +82,10 @@ export const keywords: Keyword[] = keywordsJson.keywords
  */
 export type CodeSample = { file: string; lang: string; caption: string; code: string; project?: string; url?: string; local?: boolean; example?: boolean }
 export const codeSamples: Record<string, CodeSample> = codeSamplesJson
+
+/**
+ * 상세 페이지 '내 담당' 항목별 코드. 프로젝트 slug → 항목 문장(project.mine과 똑같이) → 코드 발췌.
+ * 팀 프로젝트 저장소에서 본인이 작성한 줄만 골라, 커밋에 고정된 GitHub 주소(url)로 연결한다.
+ * 챗봇 근거 데이터에는 넣지 않는다(backend/app/profile_data.py).
+ */
+export const projectCode: Record<string, Record<string, CodeSample>> = projectCodeJson
