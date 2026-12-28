@@ -3,6 +3,7 @@ import { findProject, projectCode, projects, type CodeSample, type Project, type
 import { pathFor } from '../../lib/routes'
 import { projectScreens } from '../../data/projectShots'
 import { projectDemos, type ProjectDemo } from '../../data/projectDemos'
+import { stackLogos } from '../../data/stackLogos'
 import { CodeWindow } from '../CodeWindow'
 import { Lead, PanelHeading, type PanelProps } from '../PanelParts'
 
@@ -745,7 +746,9 @@ function ChipList({ label, items }: { label: string; items: string[] }) {
   return (
     <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={label}>
       {items.map((item) => (
-        <li key={item} className="rounded-full bg-page px-3 py-1.5 text-sm">
+        <li key={item} className="flex items-center gap-1.5 rounded-full bg-page px-3 py-1.5 text-sm">
+          {/* 기술 이름이 글자로 함께 있으니 로고는 꾸밈으로 둔다 */}
+          {stackLogos[item] && <img src={stackLogos[item]} alt="" className="size-4 flex-none" />}
           {item}
         </li>
       ))}
