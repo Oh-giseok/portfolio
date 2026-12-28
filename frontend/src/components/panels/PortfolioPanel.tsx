@@ -234,8 +234,8 @@ function ShowcaseItem({
 }
 
 /**
- * 오른쪽 큰 화면. 고른 프로젝트의 시연 영상을 바로 재생하고, 아래에 한 줄 소개와 태그를 둔다.
- * 영상을 누르면 상세로 간다(같은 상세 링크는 왼쪽 이름에 있어 여기서는 버튼으로 둔다).
+ * 오른쪽 큰 화면. 위에 한 줄 소개와 태그를 두고, 고른 프로젝트의 시연 영상을 바로 재생한다.
+ * 영상을 누르면 상세로 간다(키보드로는 왼쪽 이름 링크로 연다).
  */
 function ShowcaseStage({
   project,
@@ -251,6 +251,19 @@ function ShowcaseStage({
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null)
   return (
     <div>
+      {/* 썸네일 위의 소개. 고른 프로젝트가 바뀔 때마다 살짝 떠오르며 바뀐다. 상세로 가는 길은 썸네일과 왼쪽 이름에 있다 */}
+      <div
+        key={project.name}
+        className="mb-5 min-w-0 transition-[opacity,translate] duration-300 starting:translate-y-1 starting:opacity-0"
+      >
+        <p className="text-lg leading-relaxed text-ink/80">{project.oneLine}</p>
+        {project.tags.length > 0 && (
+          <p className="mt-2 text-sm text-muted">
+            <span className="sr-only">담당과 기술: </span>
+            {project.tags.join(' · ')}
+          </p>
+        )}
+      </div>
       <div
         className={`relative ${project.slug ? 'cursor-pointer' : ''}`}
         aria-hidden="true"
@@ -269,36 +282,6 @@ function ShowcaseStage({
           >
             상세 보기 →
           </span>
-        )}
-      </div>
-      {/* 고른 프로젝트가 바뀔 때마다 아래 소개가 살짝 떠오르며 바뀐다 */}
-      <div
-        key={project.name}
-        className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 transition-[opacity,translate] duration-300 starting:translate-y-1 starting:opacity-0"
-      >
-        <div className="min-w-0">
-          <p className="text-lg leading-relaxed text-ink/80">{project.oneLine}</p>
-          {project.tags.length > 0 && (
-            <p className="mt-2 text-sm text-muted">
-              <span className="sr-only">담당과 기술: </span>
-              {project.tags.join(' · ')}
-            </p>
-          )}
-        </div>
-        {project.slug && (
-          <button
-            type="button"
-            onClick={onOpen}
-            className="group inline-flex shrink-0 items-center gap-3 rounded-full text-sm font-bold focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink"
-          >
-            {project.status}
-            <span
-              aria-hidden="true"
-              className="grid size-11 place-items-center rounded-full ring-1 ring-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-white"
-            >
-              →
-            </span>
-          </button>
         )}
       </div>
     </div>
