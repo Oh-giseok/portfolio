@@ -2,6 +2,7 @@
   {
     "org": "피너툰 (웹툰 플랫폼)",
     "short": "피너툰",
+    "tags": ["퍼블리싱"],
     "role": "퍼블리셔",
     "period": "3년 2개월",
     "items": [
@@ -15,11 +16,18 @@
   {
     "org": "패션플러스 (이커머스 · 쇼핑몰 3곳)",
     "short": "패션플러스",
+    "tags": ["퍼블리싱", "Vue.js"],
     "role": "퍼블리셔",
     "period": "3년 9개월",
     "sites": [
-      { "label": "패션플러스", "href": "https://www.fashionplus.co.kr/" },
-      { "label": "모다아울렛", "href": "https://www.modaoutlet.com/" }
+      {
+        "label": "패션플러스",
+        "href": "https://www.fashionplus.co.kr/"
+      },
+      {
+        "label": "모다아울렛",
+        "href": "https://www.modaoutlet.com/"
+      }
     ],
     "items": [
       "Vue.js 기반 화면 구현: 컴포넌트 마크업, 데이터 바인딩, 이벤트 처리",
@@ -35,6 +43,7 @@
   {
     "org": "기업맞춤형 AI+X 융복합 인재 양성 과정",
     "short": "AI+X 과정",
+    "tags": ["React·TypeScript", "FastAPI·AI"],
     "role": "교육생",
     "period": "5개월",
     "items": [

@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react'
-import { experience, profile } from '../../data'
+import { useId, useState, type CSSProperties } from 'react'
+import { experience, profile, type Experience } from '../../data'
 import { Lead, PanelHeading, SubHeading, type PanelProps } from '../PanelParts'
 
 /** 차례로 떠오르게 할 때 쓰는 지연(ms). 패널이 열리는 움직임(content-in)이 끝난 뒤 시작한다 */
@@ -30,7 +30,8 @@ export function AboutPanel(props: PanelProps) {
         ))}
       </dl>
 
-      <SubHeading>걸어온 흐름</SubHeading>
+      {/* 걸어온 흐름과 회사별 경력을 타임라인 하나로 합친다 (D-06: Experience 섹션도 About에 모음) */}
+      <SubHeading>걸어온 길</SubHeading>
       <ol className="relative mt-6">
         {/* 단계를 잇는 세로 진행선 */}
         <span
@@ -38,79 +39,8 @@ export function AboutPanel(props: PanelProps) {
           className="absolute top-4 bottom-4 left-4 w-0.5 origin-top -translate-x-1/2 rounded-full bg-white/35 animate-draw-down"
           style={delay(650)}
         />
-        {about.flow.map((step, i) => {
-          const last = i === about.flow.length - 1
-          return (
-            <li
-              key={step}
-              className="relative flex gap-4 pb-7 animate-rise last:pb-0 sm:gap-5"
-              style={delay(700 + i * 220)}
-            >
-              <span
-                aria-hidden="true"
-                className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
-                  last ? 'bg-white text-accent-strong ring-4 ring-white/30' : 'bg-accent-strong ring-2 ring-white/60'
-                }`}
-              >
-                {i + 1}
-              </span>
-              <div className="min-w-0 pt-0.5">
-                <p className="text-lg font-bold tracking-tight sm:text-xl">
-                  {about.flowShort[i]}
-                  {last && (
-                    <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 align-middle text-xs font-semibold">
-                      지금
-                    </span>
-                  )}
-                </p>
-                <p className="mt-1 leading-relaxed opacity-85">{step}</p>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
-
-      {/* 회사별 경력. Experience 섹션을 합쳐 경력 이야기를 About 한 곳에 모은다 (D-06) */}
-      <SubHeading>경력</SubHeading>
-      <ol className="mt-5 grid gap-3">
         {experience.map((job, i) => (
-          <li
-            key={job.org}
-            className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 animate-rise sm:p-6"
-            style={delay(1500 + i * 120)}
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="text-lg font-bold tracking-tight sm:text-xl">{job.org}</h3>
-              <p className="text-sm font-semibold opacity-80">
-                {job.role} · {job.period}
-              </p>
-            </div>
-            {/* 일했던 서비스가 어떤 곳인지 보여 주는 링크. 지금 화면은 퇴사 뒤 바뀌었을 수 있다 */}
-            {job.sites && (
-              <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${job.short} 서비스 사이트`}>
-                {job.sites.map((site) => (
-                  <li key={site.href}>
-                    <a
-                      href={site.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/25 transition hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      {site.label} ↗<span className="sr-only"> (새 탭에서 열림)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <ul className="mt-3 grid gap-1.5 leading-relaxed opacity-90 sm:grid-cols-2 sm:gap-x-8">
-              {job.items.map((item) => (
-                <li key={item} className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none rounded-full bg-white/70" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </li>
+          <CareerStep key={job.org} job={job} index={i} last={i === experience.length - 1} />
         ))}
       </ol>
 
@@ -137,3 +67,74 @@ export function AboutPanel(props: PanelProps) {
     </>
   )
 }
+
+/** 처음에 보여 줄 작업 수. 나머지는 '더 보기'로 펼친다 */
+const SHOWN = 3
+
+/** 타임라인 한 단계: 회사·기간, 그때 쓴 기술, 대표 작업. 가장 최근 단계는 점을 흰색으로 강조한다 */
+function CareerStep({ job, index, last }: { job: Experience; index: number; last: boolean }) {
+  const [more, setMore] = useState(false)
+  const listId = useId()
+  const items = more ? job.items : job.items.slice(0, SHOWN)
+  const hidden = job.items.length - SHOWN
+  return (
+    <li className="relative flex gap-4 pb-10 animate-rise last:pb-0 sm:gap-5" style={delay(700 + index * 220)}>
+      <span
+        aria-hidden="true"
+        className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
+          last ? 'bg-white text-accent-strong ring-4 ring-white/30' : 'bg-accent-strong ring-2 ring-white/60'
+        }`}
+      >
+        {index + 1}
+      </span>
+      <div className="min-w-0 flex-1 pt-0.5">
+        <h3 className="text-lg font-bold tracking-tight sm:text-xl">{job.org}</h3>
+        <p className="mt-1 text-sm font-semibold opacity-80">
+          {job.role} · {job.period}
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="이때 다룬 기술">
+          {job.tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold ring-1 ring-white/25">
+              {tag}
+            </li>
+          ))}
+          {/* 일했던 서비스가 어떤 곳인지 보여 주는 링크. 지금 화면은 퇴사 뒤 바뀌었을 수 있다 */}
+          {job.sites?.map((site) => (
+            <li key={site.href}>
+              <a
+                href={site.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-accent-strong transition hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {site.label} ↗<span className="sr-only"> 사이트 (새 탭에서 열림)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul id={listId} className="mt-4 grid gap-1.5 rounded-2xl bg-white/10 p-4 leading-relaxed ring-1 ring-white/15 sm:p-5">
+          {items.map((item) => (
+            <li key={item} className="flex gap-2.5">
+              <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none rounded-full bg-white/70" />
+              {item}
+            </li>
+          ))}
+          {hidden > 0 && (
+            <li>
+              <button
+                type="button"
+                aria-expanded={more}
+                aria-controls={listId}
+                onClick={() => setMore((v) => !v)}
+                className="mt-1 rounded-full text-sm font-bold underline-offset-4 opacity-80 hover:underline hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {more ? '접기' : `더 보기 +${hidden}`}
+              </button>
+            </li>
+          )}
+        </ul>
+      </div>
+    </li>
+  )
+}
+
