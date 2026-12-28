@@ -572,6 +572,26 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
             <>
               <h3 className="mb-3 text-sm font-bold text-ink">내 담당</h3>
               <PointList items={project.mine} codes={projectCode[project.slug]} />
+              {/* 따로 섹션을 두던 '한 일'을 담당 범위 안에 작은 목록으로 둔다 */}
+              {project.others.length > 0 && (
+                <>
+                  <h3 className="mt-8 mb-3 text-sm font-bold text-ink">{project.cases.length > 0 ? '그 밖에 한 일' : '한 일'}</h3>
+                  <ul className="grid gap-2.5 border-t border-line pt-4">
+                    {project.others.map((item) => {
+                      const [head, rest] = splitPoint(item)
+                      return (
+                        <li key={item} className="flex gap-3 leading-relaxed">
+                          <span aria-hidden="true" className="mt-2.5 size-1 flex-none rounded-full bg-muted" />
+                          <span>
+                            <span className="text-ink">{head}</span>
+                            {rest && <span className="text-muted"> · {rest}</span>}
+                          </span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </>
+              )}
               {project.team.length > 0 && (
                 <div className="mt-6 rounded-2xl bg-page p-5">
                   <h3 className="text-sm font-bold text-muted">팀원 담당</h3>
@@ -595,28 +615,6 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
                 </li>
               ))}
             </ol>
-          ),
-        },
-        project.others.length > 0 && {
-          title: project.cases.length > 0 ? '그 밖에 한 일' : '한 일',
-          body: (
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {project.others.map((item) => {
-                const [head, rest] = splitPoint(item)
-                return (
-                  <li key={item} className="rounded-2xl p-5 ring-1 ring-line">
-                    {rest ? (
-                      <>
-                        <span className="block font-bold text-ink">{head}</span>
-                        <span className="mt-1.5 block text-sm leading-relaxed text-muted">{rest}</span>
-                      </>
-                    ) : (
-                      <span className="block leading-relaxed text-ink">{head}</span>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
           ),
         },
       ]
