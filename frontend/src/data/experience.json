@@ -1,5 +1,23 @@
 [
   {
+    "org": "웹퍼블리셔 양성 과정",
+    "short": "웹퍼블리셔 과정",
+    "brief": true,
+    "tags": ["Photoshop", "Illustrator", "HTML5·CSS", "JavaScript·jQuery"],
+    "role": "하이미디어 컴퓨터학원",
+    "period": "2018.04 ~ 2018.10",
+    "items": [
+      "2D 그래픽 디자인, 웹 PSD 디자인(Photoshop)",
+      "벡터 디자인 활용(Illustrator)",
+      "웹 기획과 스토리보드 작성",
+      "UX/UI 디자인",
+      "웹 표준 HTML5로 웹 페이지 코딩",
+      "스타일시트(CSS) 적용",
+      "JavaScript·jQuery와 고급 기법",
+      "포트폴리오 제작과 웹 표준 실무 프로젝트"
+    ]
+  },
+  {
     "org": "피너툰 (웹툰 플랫폼)",
     "short": "피너툰",
     "tags": ["퍼블리싱"],

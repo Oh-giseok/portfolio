@@ -39,9 +39,19 @@ export function AboutPanel(props: PanelProps) {
           className="absolute top-4 bottom-4 left-4 w-0.5 origin-top -translate-x-1/2 rounded-full bg-white/35 animate-draw-down"
           style={delay(650)}
         />
-        {experience.map((job, i) => (
-          <CareerStep key={job.org} job={job} index={i} last={i === experience.length - 1} />
-        ))}
+        {experience.map((job, i) =>
+          job.brief ? (
+            <BriefStep key={job.org} job={job} index={i} />
+          ) : (
+            <CareerStep
+              key={job.org}
+              job={job}
+              index={i}
+              number={experience.slice(0, i + 1).filter((j) => !j.brief).length}
+              last={i === experience.length - 1}
+            />
+          ),
+        )}
       </ol>
 
       <SubHeading>일하는 방식</SubHeading>
@@ -72,7 +82,7 @@ export function AboutPanel(props: PanelProps) {
 const SHOWN = 3
 
 /** 타임라인 한 단계: 회사·기간, 그때 쓴 기술, 대표 작업. 가장 최근 단계는 점을 흰색으로 강조한다 */
-function CareerStep({ job, index, last }: { job: Experience; index: number; last: boolean }) {
+function CareerStep({ job, index, number, last }: { job: Experience; index: number; number: number; last: boolean }) {
   const [more, setMore] = useState(false)
   const listId = useId()
   const items = more ? job.items : job.items.slice(0, SHOWN)
@@ -85,7 +95,7 @@ function CareerStep({ job, index, last }: { job: Experience; index: number; last
           last ? 'bg-white text-accent-strong ring-4 ring-white/30' : 'bg-accent-strong ring-2 ring-white/60'
         }`}
       >
-        {index + 1}
+        {number}
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
         <h3 className="text-lg font-bold tracking-tight sm:text-xl">{job.org}</h3>
@@ -132,6 +142,30 @@ function CareerStep({ job, index, last }: { job: Experience; index: number; last
               </button>
             </li>
           )}
+        </ul>
+      </div>
+    </li>
+  )
+}
+
+/** 경력 앞의 교육 과정처럼 작게 보여 줄 단계. 번호 없이 작은 점과 한 줄로 둔다(작업 목록은 챗봇 근거로만 쓴다) */
+function BriefStep({ job, index }: { job: Experience; index: number }) {
+  return (
+    <li className="relative flex gap-4 pb-8 animate-rise sm:gap-5" style={delay(700 + index * 220)}>
+      <span aria-hidden="true" className="relative z-10 grid size-8 shrink-0 place-items-center">
+        <span className="size-3 rounded-full bg-white/60 ring-4 ring-accent-strong" />
+      </span>
+      <div className="min-w-0 flex-1 pt-1 opacity-85">
+        <h3 className="font-bold">{job.org}</h3>
+        <p className="mt-0.5 text-sm">
+          {job.role} · {job.period}
+        </p>
+        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="배운 기술">
+          {job.tags.map((tag) => (
+            <li key={tag} className="rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-white/30">
+              {tag}
+            </li>
+          ))}
         </ul>
       </div>
     </li>
