@@ -5,6 +5,15 @@
 
 순서는 **백엔드 → 프론트 → 백엔드 CORS 마무리**입니다. 프론트가 백엔드 주소를 알아야 하고, 백엔드는 프론트 주소를 알아야 하기 때문입니다.
 
+## 0. Railway 플랜 (Hobby)
+
+백엔드는 Railway Hobby 플랜(월 $5, 사용량 $5 포함)에 둡니다([D-02](decisions.md)).
+
+1. Railway 대시보드의 **Upgrade**에서 Hobby를 고르고 결제 수단을 등록합니다.
+2. 워크스페이스 설정의 **Usage**에서 사용량 상한(usage limit)을 정합니다(예: $5). 정하지 않으면 $5를 넘은 만큼 계속 청구됩니다.
+3. 체험 기간이 끝나 멈춘 기존 프로젝트(Eatlicious, Eatlog 백엔드)는 플랜을 바꾼 뒤 각 서비스에서 **Redeploy**해야 다시 켜집니다. 배포 기록은 지워졌지만 설정과 변수는 남아 있습니다.
+4. 며칠 뒤 Usage 화면에서 실제 사용량을 봅니다. 세 서비스(Eatlicious, Eatlog API, 포트폴리오 챗봇)를 합쳐 $5 안쪽이 예상치입니다.
+
 ## 1. 백엔드 (Railway)
 
 레포의 [`backend/Dockerfile`](../backend/Dockerfile)로 이미지를 만듭니다. 챗봇이 사이트 본문 데이터(`frontend/src/data`)를 함께 읽으므로 빌드 위치는 레포 루트입니다.
