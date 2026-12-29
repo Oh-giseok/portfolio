@@ -233,38 +233,46 @@ function ScreenPlayer({ slug, playing }: { slug: string; playing: boolean }) {
 }
 
 /**
- * 기능 시연 영상. 평소에는 첫 화면에 멈춰 있고, 마우스를 올리면 처음부터 소리 없이 반복 재생한다.
- * 세로 영상은 가운데에 두고, 양옆은 같은 영상을 크게 흐리게 깔아 칸을 채운다.
+ * 기능 시연 영상. 평소에는 첫 프레임 이미지(poster)를 보여 주고, 재생할 때 처음부터 소리 없이 반복한다.
+ * 영상 파일은 처음 재생할 때 받는다. 화면 밖 카드의 영상까지 미리 받지 않게 하려는 것이다.
+ * 세로 영상은 가운데에 두고, 양옆은 첫 프레임을 크게 흐리게 깔아 칸을 채운다.
  */
 function DemoVideo({ demo, playing }: { demo: ProjectDemo; playing: boolean }) {
-  const mainRef = useRef<HTMLVideoElement>(null)
-  const backRef = useRef<HTMLVideoElement>(null)
-  // 일부 브라우저도 멈춘 상태에서 첫 화면을 그리도록 시작 위치를 붙인다
-  const src = `${demo.src}#t=0.001`
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    for (const video of [mainRef.current, backRef.current]) {
-      if (!video) continue
-      if (playing) {
-        video.currentTime = 0
-        // 자동 재생이 막혀도 첫 화면이 그대로 보이므로 오류는 무시한다
-        video.play().catch(() => {})
-      } else {
-        video.pause()
-        video.currentTime = 0
-      }
+    const video = videoRef.current
+    if (!video) return
+    if (playing) {
+      video.currentTime = 0
+      // 자동 재생이 막혀도 첫 화면이 그대로 보이므로 오류는 무시한다
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+      video.currentTime = 0
     }
   }, [playing])
 
-  const common = { src, muted: true, loop: true, playsInline: true, preload: 'metadata' } as const
+  // poster가 없으면 멈춘 상태에서도 첫 화면이 보이도록 앞부분 정보만 받는다
+  const props = {
+    ref: videoRef,
+    src: demo.poster ? demo.src : `${demo.src}#t=0.001`,
+    poster: demo.poster,
+    muted: true,
+    loop: true,
+    playsInline: true,
+    preload: demo.poster ? 'none' : 'metadata',
+  } as const
 
   if (!demo.portrait) {
-    return <video ref={mainRef} {...common} className="size-full object-cover object-top" />
+    return <video {...props} className="size-full object-cover object-top" />
   }
   return (
     <div className="relative size-full overflow-hidden bg-ink">
-      <video ref={backRef} {...common} className="absolute inset-0 size-full scale-125 object-cover opacity-70 blur-2xl" />
-      <video ref={mainRef} {...common} className="relative mx-auto h-full w-auto shadow-2xl" />
+      {demo.poster && (
+        <img src={demo.poster} alt="" className="absolute inset-0 size-full scale-125 object-cover opacity-70 blur-2xl" />
+      )}
+      <video {...props} className="relative mx-auto h-full w-auto shadow-2xl" />
     </div>
   )
 }
