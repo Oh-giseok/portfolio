@@ -9,6 +9,12 @@ const render = (project: string | null) =>
   )
 
 describe('PortfolioPanel', () => {
+  it('목록: 퍼블리싱 실무가 맨 앞에 온다', () => {
+    expect(projects[0].slug).toBe('publishing')
+    const first = render(null).match(/href="\/portfolio\/([a-z0-9-]+)"/)?.[1]
+    expect(first).toBe('publishing')
+  })
+
   it('목록: 상세가 있는 프로젝트만 링크가 된다', () => {
     const html = render(null)
     for (const p of projects) {

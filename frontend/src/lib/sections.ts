@@ -36,3 +36,6 @@ export const SECTIONS: Record<SectionId, SectionMeta> = {
     label: 'Portfolio 열기: 직접 배포한 프로젝트와 약 7년의 실무',
   },
 }
+
+/** Portfolio 타일에서 차례로 보여 줄 프로젝트(slug). 첫 장은 퍼블리싱 실무로 둔다(sections.test.ts에서 확인) */
+export const PORTFOLIO_DECK = ['publishing', 'story', 'gem', 'eatlicious', 'eatlog']

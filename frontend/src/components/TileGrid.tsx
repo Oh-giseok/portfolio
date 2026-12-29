@@ -3,7 +3,7 @@ import { keywords, profile, projects, skills } from '../data'
 import { ContactFooter } from './ContactFooter'
 import { projectScreens } from '../data/projectShots'
 import { pathFor, SECTION_IDS, type SectionId } from '../lib/routes'
-import { SECTIONS, TONE } from '../lib/sections'
+import { SECTIONS, TONE, PORTFOLIO_DECK } from '../lib/sections'
 
 type Props = {
   hidden: boolean
@@ -14,8 +14,6 @@ type Props = {
   linkRef: (section: SectionId, el: HTMLAnchorElement | null) => void
 }
 
-/** Portfolio 타일에서 차례로 보여 줄 프로젝트(slug) */
-const DECK = ['publishing', 'story', 'gem', 'eatlicious', 'eatlog']
 const SHOWCASE_MS = 3000
 
 /** 크게(두 칸) 보여 줄 타일. 첫인상(Intro)과 실제 작업(Portfolio)을 부각한다 (D-06) */
@@ -215,7 +213,7 @@ function PortfolioTile({
   const c = dark
     ? { back: 'bg-white/10 ring-1 ring-white/15', shadow: 'shadow-black/30', on: 'text-white', off: 'text-white/35', mark: 'bg-white', dot: 'bg-white/25' }
     : { back: 'bg-page ring-1 ring-line', shadow: 'shadow-ink/15', on: 'text-ink', off: 'text-placeholder', mark: 'bg-accent', dot: 'bg-line' }
-  const deck = DECK.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined)
+  const deck = PORTFOLIO_DECK.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined)
   const [active, setActive] = useState(0)
 
   useEffect(() => {
