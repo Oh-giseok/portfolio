@@ -63,11 +63,11 @@ export function PortfolioPanel({ project, onOpenProject, ...heading }: Props) {
   )
 }
 
-/** 배포 주소가 있으면 미리보기 창 주소 줄에 보여 줄 도메인. 아직 배포 전('미정')이면 비워 두고 프로젝트 이름을 쓴다 */
-const siteLabel = (project: Project) => {
-  const link = project.links.find((l) => l.label === '배포 주소')
-  return link?.href ? link.status : ''
-}
+/**
+ * 미리보기 창 주소 줄에 보여 줄 도메인. GitHub가 아닌 첫 링크(배포 주소, 퍼블리싱 실무는 패션플러스)를 쓴다.
+ * 주소가 없으면(배포 전 '미정') 비워 두고 프로젝트 이름을 쓴다
+ */
+const siteLabel = (project: Project) => project.links.find((l) => l.label !== 'GitHub' && l.href)?.status ?? ''
 
 /**
  * Portfolio 목록. 2열 격자에 테두리 없이 시연 화면과 번호·이름·한 줄 소개만 둔다.
@@ -343,8 +343,8 @@ function BackLink({ onBack }: { onBack: () => void }) {
 }
 
 function ProjectDetail({ project, onBack, heading }: { project: Project; onBack: () => void; heading: PanelProps }) {
-  const github = project.links.find((link) => link.label === 'GitHub')
-  const site = project.links.find((link) => link.label === '배포 주소' && link.href)
+  // 주소가 있는 링크만 버튼으로 둔다(GitHub, 배포 주소, 실무 사이트 등). 순서는 projects.json 그대로
+  const links = project.links.filter((link) => link.href)
   // 동작 줄이기 설정이면 첫 화면 시연 영상을 멈춘 첫 장면으로 둔다
   const [playing] = useState(() => !prefersReducedMotion())
   return (
@@ -362,10 +362,11 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
           </div>
           <p className="mt-5 text-lg leading-relaxed text-ink">{project.description}</p>
           {/* 코드나 사이트를 바로 볼 수 있게 링크를 제목 아래에 둔다 */}
-          {(github?.href || site?.href) && (
+          {links.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-2">
-              {github?.href && <ExternalLinkButton href={github.href} label={github.label} detail={github.status} />}
-              {site?.href && <ExternalLinkButton href={site.href} label={site.label} detail={site.status} />}
+              {links.map((link) => (
+                <ExternalLinkButton key={link.label} href={link.href!} label={link.label} detail={link.status} />
+              ))}
             </div>
           )}
           <ChipList label="사용 기술" items={project.stack} />

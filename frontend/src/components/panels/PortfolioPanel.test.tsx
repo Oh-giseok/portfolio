@@ -41,6 +41,12 @@ describe('PortfolioPanel', () => {
     }
   })
 
+  it('퍼블리싱 실무 상세에 패션플러스·모다아울렛 사이트 링크가 있다', () => {
+    const html = render('publishing')
+    expect(html).toContain('href="https://www.fashionplus.co.kr"')
+    expect(html).toContain('href="https://www.modaoutlet.com"')
+  })
+
   it('없는 프로젝트 주소는 안내와 목록 링크를 보여 준다', () => {
     const html = render('nope')
     expect(html).toContain('없는 프로젝트')

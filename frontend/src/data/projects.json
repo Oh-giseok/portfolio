@@ -75,7 +75,18 @@
       "레거시 코드 리팩토링, 신규 기능 런칭 시 퍼블리싱 리드"
     ],
     "note": "",
-    "links": [],
+    "links": [
+      {
+        "label": "패션플러스",
+        "href": "https://www.fashionplus.co.kr",
+        "status": "fashionplus.co.kr"
+      },
+      {
+        "label": "모다아울렛",
+        "href": "https://www.modaoutlet.com",
+        "status": "modaoutlet.com"
+      }
+    ],
     "status": "자세히 보기"
   },
   {
