@@ -2,7 +2,7 @@
 
 약 7년 동안 퍼블리셔로 화면을 만들어 온 프론트엔드 개발자 오기석의 포트폴리오 사이트입니다. 기획, 디자인, 프론트엔드, 백엔드를 혼자 만들고 있습니다.
 
-- 배포 주소: 미정 ([결정 목록](docs/decisions.md) D-02)
+- 배포 주소: 배포 준비 중. 프론트는 Vercel, 챗봇 백엔드는 Railway ([배포 안내](docs/deploy.md))
 - 상태: 진행 중. 본문과 챗봇은 로컬에서 동작하고, 배포 전입니다.
 
 ## 화면 구성
@@ -89,6 +89,7 @@ uv run --env-file .env uvicorn app.main:app --reload
 
 - [결정 목록](docs/decisions.md): 정한 것과 아직 정하지 않은 것
 - [챗봇 기준](docs/chatbot.md): 답변 근거, 답변 규칙, 방문자 정보 처리
+- [배포 안내](docs/deploy.md): Vercel·Railway 설정 값과 배포 뒤 확인할 것
 - [와이어프레임](docs/wireframe.md): 화면 배치와 이동 흐름
 - [ERD (초안)](docs/erd.md): 챗봇용 테이블 제안
 - [경력](docs/career.md), [팀 프로젝트 기여](docs/team-projects.md): 본문 데이터의 원자료
