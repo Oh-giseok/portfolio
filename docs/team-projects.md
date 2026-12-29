@@ -191,7 +191,7 @@
 
 | 구분 | 내용 |
 |---|---|
-| 내 담당 | Streamlit UI 첫 구성 전체, CatBoost 학습 코드, Streamlit Community Cloud 배포 준비 |
+| 내 담당 | Streamlit UI 첫 구성 전체, CatBoost 학습 코드, Streamlit Community Cloud 배포(본인 계정) |
 | 팀원 담당 | 데이터 수집·전처리, 다른 모델, 화면 설계 문서 등 |
 
 ### 3-1. 작업 내용
@@ -202,7 +202,7 @@
 | Streamlit UI 첫 구성: 진입점 `app.py`, 페이지 6개(메인·국가·제품·수요·생산·성능), 데이터 로딩(`data.py`), 공통 컴포넌트, UI 데이터 테스트 | `f875e8d` |
 | UI 수정과 오류 수정 | `1d10cd2`, `87c47da` |
 | 메인 카드 개선, 로딩 상태 표시 | `35ba9da` |
-| Streamlit Community Cloud 배포 준비 | `d6f9b2e` |
+| Streamlit Community Cloud 배포 설정과 본인 계정 배포(`five-stack-ekfkygq3ytk62h7h9qewtr.streamlit.app`, 2026-12-29 운영자 계정 확인) | `d6f9b2e` |
 
 - 키워드: 데이터 시각화 화면 구성, 머신러닝 모델 학습, 배포
 
