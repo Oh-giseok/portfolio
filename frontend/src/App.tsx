@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Chatbot } from './components/Chatbot'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { SectionPanel } from './components/SectionPanel'
 import { TileGrid } from './components/TileGrid'
+import { pageTitle } from './lib/pageTitle'
 import { parsePath, pathFor, type Route, type SectionId } from './lib/routes'
 import { morphSurface } from './lib/viewTransition'
 
@@ -99,6 +101,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    document.title = pageTitle(route)
+  }, [route])
+
+  useEffect(() => {
     const onPopState = () => show(parsePath(window.location.pathname))
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
@@ -144,7 +150,10 @@ export default function App() {
           />
         )}
       </main>
-      <Chatbot />
+      {/* 챗봇에서 오류가 나면 챗봇만 빠지고 본문은 그대로 보인다 */}
+      <ErrorBoundary fallback={null}>
+        <Chatbot />
+      </ErrorBoundary>
     </>
   )
 }
