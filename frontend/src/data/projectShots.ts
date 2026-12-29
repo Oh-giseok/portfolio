@@ -1,6 +1,6 @@
 // 프로젝트 화면 캡처. 첫 장은 메인 Portfolio 타일과 상세 맨 위에, 나머지는 상세의 추가 화면에 쓴다.
 // 2026-12-23에 배포 사이트(포트폴리오는 로컬 개발 서버)를 1262×704로 캡처했다.
-// Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진은 흐리게 처리했다.
+// Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진과 피드 게시물을 올린 다른 사용자의 아이디·프로필 사진은 흐리게 처리했다.
 // 퍼블리싱 실무는 패션플러스 기획전(fashionplus.co.kr/exhibition/23037)을 본인이 전체 캡처해 준 것에서 세 구간을 16:9로 잘랐다(2026-12-24).
 import eatliciousRecipeDetail from '../assets/projects/eatlicious-recipe-detail.jpg'
 import eatliciousRecipes from '../assets/projects/eatlicious-recipes.jpg'
