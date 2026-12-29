@@ -352,7 +352,7 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
       <BackLink onBack={onBack} />
       {/* 첫 화면: 왼쪽에 이름·소개·링크·기술, 오른쪽에 목록과 같은 시연 화면 */}
       <div className="mt-8 grid gap-10 lg:grid-cols-5 lg:items-center lg:gap-12">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <p className="text-sm text-muted">
             {project.meta}
             {project.period && ` · ${project.period}`}
@@ -371,7 +371,8 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
           )}
           <ChipList label="사용 기술" items={project.stack} />
         </div>
-        <div className="lg:col-span-3">
+        {/* min-w-0: 긴 주소가 들어간 창이 격자 칸을 화면 밖으로 밀지 않게 한다 */}
+        <div className="min-w-0 lg:col-span-3">
           <PreviewWindow project={project} playing={playing} />
         </div>
       </div>
@@ -454,11 +455,12 @@ function ExternalLinkButton({ href, label, detail }: { href: string; label: stri
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition duration-200 ease-snap hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/20 active:translate-y-0 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+      className="group inline-flex max-w-full items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition duration-200 ease-snap hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/20 active:translate-y-0 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
-      {label}
-      <span className="font-medium text-white/70">{detail}</span>
-      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+      <span className="shrink-0">{label}</span>
+      {/* 주소가 길면(Streamlit 앱 주소 등) 좁은 화면에서 말줄임한다 */}
+      <span className="min-w-0 truncate font-medium text-white/70">{detail}</span>
+      <span aria-hidden="true" className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
         ↗
       </span>
       <span className="sr-only">(새 탭에서 열림)</span>
