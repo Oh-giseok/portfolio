@@ -1,5 +1,6 @@
 // 프로젝트 화면 캡처. 첫 장은 메인 Portfolio 타일과 상세 맨 위에, 나머지는 상세의 추가 화면에 쓴다.
 // 2026-12-23에 배포 사이트(포트폴리오는 로컬 개발 서버)를 1262×704로 캡처했다.
+// 포트폴리오 캡처 3장은 화면을 바꾼 뒤 2026-12-29에 다시 찍었다. 메인은 타일이 다 보이도록 1800×1004로 찍어 줄였다.
 // Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진과 피드 게시물을 올린 다른 사용자의 아이디·프로필 사진은 흐리게 처리했다.
 // 퍼블리싱 실무는 패션플러스 기획전(fashionplus.co.kr/exhibition/23037)을 본인이 전체 캡처해 준 것에서 세 구간을 16:9로 잘랐다(2026-12-24).
 import eatliciousRecipeDetail from '../assets/projects/eatlicious-recipe-detail.jpg'
@@ -127,19 +128,19 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
     {
       src: portfolioScreen,
       ...SIZE,
-      alt: '포트폴리오 메인 화면. Intro, About, Skills, Experience, Portfolio, Contact 여섯 타일이 3열 2행으로 놓여 있다.',
+      alt: '포트폴리오 메인 화면. 하늘색 배경 위에 "약 7년 동안 화면을 만들어 온 풀스택 지향 개발자" 소개 타일, 퍼블리싱·Vue.js·React·TypeScript·FastAPI·AI 순서의 About 타일, 기술 이름이 흐르는 Skills 타일, 프로젝트 이름 목록과 화면 미리보기가 있는 Portfolio 타일이 2행으로 놓여 있다.',
       caption: '메인 (로컬 개발 서버, 배포 전)',
     },
     {
       src: portfolioAbout,
       ...SIZE,
-      alt: '포트폴리오 About 화면. "퍼블리싱으로 시작해, 화면 뒤까지 다루는 개발자" 제목과 소개 문장, 약 7년·3곳·+15%·30% 네 개 성과 카드, 걸어온 흐름 타임라인 시작 부분이 있다.',
+      alt: '포트폴리오 About 화면. 파란 배경에 "퍼블리싱으로 시작해, 화면 뒤까지 다루는 개발자" 제목과 소개 문장, 약 7년·3곳·+15%·30% 네 개 성과 카드, 걸어온 길 타임라인의 첫 항목(웹퍼블리셔 양성 과정)이 있다.',
       caption: 'About',
     },
     {
       src: portfolioSkills,
       ...SIZE,
-      alt: '포트폴리오 Skills 화면. 소개 문장과 분야 필터 버튼(전체 54, 실무, 웹 분석, 프론트엔드 등) 아래에 HTML, CSS, Sass, JavaScript, Vue.js, React 같은 기술 이름이 큰 글자로 이어져 있다.',
+      alt: '포트폴리오 Skills 화면. 소개 문장과 분야 필터 버튼(전체 60, 실무, 웹 분석, 프론트엔드, 백엔드, 배포 등) 아래에 HTML, CSS, Sass, JavaScript, jQuery, Vue.js, React 같은 기술 이름이 큰 글자로 이어져 있다.',
       caption: 'Skills',
     },
   ],
