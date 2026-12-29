@@ -27,11 +27,12 @@
 ## 3. 명령
 
 > 2026-12-21 초기화 기준. 백엔드는 [uv](https://docs.astral.sh/uv/)로 실행한다(`uv sync` 후 사용).
+> 개발 서버는 `--env-file .env`로 `backend/.env`의 키를 서버가 직접 읽게 한다. 에이전트는 `.env` 파일을 열어 보지 않는다.
 
 | 목적 | 프론트 (`frontend/`) | 백엔드 (`backend/`) |
 |---|---|---|
 | 의존성 설치 | `npm install` | `uv sync` |
-| 개발 서버 | `npm run dev` (localhost:5173) | `uv run uvicorn app.main:app --reload` (localhost:8000) |
+| 개발 서버 | `npm run dev` (localhost:5173) | `uv run --env-file .env uvicorn app.main:app --reload` (localhost:8000) |
 | 린트 | `npm run lint` (oxlint) | `uv run ruff check .` |
 | 포맷 검사 | — | `uv run ruff format --check .` |
 | 타입 검사 | `npm run typecheck` | — |

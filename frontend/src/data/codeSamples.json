@@ -51,7 +51,7 @@
     "file": "AGENTS.md",
     "lang": "md",
     "caption": "변경 뒤 실행할 검증 명령을 규칙으로 정해 둔다",
-    "code": "| 목적 | 프론트 (`frontend/`) | 백엔드 (`backend/`) |\n|---|---|---|\n| 의존성 설치 | `npm install` | `uv sync` |\n| 개발 서버 | `npm run dev` (localhost:5173) | `uv run uvicorn app.main:app --reload` (localhost:8000) |\n| 린트 | `npm run lint` (oxlint) | `uv run ruff check .` |\n| 포맷 검사 | — | `uv run ruff format --check .` |\n| 타입 검사 | `npm run typecheck` | — |\n| 테스트 | `npm test` (Vitest) | `uv run pytest` |\n| 빌드 | `npm run build` | — |"
+    "code": "| 목적 | 프론트 (`frontend/`) | 백엔드 (`backend/`) |\n|---|---|---|\n| 의존성 설치 | `npm install` | `uv sync` |\n| 개발 서버 | `npm run dev` (localhost:5173) | `uv run --env-file .env uvicorn app.main:app --reload` (localhost:8000) |\n| 린트 | `npm run lint` (oxlint) | `uv run ruff check .` |\n| 포맷 검사 | — | `uv run ruff format --check .` |\n| 타입 검사 | `npm run typecheck` | — |\n| 테스트 | `npm test` (Vitest) | `uv run pytest` |\n| 빌드 | `npm run build` | — |"
   },
   "PostgreSQL": {
     "file": "apps/api/src/eatlog_api/domains/store_waitlist_calls.py",
