@@ -32,6 +32,8 @@ export type Project = {
   summary: string
   /** 목록에 보여 줄 한 줄 소개. 어떤 서비스의 웹사이트인지만 적는다 */
   oneLine: string
+  /** 목록 카드에 보여 줄 내 담당 범위 한 줄. mine을 줄인 것으로, mine에 없는 내용은 쓰지 않는다 */
+  role: string
   description: string
   tags: string[]
   stack: string[]

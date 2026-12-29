@@ -32,6 +32,15 @@ describe('PortfolioPanel', () => {
     expect(html).toContain('href="/portfolio"') // 목록으로 돌아가는 링크
   })
 
+  it('목록: 카드마다 팀 규모와 내 담당 범위가 보인다', () => {
+    const html = render(null)
+    for (const p of projects) {
+      expect(p.role.trim()).not.toBe('')
+      expect(html).toContain(p.meta)
+      expect(html).toContain(p.role)
+    }
+  })
+
   it('없는 프로젝트 주소는 안내와 목록 링크를 보여 준다', () => {
     const html = render('nope')
     expect(html).toContain('없는 프로젝트')

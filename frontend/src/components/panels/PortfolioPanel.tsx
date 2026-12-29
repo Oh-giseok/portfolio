@@ -132,6 +132,13 @@ function GridCard({
           <span className="text-lg font-bold tracking-tight">{project.name}</span>
         </span>
         <span className="mt-1 block pl-8 text-sm text-muted">{project.oneLine}</span>
+        {/* 상세를 열지 않아도 팀 규모와 맡은 범위가 보이게 한다 */}
+        <span className="mt-2 block pl-8 text-xs leading-relaxed font-semibold text-ink/70">
+          {project.meta}
+          <span aria-hidden="true"> · </span>
+          <span className="sr-only">, 담당: </span>
+          {project.role}
+        </span>
       </a>
     </li>
   )
