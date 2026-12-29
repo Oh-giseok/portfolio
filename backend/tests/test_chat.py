@@ -62,6 +62,27 @@ def test_rate_limited_per_ip():
     assert response.json()["error"] == "rate_limited"
 
 
+def test_counts_each_visitor_by_proxy_header(monkeypatch):
+    """프록시 뒤(Railway)에서는 접속 주소가 같아도 X-Real-IP별로 따로 센다."""
+    monkeypatch.setenv("CLIENT_IP_HEADER", "X-Real-IP")
+    client = client_with(limits=Limits(per_minute=1, per_day=30, total_per_day=300))
+    ask = {"question": "안녕"}
+    assert client.post("/api/chat", json=ask, headers={"X-Real-IP": "1.1.1.1"}).status_code == 200
+    assert client.post("/api/chat", json=ask, headers={"X-Real-IP": "2.2.2.2"}).status_code == 200
+    again = client.post("/api/chat", json=ask, headers={"X-Real-IP": "1.1.1.1"})
+    assert again.status_code == 429
+
+
+def test_ignores_ip_header_when_not_configured(monkeypatch):
+    """설정하지 않으면 방문자가 보낸 헤더로 한도를 피할 수 없다."""
+    monkeypatch.delenv("CLIENT_IP_HEADER", raising=False)
+    client = client_with(limits=Limits(per_minute=1, per_day=30, total_per_day=300))
+    ask = {"question": "안녕"}
+    assert client.post("/api/chat", json=ask, headers={"X-Real-IP": "1.1.1.1"}).status_code == 200
+    again = client.post("/api/chat", json=ask, headers={"X-Real-IP": "2.2.2.2"})
+    assert again.status_code == 429
+
+
 def test_daily_limit_for_whole_site():
     client = client_with(limits=Limits(per_minute=10, per_day=30, total_per_day=1))
     assert client.post("/api/chat", json={"question": "안녕"}).status_code == 200

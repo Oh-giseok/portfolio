@@ -11,6 +11,7 @@
   - 503 unavailable   AI 설정이 없거나 호출 실패
 """
 
+import os
 from typing import Literal
 
 from fastapi import APIRouter, Request
@@ -117,6 +118,23 @@ def error(code: str) -> JSONResponse:
 router = APIRouter()
 
 
+def client_ip(request: Request) -> str:
+    """요청 수를 셀 방문자 IP.
+
+    배포처의 프록시 뒤에서는 접속 주소가 모두 프록시 IP로 보인다. CLIENT_IP_HEADER에 프록시가
+    방문자 IP를 적어 주는 헤더 이름(Railway는 X-Real-IP)을 넣으면 그 값을 쓴다.
+    Railway 문서는 X-Real-IP를 방문자 IP 헤더로 안내한다. 방문자가 같은 헤더를 직접 보내도
+    프록시 값이 쓰이는지는 배포 뒤 확인한다(docs/deploy.md).
+    프록시를 거치지 않는 로컬에서는 비워 둔다(방문자가 헤더로 한도를 피할 수 있으므로).
+    """
+    header = os.getenv("CLIENT_IP_HEADER", "").strip()
+    if header:
+        value = request.headers.get(header, "").strip()
+        if value:
+            return value
+    return request.client.host if request.client else "unknown"
+
+
 @router.post("/api/chat")
 def chat(body: ChatRequest, request: Request):
     state = request.app.state
@@ -124,8 +142,7 @@ def chat(body: ChatRequest, request: Request):
     if state.answer is None:
         return error("unavailable")
 
-    ip = request.client.host if request.client else "unknown"
-    limited = state.limiter.check(ip)
+    limited = state.limiter.check(client_ip(request))
     if limited:
         return error(limited)
 
