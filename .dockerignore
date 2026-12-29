@@ -1,0 +1,10 @@
+# backend/Dockerfile의 빌드 위치(레포 루트)에서 이미지에 보낼 것만 남긴다.
+# 비밀값(.env)과 로컬 가상 환경·캐시가 이미지에 들어가지 않게 전부 빼고 필요한 것만 다시 넣는다.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/app/
+!frontend/src/data/
+**/__pycache__
+**/.env
+**/.env.*
