@@ -3,6 +3,11 @@
 프론트는 Vercel, 챗봇 백엔드는 Railway에 올립니다([D-02](decisions.md)). 2026-12-29 기준입니다.
 계정 연결, 키 입력, 도메인 확인은 배포처 화면에서 직접 합니다. 비밀값은 배포처의 환경 변수에만 넣고 레포에는 올리지 않습니다.
 
+| 대상 | 주소 |
+|---|---|
+| 사이트 (Vercel) | <https://portfolio-psi-dusky-bth4lzuhsh.vercel.app> |
+| 챗봇 백엔드 (Railway, Southeast Asia) | <https://portfolio-production-04a6fa9d.up.railway.app> |
+
 순서는 **백엔드 → 프론트 → 백엔드 CORS 마무리**입니다. 프론트가 백엔드 주소를 알아야 하고, 백엔드는 프론트 주소를 알아야 하기 때문입니다.
 
 ## 0. Railway 플랜 (Hobby)
@@ -36,6 +41,8 @@
    | `FRONTEND_ORIGINS` | 3단계에서 넣습니다 |
 
    `AI_MAX_TOKENS`, `AI_REASONING_EFFORT`는 로컬 `.env`에 넣은 값이 있으면 같게 넣습니다.
+
+   값은 한 줄로 넣습니다. 여러 줄을 복사해 값 중간에 줄바꿈이 들어가면 서버가 시작하다 멈춰 헬스체크에 실패합니다(2026-12-31 `AI_BASE_URL`에서 겪음). `AI_*` 세 값 중 하나라도 없으면 서버는 뜨지만 챗봇은 "지금은 답할 수 없어요"만 돌려줍니다.
 4. **Settings → Networking → Generate Domain** 으로 공개 주소를 만듭니다. 예: `https://portfolio-api-production.up.railway.app`
 5. 브라우저에서 `<백엔드 주소>/health`가 `{"status":"ok"}`인지 확인합니다.
 
@@ -76,9 +83,24 @@ curl -s -X POST "<백엔드 주소>/api/chat" -H "Content-Type: application/json
   -H "X-Real-IP: 10.0.0.$RANDOM" -d '{"question":"안녕"}'
 ```
 
+2026-12-31 확인에서는 요청마다 다른 가짜 `X-Real-IP`를 보내도 6번째에 `rate_limited`가 나왔습니다. Railway가 이 헤더를 실제 방문자 IP로 덮어씁니다.
+
 6번째도 통과하면 헤더를 믿을 수 없다는 뜻입니다. 그때는 `CLIENT_IP_HEADER`를 비우고(모든 방문자가 한도 하나를 같이 씀) 다른 방법을 [결정 목록](decisions.md)에 제안합니다. 하루 전체 한도와 Gemini 무료 한도는 어느 경우에도 그대로 동작합니다.
 
 ## 5. 배포 주소가 정해진 뒤 할 일
 
-- `frontend/index.html`에 `og:url`, `og:image`(링크 미리보기 이미지)를 넣습니다.
-- README와 GitHub 레포 정보(About의 Website)에 사이트 주소를 적습니다.
+- `frontend/index.html`에 `og:url`, `og:image`(링크 미리보기 이미지)를 넣습니다. (2026-12-31 완료, 이미지는 `frontend/public/og-image.jpg`)
+- README와 GitHub 레포 정보(About의 Website)에 사이트 주소를 적습니다. (README 완료, GitHub About은 직접 입력)
+- 주소를 바꾸면 이 문서 위의 표, `index.html`의 `og:url`·`og:image`, `projects.json`의 배포 주소, README, Railway `FRONTEND_ORIGINS`를 함께 고칩니다.
+
+## 6. 배포 기록
+
+| 날짜 | 확인 | 결과 |
+|---|---|---|
+| 2026-12-31 | 백엔드 `/health` | 200 `{"status":"ok"}` |
+| 2026-12-31 | 백엔드에 "경력 알려 주세요" 질문 | 200, 1인칭 답변과 근거 표시 |
+| 2026-12-31 | 허용되지 않은 출처·`localhost`에서 CORS 사전 요청 | 400 |
+| 2026-12-31 | 사이트 주소에서 CORS 사전 요청 | 200, 사이트 주소 허용 |
+| 2026-12-31 | 가짜 `X-Real-IP`를 바꿔 가며 1분 안에 6번 질문 | 6번째 `rate_limited` |
+| 2026-12-31 | `/`, `/about`, `/portfolio/gem` 바로 열기 | 모두 200 |
+| 2026-12-31 | 360px에서 첫 화면 가로 넘침, 챗봇 질문 | 넘침 없음, 답변 표시 |
