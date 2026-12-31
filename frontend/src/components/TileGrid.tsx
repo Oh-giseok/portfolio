@@ -288,7 +288,7 @@ function PortfolioTile({
           ))}
         </ol>
         <div className={`border-t pt-3.5 ${line}`}>
-          <p className="text-3xl font-extrabold tracking-tight lg:text-5xl">{title}</p>
+          <p className="text-2xl font-extrabold tracking-tight lg:text-3xl">{title}</p>
           <p className={`mt-1.5 text-sm ${subTone}`}>{sub}</p>
         </div>
       </div>
