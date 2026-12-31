@@ -45,7 +45,7 @@ export function PortfolioPanel({ project, onOpenProject, ...heading }: Props) {
 
   return (
     <>
-      <PanelHeading {...heading}>Portfolio</PanelHeading>
+      <PanelHeading {...heading}>Projects</PanelHeading>
       <Lead>
         7년 가까이 이어 온 퍼블리싱 실무, 그리고 그 위에 더한 다섯 개의 프로젝트입니다.
       </Lead>
@@ -70,7 +70,7 @@ export function PortfolioPanel({ project, onOpenProject, ...heading }: Props) {
 const siteLabel = (project: Project) => project.links.find((l) => l.label !== 'GitHub' && l.href)?.status ?? ''
 
 /**
- * Portfolio 목록. 2열 격자에 테두리 없이 시연 화면과 번호·이름·한 줄 소개만 둔다.
+ * Projects 목록. 2열 격자에 테두리 없이 시연 화면과 번호·이름·한 줄 소개만 둔다.
  * 화면에 절반 넘게 보이는 카드는 마우스를 올리지 않아도 시연 화면이 움직인다. 카드 전체가 상세 링크다.
  */
 function ProjectGrid({
