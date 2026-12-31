@@ -26,14 +26,14 @@ export type SectionMeta = {
 
 export const SECTIONS: Record<SectionId, SectionMeta> = {
   intro: { title: '소개', sub: '키워드로 저를 바꿔 보세요', tone: 'accent', label: '소개 열기: 키워드로 보는 오기석' },
-  about: { title: 'About', sub: '약 7년의 실무와 걸어온 길', tone: 'light', panelTone: 'accent', label: 'About 열기: 약 7년의 실무와 걸어온 길' },
+  about: { title: 'About', sub: '7년의 실무와 걸어온 길', tone: 'light', panelTone: 'accent', label: 'About 열기: 7년의 실무와 걸어온 길' },
   skills: { title: 'Skills', sub: '화면부터 서버까지', tone: 'light', label: 'Skills 열기: 화면부터 서버까지 다루는 기술' },
   projects: {
     title: 'Projects',
-    sub: '직접 배포한 프로젝트와 약 7년의 실무',
+    sub: '직접 배포한 프로젝트와 7년의 실무',
     tone: 'light',
     panelTone: 'sky',
-    label: 'Projects 열기: 직접 배포한 프로젝트와 약 7년의 실무',
+    label: 'Projects 열기: 직접 배포한 프로젝트와 7년의 실무',
   },
 }
 

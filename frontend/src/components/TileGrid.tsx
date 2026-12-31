@@ -123,7 +123,7 @@ const OUT_MS = 450
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * "약 7년 동안 화면을 만들어 온 / [프론트엔드] 개발자"
+ * "7년 동안 화면을 만들어 온 / [프론트엔드] 개발자"
  * 첫 줄은 처음 한 번만 단어가 하나씩 떠오르고 그 뒤로는 고정이다.
  * 강조 단어가 바뀔 때마다 둘째 줄([단어] 개발자)만 흐려지며 사라졌다가 단어가 하나씩 다시 떠오른다.
  * 둘째 줄을 통째로 다시 그리기 때문에 단어 길이가 달라도 중간에 자리가 밀리는 모습이 보이지 않는다.
@@ -365,7 +365,7 @@ function AboutPreview({ dark }: { dark: boolean }) {
 function SkillsPreview() {
   return (
     <div className="grid w-full min-w-0 gap-4">
-      <SkillRow label="실무 약 7년으로 다진 기술" items={skills.tile.practice} chip="bg-page text-ink" motion="animate-marquee" />
+      <SkillRow label="실무 7년으로 다진 기술" items={skills.tile.practice} chip="bg-page text-ink" motion="animate-marquee" />
       <SkillRow
         label="React부터 AI까지 확장한 기술"
         items={skills.tile.learned}

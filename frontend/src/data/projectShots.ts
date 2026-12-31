@@ -128,13 +128,13 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
     {
       src: portfolioScreen,
       ...SIZE,
-      alt: '포트폴리오 메인 화면. 하늘색 배경 위에 "약 7년 동안 화면을 만들어 온 사용자를 먼저 생각하는 개발자" 소개 타일, 퍼블리싱·Vue.js·React·TypeScript·FastAPI·AI 순서의 About 타일, 기술 이름이 흐르는 Skills 타일, 프로젝트 이름 목록과 화면 미리보기가 있는 Projects 타일이 2행으로 놓여 있다.',
+      alt: '포트폴리오 메인 화면. 하늘색 배경 위에 "7년 동안 화면을 만들어 온 사용자를 먼저 생각하는 개발자" 소개 타일, 퍼블리싱·Vue.js·React·TypeScript·FastAPI·AI 순서의 About 타일, 기술 이름이 흐르는 Skills 타일, 프로젝트 이름 목록과 화면 미리보기가 있는 Projects 타일이 2행으로 놓여 있다.',
       caption: '메인 화면',
     },
     {
       src: portfolioAbout,
       ...SIZE,
-      alt: '포트폴리오 About 화면. 파란 배경에 "퍼블리싱으로 시작해, 화면 뒤까지 다루는 개발자" 제목과 소개 문장, 약 7년·3곳·+15%·30% 네 개 성과 카드, 걸어온 길 타임라인의 첫 항목(웹퍼블리셔 양성 과정)이 있다.',
+      alt: '포트폴리오 About 화면. 파란 배경에 "퍼블리싱으로 시작해, 화면 뒤까지 다루는 개발자" 제목과 소개 문장, 7년·3곳·+15%·30% 네 개 성과 카드, 걸어온 길 타임라인의 첫 항목(웹퍼블리셔 양성 과정)이 있다.',
       caption: 'About',
     },
     {
