@@ -49,7 +49,7 @@ block-beta
     about["About (흰색, 펼친 화면은 파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
     skills["Skills<br/>기술 두 줄이 반대로 흐름"]
     port["Portfolio (흰색, 두 칸)<br/>왼쪽 프로젝트 이름 목록, 오른쪽 브라우저 창에 화면이 차례로 바뀜"]:2
-    contact["연락처 카드 (세 칸, 미리 쓴 대화 모양)<br/>방문자 질문 → 내 답: 이메일 · 메일 보내기 · 주소 복사 → 전화 · GitHub · 이력서(미구현)"]:3
+    contact["연락처 카드 (세 칸, 미리 쓴 대화 모양)<br/>방문자 질문 → 내 답: 이메일 · 메일 보내기 · 주소 복사 → 전화 · GitHub · 이력서 PDF"]:3
 ```
 
 - 태블릿 2열은 [소개] / [About, Skills] / [Portfolio] 순서입니다.

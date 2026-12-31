@@ -164,7 +164,8 @@ function OtherContact({ item }: { item: ContactItem }) {
       </p>
     )
   }
-  const external = item.href.startsWith('http')
+  // 다른 사이트와 이력서 PDF는 새 탭에서 연다
+  const external = item.href.startsWith('http') || item.href.endsWith('.pdf')
   return (
     <p className="flex items-baseline">
       {label}

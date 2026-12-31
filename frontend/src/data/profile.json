@@ -116,10 +116,10 @@
         "status": ""
       },
       {
-        "label": "이력서 PDF",
-        "value": "",
-        "href": "",
-        "status": "미구현"
+        "label": "이력서",
+        "value": "PDF 보기 (A4 3쪽)",
+        "href": "/resume.pdf",
+        "status": ""
       }
     ]
   },
