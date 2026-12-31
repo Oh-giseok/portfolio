@@ -398,6 +398,7 @@ function ProjectDetail({ project, onBack, heading }: { project: Project; onBack:
             <PanelHeading {...heading}>{project.name}</PanelHeading>
           </div>
           <p className="mt-5 text-lg leading-relaxed text-ink">{project.description}</p>
+          {project.credit && <p className="mt-2 text-sm text-muted">{project.credit}</p>}
           {/* 코드나 사이트를 바로 볼 수 있게 링크를 제목 아래에 둔다 */}
           {links.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-2">

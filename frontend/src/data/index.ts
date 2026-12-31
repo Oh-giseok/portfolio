@@ -35,6 +35,8 @@ export type Project = {
   /** 목록 카드에 보여 줄 내 담당 범위 한 줄. mine을 줄인 것으로, mine에 없는 내용은 쓰지 않는다 */
   role: string
   description: string
+  /** 회사 사이트 캡처처럼 출처를 밝혀야 하는 화면의 출처. 소개 아래에 작은 글씨 한 줄로 보여 준다 */
+  credit?: string
   tags: string[]
   stack: string[]
   /** 내 담당과 팀원 담당을 나눠 적는다(AGENTS.md 6장) */
