@@ -135,7 +135,7 @@
       "외부 Postgres(Neon)로 옮겨 Render 배포 복구, SQLite에서 Postgres로 데이터를 옮기는 스크립트 작성",
       "알림함, DM 창 모바일 UI"
     ],
-    "note": "",
+    "note": "배포 주소는 Render 무료 호스팅이라 15분 넘게 방문이 없으면 서버가 잠들어, 처음 열 때 30초~1분 정도 걸릴 수 있습니다. 데모 계정은 seed_mori_cafe / 1234입니다.",
     "links": [
       {
         "label": "GitHub",
