@@ -27,7 +27,7 @@ const WIDE: SectionId[] = ['intro', 'projects']
 export function TileGrid({ hidden, onOpen, surfaceRef, linkRef }: Props) {
   return (
     <div hidden={hidden} className="p-4 pb-32 lg:p-5">
-      <div className="grid min-h-[calc(100vh-2rem)] auto-rows-[minmax(13.75rem,auto)] grid-cols-1 gap-4 sm:auto-rows-[minmax(16rem,1fr)] sm:grid-flow-dense sm:grid-cols-2 lg:min-h-[calc(100vh-2.5rem)] lg:auto-rows-[minmax(18.75rem,1fr)] lg:grid-cols-3 lg:gap-5">
+      <div className="grid min-h-[calc(100vh-2rem)] auto-rows-[minmax(13.75rem,auto)] grid-cols-1 gap-4 sm:auto-rows-[minmax(16rem,1fr)] sm:grid-flow-dense sm:grid-cols-2 lg:min-h-[calc(100vh-2.5rem)] lg:auto-rows-[minmax(18.75rem,1fr)] short:auto-rows-fr lg:grid-cols-3 lg:gap-5">
         {SECTION_IDS.map((id) => (
           <Tile key={id} section={id} onOpen={onOpen} surfaceRef={surfaceRef} linkRef={linkRef} />
         ))}
@@ -55,7 +55,7 @@ function Tile({ section, onOpen, surfaceRef, linkRef }: Omit<Props, 'hidden'> & 
       href={pathFor(section)}
       onClick={handleClick}
       aria-label={meta.label}
-      className={`group relative isolate flex flex-col rounded-3xl p-6 no-underline transition-transform duration-250 ease-snap hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink lg:p-8 ${WIDE.includes(section) ? 'sm:col-span-2' : ''} ${tone.text}`}
+      className={`group relative isolate flex flex-col rounded-3xl p-6 no-underline transition-transform duration-250 ease-snap hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink lg:p-8 short:p-6 ${WIDE.includes(section) ? 'sm:col-span-2' : ''} ${tone.text}`}
     >
       {/* 확장 전환에서 커지는 것은 이 배경 층뿐이다. 글자는 늘어나지 않고 사라진다. */}
       <span
@@ -75,11 +75,11 @@ function Tile({ section, onOpen, surfaceRef, linkRef }: Omit<Props, 'hidden'> & 
         <ProjectsTile title={meta.title} sub={meta.sub} subTone={tone.sub} line={tone.line} dark={dark} />
       ) : (
         <>
-          <div className="flex flex-1 items-center justify-center py-4" aria-hidden="true">
+          <div className="flex flex-1 items-center justify-center py-4 short:py-1" aria-hidden="true">
             <Preview section={section} dark={dark} />
           </div>
           <TileFoot line={tone.line}>
-            <span className="text-2xl font-extrabold tracking-tight lg:text-3xl">{meta.title}</span>
+            <span className="text-2xl font-extrabold tracking-tight lg:text-3xl short:text-2xl">{meta.title}</span>
             <span className={`text-sm ${tone.sub}`}>{meta.sub}</span>
           </TileFoot>
         </>
@@ -99,7 +99,7 @@ function IntroTile({ sub, line, hint, highlight }: { sub: string; line: string; 
         <p className="text-sm font-bold tracking-widest">{profile.nameEn}</p>
         <p className={`mt-0.5 text-xs ${sub}`}>{profile.role}</p>
       </div>
-      <div className="@container flex flex-1 items-center justify-center py-4">
+      <div className="@container flex flex-1 items-center justify-center py-4 short:py-1">
         <IntroHeadline highlight={highlight} />
       </div>
       <TileFoot line={line}>
@@ -227,7 +227,8 @@ function ProjectsTile({
   return (
     <div className="flex flex-1 flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-10">
       <div className="flex flex-1 items-center justify-center py-2 lg:order-2 lg:flex-[3]" aria-hidden="true">
-        <div className="w-full max-w-lg">
+        {/* 높이가 낮은 화면(short)에서는 16:9 화면이 타일 높이(화면의 절반)를 넘지 않게, 높이에서 거꾸로 계산한 너비로 줄인다 */}
+        <div className="w-full max-w-lg short:max-w-[calc((50vh-8rem)*16/9)]">
         <div className="relative">
           {/* 뒤에 겹친 두 장: 프로젝트가 여러 개라는 느낌만 준다 */}
           <span className={`absolute inset-x-5 -top-3 h-full rounded-xl ${c.back}`} />
@@ -273,19 +274,19 @@ function ProjectsTile({
       </div>
       <div className="flex flex-col lg:order-1 lg:flex-[2]">
         {/* 넓은 화면: 번호가 붙은 세로 이름 목록. 지금 보이는 프로젝트는 번호와 이름이 강조색으로 바뀐다 */}
-        <ol className="hidden flex-1 flex-col justify-center gap-3 lg:flex" aria-hidden="true">
+        <ol className="hidden flex-1 flex-col justify-center gap-3 lg:flex short:gap-1.5" aria-hidden="true">
           {deck.map((p, i) => (
             <li
               key={p.slug}
               className={`flex items-baseline gap-3 transition-colors duration-500 ${i === active ? c.accent : c.off}`}
             >
               <span className="w-6 shrink-0 font-mono text-sm font-bold">{String(i + 1).padStart(2, '0')}</span>
-              <span className="text-2xl font-extrabold tracking-tight">{p.name}</span>
+              <span className="text-2xl font-extrabold tracking-tight short:text-xl">{p.name}</span>
             </li>
           ))}
         </ol>
         <div className={`border-t pt-3.5 ${line}`}>
-          <p className="text-2xl font-extrabold tracking-tight lg:text-3xl">{title}</p>
+          <p className="text-2xl font-extrabold tracking-tight lg:text-3xl short:text-2xl">{title}</p>
           <p className={`mt-1.5 text-sm ${subTone}`}>{sub}</p>
         </div>
       </div>
@@ -344,7 +345,7 @@ function AboutPreview({ dark }: { dark: boolean }) {
           ))}
         </ol>
       </div>
-      <p className="mt-6 flex items-baseline justify-center gap-2 whitespace-nowrap">
+      <p className="mt-6 flex items-baseline justify-center gap-2 whitespace-nowrap short:mt-4">
         <span className={`font-mono text-[min(0.75rem,3cqi)] ${c.num}`}>
           0{active + 1} / 0{steps.length}
         </span>
@@ -377,14 +378,14 @@ function SkillsPreview() {
 function SkillRow({ label, items, chip, motion }: { label: string; items: string[]; chip: string; motion: string }) {
   return (
     <div className="min-w-0">
-      <p className="mb-2 text-xs font-bold tracking-wide text-subtle">{label}</p>
+      <p className="mb-2 text-xs font-bold tracking-wide text-subtle short:mb-1.5">{label}</p>
       <div className="mask-fade-x overflow-hidden">
         <div className={`flex w-max ${motion}`}>
           {/* 같은 목록 두 벌: 앞 벌이 다 지나가면 뒷 벌이 그 자리를 이어받는다 */}
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0 gap-2 pr-2">
               {items.map((item) => (
-                <li key={item} className={`rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap ${chip}`}>
+                <li key={item} className={`rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap short:py-1.5 ${chip}`}>
                   {item}
                 </li>
               ))}
