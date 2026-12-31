@@ -3,7 +3,12 @@
 // 포트폴리오 캡처 3장은 화면을 바꾼 뒤 2026-12-29에 다시 찍었다. 메인은 타일이 다 보이도록 1800×1004로 찍어 줄였다.
 // Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진과 피드 게시물을 올린 다른 사용자의 아이디·프로필 사진은 흐리게 처리했다.
 // 퍼블리싱 실무는 패션플러스 기획전(fashionplus.co.kr/exhibition/23037)을 본인이 전체 캡처해 준 것에서 세 구간을 16:9로 잘랐다(2026-12-24).
-// 모다아울렛은 메인(modaoutlet.com)을 1262×704로 세 구간 캡처했다(2026-12-31). 첫 화면의 광고 팝업은 닫고 찍었다.
+// 패션플러스 메인(fashionplus.co.kr)은 1600×893 화면을 1262×704로 줄여 세 구간 캡처했다(2026-12-31). 화면이 좁으면 오른쪽이 잘리는 사이트라 넓게 찍었다.
+// 모다아울렛은 메인(modaoutlet.com)을 1262×704로 세 구간 캡처했다(2026-12-31). 두 사이트 모두 첫 화면의 광고 팝업은 닫고 찍었다.
+// 두 사이트 전체 UI를 맡았으므로 메인을 앞에 두고, 기획전은 그중 하나로 뒤에 둔다.
+import publishingFpCategory from '../assets/projects/publishing-fp-category.jpg'
+import publishingFpDeal from '../assets/projects/publishing-fp-deal.jpg'
+import publishingFpMain from '../assets/projects/publishing-fp-main.jpg'
 import publishingModaBrands from '../assets/projects/publishing-moda-brands.jpg'
 import publishingModaMain from '../assets/projects/publishing-moda-main.jpg'
 import publishingModaProducts from '../assets/projects/publishing-moda-products.jpg'
@@ -152,6 +157,27 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
   ],
   publishing: [
     {
+      src: publishingFpMain,
+      ...SIZE,
+      alt: '패션플러스 메인 화면. 맨 위 패밀리 세일 페스타 띠 배너, FASHION PLUS 로고와 검색창, 로그인·마이쇼핑·좋아요·장바구니 아이콘, 패밀리세일·베스트 랭킹·디자이너스·LIVE 등 메뉴 아래에 겨울 패딩을 입은 두 모델의 메인 배너가 있다.',
+      caption: '패션플러스 메인',
+      site: 'fashionplus.co.kr',
+    },
+    {
+      src: publishingFpCategory,
+      ...SIZE,
+      alt: '패션플러스 메인의 카테고리 구간. 여성·남성·캐주얼·아웃도어·골프·스포츠 등 카테고리와 모다아울렛·트렌드관·뷰티관 같은 전문관이 동그란 아이콘으로 두 줄 놓여 있고, 아래에 스페셜 베네핏 제목과 배너가 있다.',
+      caption: '패션플러스 카테고리·전문관',
+      site: 'fashionplus.co.kr',
+    },
+    {
+      src: publishingFpDeal,
+      ...SIZE,
+      alt: '패션플러스 메인의 오늘의딜 구간. 검은 배경에 "오늘의딜 한 눈에 보기" 제목과 더보기 링크, 브랜드·상품명·할인율·가격·구매 수가 적힌 상품 카드 네 개가 있다.',
+      caption: '패션플러스 오늘의딜',
+      site: 'fashionplus.co.kr',
+    },
+    {
       src: publishingCoupon,
       ...SIZE,
       alt: '패션플러스 패밀리세일 기획전의 쿠폰 혜택 구간. HAGO × FASHION PLUS 소개 띠 아래에 "패밀리세일 쿠폰 혜택" 제목과 30% 쿠폰, 중복 1천원 쿠폰 두 장이 있다.',
@@ -161,13 +187,13 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
       src: publishingLike,
       ...SIZE,
       alt: '같은 기획전의 검은 배경 구간. "새로운 단골 맺고 쿠폰 받기" 제목, 나의 좋아요 브랜드 수와 좋아요 쿠폰 받기 버튼, 하트를 누를 수 있는 브랜드 목록이 있다.',
-      caption: '브랜드 좋아요 쿠폰',
+      caption: '패션플러스 기획전 · 브랜드 좋아요 쿠폰',
     },
     {
       src: publishingBrands,
       ...SIZE,
       alt: '같은 기획전의 브랜드 소개 구간. "family sale" 글씨와 "패밀리 브랜드를 소개합니다" 제목 아래에 마뗑킴·메종마레·트리밍버드 대표 이미지와 상품 목록이 있다.',
-      caption: '패밀리 브랜드 소개',
+      caption: '패션플러스 기획전 · 패밀리 브랜드 소개',
     },
     {
       src: publishingModaMain,
