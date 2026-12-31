@@ -42,7 +42,9 @@ export function Chatbot() {
   useEffect(() => {
     if (open) {
       dialog.current?.showModal()
-      input.current?.focus()
+      // 터치 기기에서는 입력창 대신 대화창에 포커스를 둔다. 입력창이면 키보드가 올라와 첫인사와 추천 질문을 가린다.
+      if (window.matchMedia?.('(pointer: fine)').matches) input.current?.focus()
+      else dialog.current?.focus()
     } else {
       dialog.current?.close()
     }
@@ -101,10 +103,11 @@ export function Chatbot() {
       <dialog
         ref={dialog}
         aria-labelledby="chatbot-title"
+        tabIndex={-1}
         onClose={() => setOpen(false)}
         // 바깥(어두운 배경)을 누르면 닫는다
         onClick={(event) => event.target === event.currentTarget && setOpen(false)}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-surface text-ink open:flex backdrop:bg-ink/20 sm:inset-auto sm:right-5 sm:bottom-5 sm:h-[min(48rem,calc(100dvh-2.5rem))] sm:w-105 sm:rounded-3xl sm:shadow-2xl sm:shadow-ink/25"
+        className="fixed inset-0 m-0 h-dvh outline-none max-h-none w-full max-w-none flex-col overflow-hidden bg-surface text-ink open:flex backdrop:bg-ink/20 sm:inset-auto sm:right-5 sm:bottom-5 sm:h-[min(48rem,calc(100dvh-2.5rem))] sm:w-105 sm:rounded-3xl sm:shadow-2xl sm:shadow-ink/25"
       >
         <header className="flex items-center gap-2.5 border-b border-line px-4.5 py-4">
           <Avatar initials={initials} />
@@ -184,7 +187,8 @@ export function Chatbot() {
               maxLength={MAX_LENGTH}
               placeholder="질문을 입력하세요"
               autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-subtle"
+              // iOS Safari는 16px보다 작은 입력창에 포커스가 가면 화면을 확대하므로, 좁은 화면에서는 16px로 둔다
+              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-subtle sm:text-sm"
             />
             <button
               type="submit"
