@@ -11,6 +11,7 @@ import sourcetreeHistory from '../assets/skills/sourcetree-history.webp'
 import confluenceLogo from '../assets/logos/confluence.svg'
 import jiraLogo from '../assets/logos/jira.svg'
 import notionLogo from '../assets/logos/notion.svg'
+import supabaseLogo from '../assets/logos/supabase.svg'
 
 export type SkillShot = { src: string; width: number; height: number; alt: string; caption: string }
 
@@ -78,4 +79,5 @@ export const skillLogos: Record<string, string> = {
   Jira: jiraLogo,
   Confluence: confluenceLogo,
   Notion: notionLogo,
+  Supabase: supabaseLogo,
 }

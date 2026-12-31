@@ -76,7 +76,8 @@
         "Render",
         "Streamlit Community Cloud",
         "Docker",
-        "Neon"
+        "Neon",
+        "Supabase"
       ]
     },
     {
@@ -346,6 +347,16 @@
       },
       {
         "what": "Render 배포 복구 때 외부 Postgres로 사용",
+        "where": "Story(팀 프로젝트)"
+      }
+    ],
+    "Supabase": [
+      {
+        "what": "Supabase Storage 업로드 모듈(media_storage.py) 작성과 게시물·스토리·릴스·프로필 업로드 연결",
+        "where": "Story(팀 프로젝트)"
+      },
+      {
+        "what": "스토리 영상의 Supabase 경로와 미디어 타입 처리 오류 수정",
         "where": "Story(팀 프로젝트)"
       }
     ],
