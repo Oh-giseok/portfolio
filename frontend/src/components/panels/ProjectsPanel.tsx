@@ -16,7 +16,7 @@ type Props = PanelProps & {
 const plainClick = (event: MouseEvent) =>
   !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
 
-export function PortfolioPanel({ project, onOpenProject, ...heading }: Props) {
+export function ProjectsPanel({ project, onOpenProject, ...heading }: Props) {
   const cardLinks = useRef(new Map<string, HTMLAnchorElement>())
   const lastOpened = useRef<string | null>(project)
 

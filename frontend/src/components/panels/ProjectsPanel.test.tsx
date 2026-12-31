@@ -1,14 +1,14 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { projects } from '../../data'
-import { PortfolioPanel } from './PortfolioPanel'
+import { ProjectsPanel } from './ProjectsPanel'
 
 const render = (project: string | null) =>
   renderToStaticMarkup(
-    <PortfolioPanel headingId="h" headingRef={null} project={project} onOpenProject={() => {}} />,
+    <ProjectsPanel headingId="h" headingRef={null} project={project} onOpenProject={() => {}} />,
   )
 
-describe('PortfolioPanel', () => {
+describe('ProjectsPanel', () => {
   it('목록: 퍼블리싱 실무가 맨 앞에 온다', () => {
     expect(projects[0].slug).toBe('publishing')
     const first = render(null).match(/href="\/projects\/([a-z0-9-]+)"/)?.[1]

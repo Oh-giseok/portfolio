@@ -40,7 +40,7 @@ View Transitions API로 타일의 배경 층에만 전환 이름을 붙였습니
 포인터 이벤트로 끌기를 만들고, 5px 넘게 움직여야 끌기로 봅니다. 끌기가 어려운 사용자를 위해 누르기와 키보드로도 같은 동작을 할 수 있고, 바뀐 설명은 `aria-live`로 알립니다. → [`KeywordHero.tsx`](frontend/src/components/KeywordHero.tsx)
 
 **시연 화면과 코드 발췌**
-프로젝트 목록은 배포한 사이트의 시연 영상이나 캡처를 브라우저 창 모양 안에 보여 줍니다. 화면에 보이는 카드만 재생하고, 동작 줄이기 설정에서는 멈춰 둡니다. 상세의 "내 담당" 항목은 실제 코드 발췌를 열어 볼 수 있습니다. 팀 프로젝트는 `git blame`으로 확인한 본인 작성 줄만 옮기고, 커밋을 고정한 GitHub 링크를 붙였습니다. 링크 형식과 발췌 위치는 테스트로 확인합니다. → [`PortfolioPanel.tsx`](frontend/src/components/panels/PortfolioPanel.tsx), [`projectCode.json`](frontend/src/data/projectCode.json), [`projectCode.test.ts`](frontend/src/data/projectCode.test.ts)
+프로젝트 목록은 배포한 사이트의 시연 영상이나 캡처를 브라우저 창 모양 안에 보여 줍니다. 화면에 보이는 카드만 재생하고, 동작 줄이기 설정에서는 멈춰 둡니다. 상세의 "내 담당" 항목은 실제 코드 발췌를 열어 볼 수 있습니다. 팀 프로젝트는 `git blame`으로 확인한 본인 작성 줄만 옮기고, 커밋을 고정한 GitHub 링크를 붙였습니다. 링크 형식과 발췌 위치는 테스트로 확인합니다. → [`ProjectsPanel.tsx`](frontend/src/components/panels/ProjectsPanel.tsx), [`projectCode.json`](frontend/src/data/projectCode.json), [`projectCode.test.ts`](frontend/src/data/projectCode.test.ts)
 
 **본문 데이터 하나로 사이트와 챗봇을 함께**
 포트폴리오 본문은 [`frontend/src/data`](frontend/src/data)의 JSON으로 관리합니다. 백엔드가 꺼져도 본문은 그대로 보입니다. 챗봇도 같은 JSON을 근거로 답하므로, 본문을 고치면 챗봇 답도 함께 바뀝니다. → [`profile_data.py`](backend/app/profile_data.py)

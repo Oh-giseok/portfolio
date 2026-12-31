@@ -50,7 +50,7 @@ export default function App() {
       )
     } else {
       apply()
-      // 상세 → 목록은 PortfolioPanel이 방금 본 프로젝트 카드로 포커스를 돌려준다
+      // 상세 → 목록은 ProjectsPanel이 방금 본 프로젝트 카드로 포커스를 돌려준다
       const backToList = prev.section === next.section && prev.project && !next.project
       if (!backToList) focusHeading()
     }

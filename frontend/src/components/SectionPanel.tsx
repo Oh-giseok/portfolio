@@ -3,7 +3,7 @@ import type { SectionId } from '../lib/routes'
 import { SECTIONS, TONE } from '../lib/sections'
 import { AboutPanel } from './panels/AboutPanel'
 import { IntroPanel } from './panels/IntroPanel'
-import { PortfolioPanel } from './panels/PortfolioPanel'
+import { ProjectsPanel } from './panels/ProjectsPanel'
 import { SkillsPanel } from './panels/SkillsPanel'
 
 type Props = {
@@ -59,6 +59,6 @@ function PanelBody({ section, project, onOpenProject, headingRef }: BodyProps) {
     case 'skills':
       return <SkillsPanel {...props} />
     case 'projects':
-      return <PortfolioPanel {...props} project={project} onOpenProject={onOpenProject} />
+      return <ProjectsPanel {...props} project={project} onOpenProject={onOpenProject} />
   }
 }

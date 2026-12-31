@@ -74,7 +74,7 @@ function Tile({ section, onOpen, surfaceRef, linkRef }: Omit<Props, 'hidden'> & 
           highlight={meta.tone === 'light' ? 'text-accent' : 'text-white underline decoration-white/50 decoration-4 underline-offset-8'}
         />
       ) : section === 'projects' ? (
-        <PortfolioTile title={meta.title} sub={meta.sub} subTone={tone.sub} line={tone.line} dark={dark} />
+        <ProjectsTile title={meta.title} sub={meta.sub} subTone={tone.sub} line={tone.line} dark={dark} />
       ) : (
         <>
           <div className="flex flex-1 items-center justify-center py-4" aria-hidden="true">
@@ -197,7 +197,7 @@ function slideClass(i: number, active: number, count: number) {
  * Projects 타일(두 칸). 큰 브라우저 창 하나에 프로젝트 화면을 차례로 보여 주고, 이름 목록으로 지금 보이는 프로젝트를 표시한다.
  * 넓은 화면은 왼쪽에 이름 목록과 제목, 오른쪽에 창을 두는 가로 배치이고, 좁은 화면은 창 → 이름 줄 → 제목 순으로 쌓는다.
  */
-function PortfolioTile({
+function ProjectsTile({
   title,
   sub,
   subTone,
