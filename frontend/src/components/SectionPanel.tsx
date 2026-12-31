@@ -8,7 +8,7 @@ import { SkillsPanel } from './panels/SkillsPanel'
 
 type Props = {
   section: SectionId
-  /** portfolio 섹션에서 열려 있는 프로젝트 상세 */
+  /** projects 섹션에서 열려 있는 프로젝트 상세 */
   project: string | null
   onOpenProject: (slug: string | null) => void
   onClose: () => void
@@ -22,8 +22,8 @@ export function SectionPanel({ section, project, onOpenProject, onClose, surface
   const meta = SECTIONS[section]
   const tone = TONE[meta.panelTone ?? meta.tone]
   const isIntro = section === 'intro'
-  // Portfolio는 목록과 상세 첫 화면에서 시연 화면을 크게 보여 주려고 다른 섹션보다 넓게 쓴다
-  const width = section === 'portfolio' ? 'max-w-7xl' : 'max-w-5xl'
+  // Projects는 목록과 상세 첫 화면에서 시연 화면을 크게 보여 주려고 다른 섹션보다 넓게 쓴다
+  const width = section === 'projects' ? 'max-w-7xl' : 'max-w-5xl'
 
   return (
     <section aria-labelledby={`heading-${section}`} className={`relative min-h-screen ${tone.text}`}>
@@ -58,7 +58,7 @@ function PanelBody({ section, project, onOpenProject, headingRef }: BodyProps) {
       return <AboutPanel {...props} />
     case 'skills':
       return <SkillsPanel {...props} />
-    case 'portfolio':
+    case 'projects':
       return <PortfolioPanel {...props} project={project} onOpenProject={onOpenProject} />
   }
 }

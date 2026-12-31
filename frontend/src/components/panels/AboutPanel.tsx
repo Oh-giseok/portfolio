@@ -186,7 +186,7 @@ function BriefStep({ job, index }: { job: Experience; index: number }) {
 function ProjectLink({ slug }: { slug: string }) {
   const project = findProject(slug)
   if (!project) return null
-  const href = pathFor('portfolio', slug)
+  const href = pathFor('projects', slug)
   return (
     <a
       href={href}

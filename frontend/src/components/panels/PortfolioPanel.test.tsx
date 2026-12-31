@@ -11,7 +11,7 @@ const render = (project: string | null) =>
 describe('PortfolioPanel', () => {
   it('목록: 퍼블리싱 실무가 맨 앞에 온다', () => {
     expect(projects[0].slug).toBe('publishing')
-    const first = render(null).match(/href="\/portfolio\/([a-z0-9-]+)"/)?.[1]
+    const first = render(null).match(/href="\/projects\/([a-z0-9-]+)"/)?.[1]
     expect(first).toBe('publishing')
   })
 
@@ -19,9 +19,9 @@ describe('PortfolioPanel', () => {
     const html = render(null)
     for (const p of projects) {
       expect(html).toContain(p.name)
-      if (p.slug) expect(html).toContain(`href="/portfolio/${p.slug}"`)
+      if (p.slug) expect(html).toContain(`href="/projects/${p.slug}"`)
     }
-    expect(html.match(/href="\/portfolio\//g)?.length).toBe(projects.filter((p) => p.slug).length)
+    expect(html.match(/href="\/projects\//g)?.length).toBe(projects.filter((p) => p.slug).length)
   })
 
   it.each(projects.filter((p) => p.slug).map((p) => [p.slug, p] as const))('상세: %s', (slug, p) => {
@@ -29,7 +29,7 @@ describe('PortfolioPanel', () => {
     expect(html).toContain(p.name)
     expect(html).toContain('내 담당')
     for (const c of p.cases) expect(html).toContain(c.title)
-    expect(html).toContain('href="/portfolio"') // 목록으로 돌아가는 링크
+    expect(html).toContain('href="/projects"') // 목록으로 돌아가는 링크
   })
 
   it('목록: 카드마다 팀 규모와 내 담당 범위가 보인다', () => {
@@ -50,7 +50,7 @@ describe('PortfolioPanel', () => {
   it('없는 프로젝트 주소는 안내와 목록 링크를 보여 준다', () => {
     const html = render('nope')
     expect(html).toContain('없는 프로젝트')
-    expect(html).toContain('href="/portfolio"')
+    expect(html).toContain('href="/projects"')
   })
 
   it('href가 있는 링크는 새 탭으로 열리는 링크가 된다', () => {

@@ -12,7 +12,7 @@ type Message = {
   id: number
   from: 'visitor' | 'me'
   text: string
-  /** 답의 근거 섹션(About, Skills, Portfolio) */
+  /** 답의 근거 섹션(About, Skills, Projects) */
   sources?: string[]
   /** 실패 안내. 이메일을 함께 보여 줄지 */
   notice?: { email: boolean }

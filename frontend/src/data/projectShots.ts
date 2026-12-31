@@ -1,4 +1,4 @@
-// 프로젝트 화면 캡처. 첫 장은 메인 Portfolio 타일과 상세 맨 위에, 나머지는 상세의 추가 화면에 쓴다.
+// 프로젝트 화면 캡처. 첫 장은 메인 Projects 타일과 상세 맨 위에, 나머지는 상세의 추가 화면에 쓴다.
 // 2026-12-23에 배포 사이트(포트폴리오는 로컬 개발 서버)를 1262×704로 캡처했다.
 // 포트폴리오 캡처 3장은 화면을 바꾼 뒤 2026-12-29에 다시 찍었다. 메인은 타일이 다 보이도록 1800×1004로 찍어 줄였다.
 // Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진과 피드 게시물을 올린 다른 사용자의 아이디·프로필 사진은 흐리게 처리했다.
@@ -23,7 +23,7 @@ import storyFeed from '../assets/projects/story-feed.jpg'
 import storyScreen from '../assets/projects/story-screen.jpg'
 
 /**
- * preview: false면 Portfolio 목록의 마우스 오버 미리보기에서는 빼고 상세에만 보여 준다.
+ * preview: false면 Projects 목록의 마우스 오버 미리보기에서는 빼고 상세에만 보여 준다.
  * zoom: 가운데에 좁은 모바일 화면만 있는 캡처를 목록 미리보기에서 위 가운데 기준으로 확대하는 배율.
  */
 export type ProjectScreen = {
@@ -128,8 +128,8 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
     {
       src: portfolioScreen,
       ...SIZE,
-      alt: '포트폴리오 메인 화면. 하늘색 배경 위에 "약 7년 동안 화면을 만들어 온 풀스택 지향 개발자" 소개 타일, 퍼블리싱·Vue.js·React·TypeScript·FastAPI·AI 순서의 About 타일, 기술 이름이 흐르는 Skills 타일, 프로젝트 이름 목록과 화면 미리보기가 있는 Portfolio 타일이 2행으로 놓여 있다.',
-      caption: '메인 (로컬 개발 서버, 배포 전)',
+      alt: '포트폴리오 메인 화면. 하늘색 배경 위에 "약 7년 동안 화면을 만들어 온 사용자를 먼저 생각하는 개발자" 소개 타일, 퍼블리싱·Vue.js·React·TypeScript·FastAPI·AI 순서의 About 타일, 기술 이름이 흐르는 Skills 타일, 프로젝트 이름 목록과 화면 미리보기가 있는 Projects 타일이 2행으로 놓여 있다.',
+      caption: '메인 화면',
     },
     {
       src: portfolioAbout,

@@ -11,10 +11,10 @@ describe('pageTitle', () => {
   })
 
   it('프로젝트 상세는 프로젝트 이름까지 넣는다', () => {
-    expect(pageTitle({ section: 'portfolio', project: 'gem' })).toBe('GEM · Portfolio · 오기석')
+    expect(pageTitle({ section: 'projects', project: 'gem' })).toBe('GEM · Projects · 오기석')
   })
 
   it('없는 프로젝트는 섹션 제목만 쓴다', () => {
-    expect(pageTitle({ section: 'portfolio', project: 'nope' })).toBe('Portfolio · 오기석')
+    expect(pageTitle({ section: 'projects', project: 'nope' })).toBe('Projects · 오기석')
   })
 })

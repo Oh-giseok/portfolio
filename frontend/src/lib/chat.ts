@@ -14,9 +14,9 @@ export type ChatResult =
 export const FALLBACK = '지금은 답할 수 없어요. 궁금한 점은 이메일로 물어봐 주세요.'
 
 const SOURCE_LINE = /\n?\s*근거:\s*([^\n]+)\s*$/
-const SECTIONS = ['About', 'Skills', 'Portfolio']
+const SECTIONS = ['About', 'Skills', 'Projects']
 
-/** 답 끝의 "근거: About, Portfolio" 줄을 떼어 섹션 이름 목록으로 돌려준다 */
+/** 답 끝의 "근거: About, Projects" 줄을 떼어 섹션 이름 목록으로 돌려준다 */
 export function parseAnswer(raw: string): { answer: string; sources: string[] } {
   const match = raw.match(SOURCE_LINE)
   if (!match) return { answer: raw.trim(), sources: [] }

@@ -116,7 +116,7 @@ function GridCard({
     <li ref={itemRef}>
       <a
         ref={linkRef}
-        href={pathFor('portfolio', project.slug)}
+        href={pathFor('projects', project.slug)}
         onClick={(e) => {
           if (!plainClick(e)) return
           e.preventDefault()
@@ -329,7 +329,7 @@ function ScreenSlides({ slug, playing }: { slug: string; playing: boolean }) {
 function BackLink({ onBack }: { onBack: () => void }) {
   return (
     <a
-      href={pathFor('portfolio')}
+      href={pathFor('projects')}
       onClick={(e) => {
         if (!plainClick(e)) return
         e.preventDefault()

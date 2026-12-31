@@ -24,7 +24,7 @@ export type ProjectCase = {
 }
 
 export type Project = {
-  /** 상세 주소(/portfolio/:slug). 비어 있으면 상세 페이지가 없다. */
+  /** 상세 주소(/projects/:slug). 비어 있으면 상세 페이지가 없다. */
   slug: string
   name: string
   meta: string

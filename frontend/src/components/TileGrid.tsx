@@ -16,12 +16,12 @@ type Props = {
 
 const SHOWCASE_MS = 3000
 
-/** 크게(두 칸) 보여 줄 타일. 첫인상(Intro)과 실제 작업(Portfolio)을 부각한다 (D-06) */
-const WIDE: SectionId[] = ['intro', 'portfolio']
+/** 크게(두 칸) 보여 줄 타일. 첫인상(Intro)과 실제 작업(Projects)을 부각한다 (D-06) */
+const WIDE: SectionId[] = ['intro', 'projects']
 
 /**
- * 메인 격자. 넓은 화면은 3열 2줄로 [Intro Intro About] / [Skills Portfolio Portfolio],
- * 2열 화면은 [Intro] / [About Skills] / [Portfolio]가 된다. 아래에 연락처를 둔다.
+ * 메인 격자. 넓은 화면은 3열 2줄로 [Intro Intro About] / [Skills Projects Projects],
+ * 2열 화면은 [Intro] / [About Skills] / [Projects]가 된다. 아래에 연락처를 둔다.
  */
 export function TileGrid({ hidden, onOpen, surfaceRef, linkRef }: Props) {
   return (
@@ -73,7 +73,7 @@ function Tile({ section, onOpen, surfaceRef, linkRef }: Omit<Props, 'hidden'> & 
           hint={meta.sub}
           highlight={meta.tone === 'light' ? 'text-accent' : 'text-white underline decoration-white/50 decoration-4 underline-offset-8'}
         />
-      ) : section === 'portfolio' ? (
+      ) : section === 'projects' ? (
         <PortfolioTile title={meta.title} sub={meta.sub} subTone={tone.sub} line={tone.line} dark={dark} />
       ) : (
         <>
@@ -194,7 +194,7 @@ function slideClass(i: number, active: number, count: number) {
 }
 
 /**
- * Portfolio 타일(두 칸). 큰 브라우저 창 하나에 프로젝트 화면을 차례로 보여 주고, 이름 목록으로 지금 보이는 프로젝트를 표시한다.
+ * Projects 타일(두 칸). 큰 브라우저 창 하나에 프로젝트 화면을 차례로 보여 주고, 이름 목록으로 지금 보이는 프로젝트를 표시한다.
  * 넓은 화면은 왼쪽에 이름 목록과 제목, 오른쪽에 창을 두는 가로 배치이고, 좁은 화면은 창 → 이름 줄 → 제목 순으로 쌓는다.
  */
 function PortfolioTile({
@@ -399,7 +399,7 @@ function SkillRow({ label, items, chip, motion }: { label: string; items: string
   )
 }
 
-function Preview({ section, dark }: { section: Exclude<SectionId, 'intro' | 'portfolio'>; dark: boolean }) {
+function Preview({ section, dark }: { section: Exclude<SectionId, 'intro' | 'projects'>; dark: boolean }) {
   switch (section) {
     case 'about':
       return <AboutPreview dark={dark} />

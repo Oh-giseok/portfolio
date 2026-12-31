@@ -6,9 +6,9 @@ const reply = (status: number, body: unknown) =>
 
 describe('parseAnswer', () => {
   it('답 끝의 근거 줄을 떼어 섹션 목록으로 바꾼다', () => {
-    expect(parseAnswer('약 7년 동안 일했어요.\n\n근거: About, Portfolio')).toEqual({
+    expect(parseAnswer('약 7년 동안 일했어요.\n\n근거: About, Projects')).toEqual({
       answer: '약 7년 동안 일했어요.',
-      sources: ['About', 'Portfolio'],
+      sources: ['About', 'Projects'],
     })
   })
 

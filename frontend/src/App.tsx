@@ -79,14 +79,14 @@ export default function App() {
   const openProject = useCallback(
     (slug: string | null) => {
       if (slug) {
-        window.history.pushState({ fromList: true } satisfies HistoryState, '', pathFor('portfolio', slug))
+        window.history.pushState({ fromList: true } satisfies HistoryState, '', pathFor('projects', slug))
       } else if (historyState()?.fromList) {
         window.history.back()
         return
       } else {
-        window.history.pushState(null, '', pathFor('portfolio'))
+        window.history.pushState(null, '', pathFor('projects'))
       }
-      show({ section: 'portfolio', project: slug })
+      show({ section: 'projects', project: slug })
     },
     [show],
   )
