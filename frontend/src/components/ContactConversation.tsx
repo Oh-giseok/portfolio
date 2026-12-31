@@ -4,52 +4,43 @@ import { profile } from '../data'
 type ContactItem = (typeof profile.contact.items)[number]
 
 /**
- * 연락처. 메인 격자 아래에만 둔다(docs/decisions.md D-06에서 Contact 섹션을 합침).
- * 미리 쓴 대화처럼 보이게 꾸민 카드다. 실제 챗봇이 아니므로 모든 정보와 버튼이 처음부터 보이고,
- * 백엔드가 꺼져 있어도 그대로 동작한다. 넓은 카드에서는 왼쪽에 제목, 오른쪽에 대화를 둔다.
+ * 미리 쓴 대화처럼 보이게 꾸민 연락 안내. 오른쪽 아래 Contact 버튼(ContactButton)이 여는 창 안에 들어간다.
+ * 실제 챗봇이 아니므로 모든 정보와 버튼이 처음부터 보이고, 백엔드가 꺼져 있어도 그대로 동작한다.
+ * (docs/decisions.md D-06에서 Contact 섹션을 합쳤고, 2026-12-31에 격자 아래 카드에서 이 창으로 옮겼다)
  */
-export function ContactFooter() {
+export function ContactConversation() {
   const { contact, name, nameEn } = profile
   // 프로필 동그라미에 넣을 영문 이니셜 (OH GISEOK → OG)
   const initials = nameEn.split(' ').map((word) => word[0]).join('')
   const email = contact.items.find((item) => item.href.startsWith('mailto:'))
   const others = contact.items.filter((item) => item !== email)
   return (
-    <footer aria-labelledby="contact-heading" className="@container rounded-3xl bg-surface p-6 text-ink ring-1 ring-line sm:p-8 lg:p-10">
-      <div className="@3xl:grid @3xl:grid-cols-5 @3xl:items-center @3xl:gap-12">
-        <div className="@3xl:col-span-2">
-          <p className="font-mono text-xs font-bold text-accent">Contact</p>
-          <h2 id="contact-heading" className="mt-1.5 text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">
-            {contact.title}
-          </h2>
-          <p className="mt-3 leading-relaxed text-ink/80">{contact.lead}</p>
-        </div>
-
-        <ol className="mt-8 flex flex-col gap-2 text-sm @3xl:col-span-3 @3xl:mt-0" aria-label="연락 방법 안내 대화">
-          <Bubble from="visitor">{contact.question}</Bubble>
-          <Bubble from="me" name={name} initials={initials}>
-            {contact.answer}
-          </Bubble>
-          {email && (
-            <Bubble from="me" name={name} continued>
-              <EmailMessage item={email} />
-            </Bubble>
-          )}
-          <Bubble from="me" name={name} continued>
-            <p className="text-xs text-muted">다른 방법도 있어요.</p>
-            <ul className="mt-1.5 flex flex-col gap-1">
-              {others.map((item) => (
-                <li key={item.label}>
-                  <OtherContact item={item} />
-                </li>
-              ))}
-            </ul>
-          </Bubble>
-        </ol>
-      </div>
-    </footer>
+    <ol className="@container flex flex-col gap-2 text-sm" aria-label="연락 방법 안내 대화">
+      <Bubble from="visitor">{contact.question}</Bubble>
+      <Bubble from="me" name={name} initials={initials}>
+        {contact.answer}
+      </Bubble>
+      {email && (
+        <Bubble from="me" name={name} continued>
+          <EmailMessage item={email} />
+        </Bubble>
+      )}
+      <Bubble from="me" name={name} continued>
+        <p className="text-xs text-muted">다른 방법도 있어요.</p>
+        <ul className="mt-1.5 flex flex-col gap-1">
+          {others.map((item) => (
+            <li key={item.label}>
+              <OtherContact item={item} />
+            </li>
+          ))}
+        </ul>
+      </Bubble>
+    </ol>
   )
 }
+
+/** 다른 사이트와 이력서 PDF는 새 탭에서 연다 */
+const isExternal = (href: string) => href.startsWith('http') || href.endsWith('.pdf')
 
 /**
  * 말풍선 하나. 방문자 질문은 오른쪽 파란 풍선, 내 답은 왼쪽 회색 풍선이다.
@@ -164,8 +155,7 @@ function OtherContact({ item }: { item: ContactItem }) {
       </p>
     )
   }
-  // 다른 사이트와 이력서 PDF는 새 탭에서 연다
-  const external = item.href.startsWith('http') || item.href.endsWith('.pdf')
+  const external = isExternal(item.href)
   return (
     <p className="flex items-baseline">
       {label}

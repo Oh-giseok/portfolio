@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { keywords, profile, projects, skills } from '../data'
-import { ContactFooter } from './ContactFooter'
 import { projectScreens } from '../data/projectShots'
 import { pathFor, SECTION_IDS, type SectionId } from '../lib/routes'
 import { SECTIONS, TONE, PORTFOLIO_DECK } from '../lib/sections'
@@ -21,18 +20,17 @@ const WIDE: SectionId[] = ['intro', 'projects']
 
 /**
  * 메인 격자. 넓은 화면은 3열 2줄로 [Intro Intro About] / [Skills Projects Projects],
- * 2열 화면은 [Intro] / [About Skills] / [Projects]가 된다. 아래에 연락처를 둔다.
+ * 2열 화면은 [Intro] / [About Skills] / [Projects]가 된다. 연락처는 오른쪽 아래 Contact 버튼으로 연다.
+ * 3열(lg)에서는 격자가 첫 화면에 꼭 맞아 스크롤이 생기지 않게 아래 여백을 두지 않는다.
+ * 1·2열은 타일이 여러 줄이라 스크롤하므로, 오른쪽 아래에 떠 있는 Contact·챗봇 버튼이 마지막 타일을 가리지 않게 아래 여백(pb-32)을 둔다.
  */
 export function TileGrid({ hidden, onOpen, surfaceRef, linkRef }: Props) {
   return (
-    <div hidden={hidden} className="p-4 pb-32 lg:p-5 lg:pb-32">
+    <div hidden={hidden} className="p-4 pb-32 lg:p-5">
       <div className="grid min-h-[calc(100vh-2rem)] auto-rows-[minmax(13.75rem,auto)] grid-cols-1 gap-4 sm:auto-rows-[minmax(16rem,1fr)] sm:grid-flow-dense sm:grid-cols-2 lg:min-h-[calc(100vh-2.5rem)] lg:auto-rows-[minmax(18.75rem,1fr)] lg:grid-cols-3 lg:gap-5">
         {SECTION_IDS.map((id) => (
           <Tile key={id} section={id} onOpen={onOpen} surfaceRef={surfaceRef} linkRef={linkRef} />
         ))}
-      </div>
-      <div className="mx-auto mt-4 lg:mt-5 lg:w-3/5">
-        <ContactFooter />
       </div>
     </div>
   )

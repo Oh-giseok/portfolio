@@ -40,7 +40,7 @@ flowchart LR
 
 ## 2. 메인 (타일 격자)
 
-데스크톱(1024px 이상)은 3열 2줄, 태블릿(640px 이상)은 2열, 모바일은 1열입니다. 소개와 Projects는 두 칸을 차지하는 큰 타일입니다. 격자 아래에 연락처 카드가 있습니다.
+데스크톱(1024px 이상)은 3열 2줄, 태블릿(640px 이상)은 2열, 모바일은 1열입니다. 소개와 Projects는 두 칸을 차지하는 큰 타일입니다. 연락처는 오른쪽 아래 Contact 버튼으로 엽니다(2026-12-31 변경, 이전에는 격자 아래 대화 모양 카드).
 
 ```mermaid
 block-beta
@@ -49,7 +49,6 @@ block-beta
     about["About (흰색, 펼친 화면은 파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
     skills["Skills<br/>기술 두 줄이 반대로 흐름"]
     port["Projects (흰색, 두 칸)<br/>왼쪽 프로젝트 이름 목록, 오른쪽 브라우저 창에 화면이 차례로 바뀜"]:2
-    contact["연락처 카드 (세 칸, 미리 쓴 대화 모양)<br/>방문자 질문 → 내 답: 이메일 · 메일 보내기 · 주소 복사 → 전화 · GitHub · 이력서 PDF"]:3
 ```
 
 - 태블릿 2열은 [소개] / [About, Skills] / [Projects] 순서입니다.
@@ -138,7 +137,7 @@ block-beta
     t2["About"]
     t3["Skills"]
     t4["Projects"]
-    t5["연락처 카드"]
+    contactBtn["Contact 버튼 (오른쪽 아래 고정, 챗봇 버튼 위)<br/>누르면 미리 쓴 대화 모양 연락 창: 이메일 · 메일 보내기 · 주소 복사 → 전화 · GitHub · 이력서 PDF"]
     chat["챗봇 버튼 (오른쪽 아래 고정)"]
 ```
 

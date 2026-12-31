@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Chatbot } from './components/Chatbot'
+import { ContactButton } from './components/ContactButton'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SectionPanel } from './components/SectionPanel'
 import { TileGrid } from './components/TileGrid'
@@ -150,6 +151,8 @@ export default function App() {
           />
         )}
       </main>
+      {/* 연락 창은 백엔드를 쓰지 않으므로 챗봇과 따로 둔다. 챗봇이 빠져도 연락처는 열린다 */}
+      <ContactButton />
       {/* 챗봇에서 오류가 나면 챗봇만 빠지고 본문은 그대로 보인다 */}
       <ErrorBoundary fallback={null}>
         <Chatbot />
