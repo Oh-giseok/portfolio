@@ -480,7 +480,8 @@
       },
       {
         "label": "배포 주소",
-        "status": "미정"
+        "href": "https://portfolio-psi-dusky-bth4lzuhsh.vercel.app",
+        "status": "portfolio-psi-dusky-bth4lzuhsh.vercel.app"
       }
     ],
     "status": "자세히 보기"
