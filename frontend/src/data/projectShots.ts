@@ -3,6 +3,10 @@
 // 포트폴리오 캡처 3장은 화면을 바꾼 뒤 2026-12-29에 다시 찍었다. 메인은 타일이 다 보이도록 1800×1004로 찍어 줄였다.
 // Eatlog 고객 홈·매장 CRM, Story 메인은 로그인한 화면을 본인이 캡처해 준 것을 16:9로 맞췄고, Story 스토리 줄의 얼굴 사진과 피드 게시물을 올린 다른 사용자의 아이디·프로필 사진은 흐리게 처리했다.
 // 퍼블리싱 실무는 패션플러스 기획전(fashionplus.co.kr/exhibition/23037)을 본인이 전체 캡처해 준 것에서 세 구간을 16:9로 잘랐다(2026-12-24).
+// 모다아울렛은 메인(modaoutlet.com)을 1262×704로 세 구간 캡처했다(2026-12-31). 첫 화면의 광고 팝업은 닫고 찍었다.
+import publishingModaBrands from '../assets/projects/publishing-moda-brands.jpg'
+import publishingModaMain from '../assets/projects/publishing-moda-main.jpg'
+import publishingModaProducts from '../assets/projects/publishing-moda-products.jpg'
 import eatliciousRecipeDetail from '../assets/projects/eatlicious-recipe-detail.jpg'
 import eatliciousRecipes from '../assets/projects/eatlicious-recipes.jpg'
 import eatliciousScreen from '../assets/projects/eatlicious-screen.jpg'
@@ -25,6 +29,7 @@ import storyScreen from '../assets/projects/story-screen.jpg'
 /**
  * preview: false면 Projects 목록의 마우스 오버 미리보기에서는 빼고 상세에만 보여 준다.
  * zoom: 가운데에 좁은 모바일 화면만 있는 캡처를 목록 미리보기에서 위 가운데 기준으로 확대하는 배율.
+ * site: 미리보기 주소창에 띄울 주소. 없으면 프로젝트의 첫 사이트 링크 주소를 쓴다(사이트 두 곳을 함께 소개하는 퍼블리싱 실무용).
  */
 export type ProjectScreen = {
   src: string
@@ -34,6 +39,7 @@ export type ProjectScreen = {
   caption: string
   preview?: false
   zoom?: number
+  site?: string
 }
 
 const SIZE = { width: 1262, height: 704 }
@@ -162,6 +168,27 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
       ...SIZE,
       alt: '같은 기획전의 브랜드 소개 구간. "family sale" 글씨와 "패밀리 브랜드를 소개합니다" 제목 아래에 마뗑킴·메종마레·트리밍버드 대표 이미지와 상품 목록이 있다.',
       caption: '패밀리 브랜드 소개',
+    },
+    {
+      src: publishingModaMain,
+      ...SIZE,
+      alt: '모다아울렛 메인 화면. 모다아울렛 로고와 검색창, 로그인·마이페이지·장바구니·고객센터·지점안내 메뉴, 카테고리·베스트·특가존·이달의여성전·스포츠/레저·VIP 혜택·이벤트 메뉴 아래에 브랜드 기획전 배너 세 장이 나란히 있다.',
+      caption: '모다아울렛 메인',
+      site: 'modaoutlet.com',
+    },
+    {
+      src: publishingModaBrands,
+      ...SIZE,
+      alt: '모다아울렛 메인의 브랜드 구간. 듀엘·에고이스트·JJ지고트 등 브랜드 스무 곳이 동그란 사진과 이름으로 두 줄 놓여 있고, 아래에 WOMEN·MEN·Outdoor·GOLF·SHOES VIP-SHOP 버튼과 MD 추천 기획전 제목이 있다.',
+      caption: '모다아울렛 브랜드·VIP-SHOP',
+      site: 'modaoutlet.com',
+    },
+    {
+      src: publishingModaProducts,
+      ...SIZE,
+      alt: '모다아울렛 메인의 MD 추천 상품 구간. 상품 다섯 개가 사진, 브랜드, 상품명, 할인율과 가격, 무료배송·쿠폰 표시와 함께 한 줄로 놓여 있고 아래에 1/3 넘김 버튼이 있다.',
+      caption: '모다아울렛 MD 추천 상품',
+      site: 'modaoutlet.com',
     },
   ],
 }

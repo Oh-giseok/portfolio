@@ -193,23 +193,33 @@ function PreviewWindow({
   project: Project
   playing: boolean
 }) {
+  // 지금 보이는 캡처에 따로 적힌 주소(site)가 있으면 주소창도 그 주소로 바꾼다
+  const [shotSite, setShotSite] = useState<string>()
   return (
     <div className="overflow-hidden rounded-2xl bg-surface shadow-sm ring-1 ring-line" aria-hidden="true">
-      <BrowserBar title={project.name} site={siteLabel(project)} />
-      <PreviewScreen project={project} playing={playing} />
+      <BrowserBar title={project.name} site={shotSite ?? siteLabel(project)} />
+      <PreviewScreen project={project} playing={playing} onSite={setShotSite} />
     </div>
   )
 }
 
 /** 브라우저 창 안의 화면 칸. 화면 캡처가 없는 프로젝트는 파란 칸에 요약을 크게 둔다 */
-function PreviewScreen({ project, playing }: { project: Project; playing: boolean }) {
+function PreviewScreen({
+  project,
+  playing,
+  onSite,
+}: {
+  project: Project
+  playing: boolean
+  onSite: (site: string | undefined) => void
+}) {
   const hasScreens = (projectScreens[project.slug]?.length ?? 0) > 0
   return (
     <>
       {/* 프로젝트가 바뀌면 화면만 새로 그리며 서서히 나타난다 */}
       <div key={project.name} className="aspect-video transition-opacity duration-300 starting:opacity-0">
         {hasScreens ? (
-          <ScreenPlayer slug={project.slug} playing={playing} />
+          <ScreenPlayer slug={project.slug} playing={playing} onSite={onSite} />
         ) : (
           <div className="flex size-full flex-col justify-end bg-accent p-8 text-white sm:p-10">
             <p className="text-sm font-bold text-white/80">{project.name}</p>
@@ -234,9 +244,21 @@ const prefersReducedMotion = () =>
  * 영상이 없는 프로젝트는 캡처를 차례로 넘기고, 멈추면 첫 화면으로 돌아간다.
  * '동작 줄이기' 설정이면 서서히 바뀌는 효과 없이 바로 바뀐다. 장식이라 화면 읽기 프로그램에는 숨긴다(부모가 aria-hidden).
  */
-function ScreenPlayer({ slug, playing }: { slug: string; playing: boolean }) {
+function ScreenPlayer({
+  slug,
+  playing,
+  onSite,
+}: {
+  slug: string
+  playing: boolean
+  onSite: (site: string | undefined) => void
+}) {
   const demo = projectDemos[slug]
-  return demo ? <DemoVideo demo={demo} playing={playing} /> : <ScreenSlides slug={slug} playing={playing} />
+  return demo ? (
+    <DemoVideo demo={demo} playing={playing} />
+  ) : (
+    <ScreenSlides slug={slug} playing={playing} onSite={onSite} />
+  )
 }
 
 /**
@@ -285,10 +307,25 @@ function DemoVideo({ demo, playing }: { demo: ProjectDemo; playing: boolean }) {
 }
 
 /** 시연 영상이 없는 프로젝트: 캡처를 차례로 넘기고, 멈추면 첫 화면으로 돌아간다. */
-function ScreenSlides({ slug, playing }: { slug: string; playing: boolean }) {
+function ScreenSlides({
+  slug,
+  playing,
+  onSite,
+}: {
+  slug: string
+  playing: boolean
+  onSite: (site: string | undefined) => void
+}) {
   const screens = (projectScreens[slug] ?? []).filter((s) => s.preview !== false)
   const [active, setActive] = useState(0)
   const motion = playing && screens.length > 1
+  const site = screens[active]?.site
+
+  // 다른 프로젝트로 바뀌어 이 화면이 사라지면 주소창을 프로젝트 기본 주소로 되돌린다
+  useEffect(() => {
+    onSite(site)
+    return () => onSite(undefined)
+  }, [site, onSite])
 
   useEffect(() => {
     if (!motion) return
