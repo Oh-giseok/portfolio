@@ -90,7 +90,7 @@ block-beta
     columns 2
     block:left
         columns 1
-        eyebrow["Frontend Developer — 기술 목록"]
+        eyebrow["Frontend-focused Full-stack Developer — 기술 목록"]
         sentence["저는 [ 키워드 칸 ] 개발자<br/>오기석입니다."]
         desc["키워드 설명 (aria-live)"]
         hint["끌어 놓거나 눌러 보세요"]

@@ -44,7 +44,7 @@ export function KeywordHero() {
       <div className="relative z-10 max-w-3xl xl:max-w-[54%]">
         {/* 고른 키워드에 쓰인 기술 */}
         <p className="mb-5 min-h-[1.5em] font-mono text-sm text-accent">
-          Frontend Developer —{' '}
+          {profile.role} —{' '}
           <span key={swapCount} className="inline-block animate-fade-up">
             {selected.skills.join(' · ')}
           </span>
