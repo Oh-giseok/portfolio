@@ -211,8 +211,8 @@ function PortfolioTile({
   dark: boolean
 }) {
   const c = dark
-    ? { back: 'bg-white/10 ring-1 ring-white/15', shadow: 'shadow-black/30', on: 'text-white', off: 'text-white/35', mark: 'bg-white', dot: 'bg-white/25' }
-    : { back: 'bg-page ring-1 ring-line', shadow: 'shadow-ink/15', on: 'text-ink', off: 'text-placeholder', mark: 'bg-accent', dot: 'bg-line' }
+    ? { back: 'bg-white/10 ring-1 ring-white/15', shadow: 'shadow-black/30', off: 'text-white/35', accent: 'text-white' }
+    : { back: 'bg-page ring-1 ring-line', shadow: 'shadow-ink/15', off: 'text-placeholder', accent: 'text-accent' }
   const deck = PORTFOLIO_DECK.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined)
   const [active, setActive] = useState(0)
 
@@ -263,27 +263,26 @@ function PortfolioTile({
             </div>
           </div>
         </div>
-          {/* 좁은 화면: 창 아래 가로 이름 줄 */}
+          {/* 좁은 화면: 창 아래 가로 이름 줄. 넓은 화면과 같이 지금 보이는 프로젝트만 강조색으로 바뀐다 */}
           <ol className="mt-4 grid grid-cols-5 gap-1.5 text-center text-xs font-bold break-keep lg:hidden">
             {deck.map((p, i) => (
-              <li key={p.slug} className={`transition-colors duration-500 ${i === active ? c.on : c.off}`}>
+              <li key={p.slug} className={`transition-colors duration-500 ${i === active ? c.accent : c.off}`}>
                 {p.name}
-                <span className={`mx-auto mt-1.5 block h-0.5 rounded-full transition-all duration-500 ${i === active ? `w-6 ${c.mark}` : `w-1.5 ${c.dot}`}`} />
               </li>
             ))}
           </ol>
         </div>
       </div>
       <div className="flex flex-col lg:order-1 lg:flex-[2]">
-        {/* 넓은 화면: 세로 이름 목록. 지금 보이는 프로젝트 앞에 짧은 선이 붙는다 */}
+        {/* 넓은 화면: 번호가 붙은 세로 이름 목록. 지금 보이는 프로젝트는 번호와 이름이 강조색으로 바뀐다 */}
         <ol className="hidden flex-1 flex-col justify-center gap-3 lg:flex" aria-hidden="true">
           {deck.map((p, i) => (
             <li
               key={p.slug}
-              className={`flex items-center gap-3 text-2xl font-extrabold tracking-tight transition-colors duration-500 ${i === active ? c.on : c.off}`}
+              className={`flex items-baseline gap-3 transition-colors duration-500 ${i === active ? c.accent : c.off}`}
             >
-              <span className={`h-0.5 rounded-full ${c.mark} transition-all duration-500 ${i === active ? 'w-6' : 'w-0'}`} />
-              {p.name}
+              <span className="w-6 shrink-0 font-mono text-sm font-bold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-2xl font-extrabold tracking-tight">{p.name}</span>
             </li>
           ))}
         </ol>
