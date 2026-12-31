@@ -31,7 +31,7 @@
 
 ## 이력서 PDF
 
-`frontend/public/resume.pdf`(A4 3쪽, 2026-12-31). 사이트 데이터(`frontend/src/data`의 profile·experience·projects·skills)로 만든 공개용 이력서입니다. 사이트에 없는 내용은 넣지 않았고, 위 구직 정보(희망 직무, 입사 가능 시기)는 소개 아래에 적었습니다. 사이트 데이터를 고치면 PDF도 다시 만들어야 합니다.
+`frontend/public/resume.pdf`(A4 3쪽, 2026-12-31). 사이트 데이터(`frontend/src/data`의 profile·experience·projects·skills)로 만든 공개용 이력서입니다. 사이트에 없는 내용은 넣지 않았고, 위 구직 정보(희망 직무, 입사 가능 시기)는 소개 아래에 적었습니다. 사이트 데이터를 고치면 PDF도 다시 만들어야 합니다. 레포 루트에서 `uv run --no-project python scripts/resume.py`를 실행하면 데이터로 HTML을 만들고 Chrome(헤드리스)으로 인쇄해 `frontend/public/resume.pdf`를 덮어씁니다.
 
 ## 포지셔닝
 

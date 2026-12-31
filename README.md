@@ -81,6 +81,9 @@ npm run dev
 cd backend
 uv sync
 uv run --env-file .env uvicorn app.main:app --reload
+
+# 이력서 PDF (frontend/public/resume.pdf). 사이트 데이터를 고친 뒤 레포 루트에서 실행. Chrome 필요
+uv run --no-project python scripts/resume.py
 ```
 
 백엔드를 켜지 않아도 본문은 모두 보이고, 챗봇만 안내 문구와 이메일을 보여 줍니다. 검사 명령은 [AGENTS.md](AGENTS.md)의 "명령" 표에 있습니다. push와 pull request마다 GitHub Actions가 같은 검사를 프론트·백엔드 따로 돌립니다. → [`ci.yml`](.github/workflows/ci.yml)
