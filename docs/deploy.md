@@ -5,7 +5,7 @@
 
 | 대상 | 주소 |
 |---|---|
-| 사이트 (Vercel) | <https://portfolio-psi-dusky-bth4lzuhsh.vercel.app> |
+| 사이트 (Vercel) | <https://ohgiseok-portfolio.vercel.app> |
 | 챗봇 백엔드 (Railway, Southeast Asia) | <https://portfolio-production-04a6fa9d.up.railway.app> |
 
 순서는 **백엔드 → 프론트 → 백엔드 CORS 마무리**입니다. 프론트가 백엔드 주소를 알아야 하고, 백엔드는 프론트 주소를 알아야 하기 때문입니다.
