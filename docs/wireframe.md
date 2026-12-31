@@ -16,10 +16,10 @@ flowchart LR
         intro["소개<br/>/intro"]
         about["About<br/>/about"]
         skills["Skills (연한 파랑, 펼친 화면은 흰색)<br/>/skills"]
-        port["Portfolio 목록<br/>/portfolio"]
+        port["Projects 목록<br/>/projects"]
     end
 
-    detail["프로젝트 상세<br/>/portfolio/:slug"]
+    detail["프로젝트 상세<br/>/projects/:slug"]
 
     grid -- "타일 클릭" --> sections
     sections -- "목록으로 · Esc · 뒤로 가기<br/>(원래 타일로 줄어듦)" --> grid
@@ -31,8 +31,8 @@ flowchart LR
 |---|---|---|---|
 | 격자 → 섹션 | `/` → `/about` 등 | 타일 배경이 화면 전체로 커짐 | 섹션 제목 |
 | 섹션 → 격자 | → `/` | 화면이 원래 타일로 줄어듦 | 방금 연 타일 |
-| 목록 → 상세 | `/portfolio` → `/portfolio/eatlog` | 바로 바뀜 | 상세 제목 |
-| 상세 → 목록 | → `/portfolio` | 바로 바뀜 | 방금 본 카드 |
+| 목록 → 상세 | `/projects` → `/projects/eatlog` | 바로 바뀜 | 상세 제목 |
+| 상세 → 목록 | → `/projects` | 바로 바뀜 | 방금 본 카드 |
 
 - 주소로 바로 들어와도 같은 화면이 열립니다. 모르는 주소는 격자로, 없는 프로젝트는 "없는 프로젝트예요" 안내로 갑니다.
 - 합치기 전 주소 `/experience`, `/contact`는 About을 열고 주소 줄을 `/about`으로 바꿉니다.
@@ -40,7 +40,7 @@ flowchart LR
 
 ## 2. 메인 (타일 격자)
 
-데스크톱(1024px 이상)은 3열 2줄, 태블릿(640px 이상)은 2열, 모바일은 1열입니다. 소개와 Portfolio는 두 칸을 차지하는 큰 타일입니다. 격자 아래에 연락처 카드가 있습니다.
+데스크톱(1024px 이상)은 3열 2줄, 태블릿(640px 이상)은 2열, 모바일은 1열입니다. 소개와 Projects는 두 칸을 차지하는 큰 타일입니다. 격자 아래에 연락처 카드가 있습니다.
 
 ```mermaid
 block-beta
@@ -48,11 +48,11 @@ block-beta
     intro["소개 (파랑, 두 칸)<br/>이름 · 바뀌는 한 줄 소개"]:2
     about["About (흰색, 펼친 화면은 파랑)<br/>퍼블리싱 → Vue.js → React·TypeScript → FastAPI·AI 진행선"]
     skills["Skills<br/>기술 두 줄이 반대로 흐름"]
-    port["Portfolio (흰색, 두 칸)<br/>왼쪽 프로젝트 이름 목록, 오른쪽 브라우저 창에 화면이 차례로 바뀜"]:2
+    port["Projects (흰색, 두 칸)<br/>왼쪽 프로젝트 이름 목록, 오른쪽 브라우저 창에 화면이 차례로 바뀜"]:2
     contact["연락처 카드 (세 칸, 미리 쓴 대화 모양)<br/>방문자 질문 → 내 답: 이메일 · 메일 보내기 · 주소 복사 → 전화 · GitHub · 이력서 PDF"]:3
 ```
 
-- 태블릿 2열은 [소개] / [About, Skills] / [Portfolio] 순서입니다.
+- 태블릿 2열은 [소개] / [About, Skills] / [Projects] 순서입니다.
 
 타일 하나의 구성:
 
@@ -80,7 +80,7 @@ block-beta
 | 소개 | 키워드 드래그 히어로 (아래 4번) |
 | About | 핵심 수치 카드 4개, 걸어온 흐름(세로 타임라인), 경력(회사별 직함·기간·업무), 일하는 방식 카드 4개(제목·설명·근거) |
 | Skills | 분야 버튼 + 큰 글자 기술 포스터 (분야를 고르면 해당 기술만 강조, 어디에 썼는지 표시) |
-| Portfolio | 왼쪽 프로젝트 목록 + 오른쪽 시연 영상 (모바일은 줄마다 작은 영상) |
+| Projects | 왼쪽 프로젝트 목록 + 오른쪽 시연 영상 (모바일은 줄마다 작은 영상) |
 
 ## 4. 소개 (키워드 드래그 히어로)
 
@@ -137,7 +137,7 @@ block-beta
     t1["소개"]
     t2["About"]
     t3["Skills"]
-    t4["Portfolio"]
+    t4["Projects"]
     t5["연락처 카드"]
     chat["챗봇 버튼 (오른쪽 아래 고정)"]
 ```

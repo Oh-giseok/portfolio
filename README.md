@@ -15,10 +15,10 @@
 | `/intro` | 키워드를 끌어 "저는 [ ] 개발자" 문장을 바꾸는 소개 |
 | `/about` | 성과 수치, 걸어온 길(교육·경력 타임라인), 일하는 방식 |
 | `/skills` | 기술과 그 기술을 쓴 곳 |
-| `/portfolio` | 프로젝트 목록 (시연 화면 격자) |
-| `/portfolio/:slug` | 프로젝트 상세 (맡은 범위, 코드 발췌, 해결한 문제) |
+| `/projects` | 프로젝트 목록 (시연 화면 격자) |
+| `/projects/:slug` | 프로젝트 상세 (맡은 범위, 코드 발췌, 해결한 문제) |
 
-예전 주소 `/experience`, `/contact`는 `/about`으로 연결됩니다.
+예전 주소 `/experience`, `/contact`는 `/about`으로, `/portfolio`·`/portfolio/:slug`는 `/projects`·`/projects/:slug`로 연결됩니다.
 
 ## 기술
 

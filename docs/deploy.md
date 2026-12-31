@@ -56,7 +56,7 @@
    빌드할 때 코드에 들어가는 값이라, 바꾼 뒤에는 다시 배포(Redeploy)해야 반영됩니다.
 4. 배포가 끝나면 주소를 확인합니다. 예: `https://oh-giseok-portfolio.vercel.app`
 
-`frontend/vercel.json`이 모든 주소를 `index.html`로 보내므로 `/about`, `/portfolio/gem`으로 바로 들어와도 열립니다.
+`frontend/vercel.json`이 모든 주소를 `index.html`로 보내므로 `/about`, `/projects/gem`으로 바로 들어와도 열립니다.
 
 ## 3. 백엔드 CORS 마무리
 
@@ -69,7 +69,7 @@ Vercel의 PR 미리보기 주소는 매번 바뀌어 CORS에 넣지 않습니다
 
 | 확인 | 방법 | 기대 결과 |
 |---|---|---|
-| 주소 바로 열기 | `/about`, `/portfolio/gem`을 새 탭으로 연다 | 404 없이 해당 화면 |
+| 주소 바로 열기 | `/about`, `/projects/gem`을 새 탭으로 연다 | 404 없이 해당 화면 |
 | 챗봇 | 사이트에서 "경력 알려 주세요"를 묻는다 | 1인칭 답변 |
 | CORS | 브라우저 개발자 도구 Console | CORS 오류 없음 |
 | IP별 한도 | 1분 안에 6번 묻는다 | 6번째에 "잠시 뒤 다시 물어봐 주세요" |

@@ -86,7 +86,7 @@
 배포 순서와 설정 값은 [배포 안내](deploy.md)에 있습니다.
 
 **배포 시 확인할 것** (2026-12-21 추가):
-- 섹션과 프로젝트 상세가 `/about`, `/portfolio/eatlog` 같은 주소를 쓰므로, 어떤 주소로 바로 들어와도 `index.html`을 돌려주는 설정(SPA rewrite)이 필요합니다. GitHub Pages는 `404.html` 우회가 필요합니다.
+- 섹션과 프로젝트 상세가 `/about`, `/projects/eatlog` 같은 주소를 쓰므로, 어떤 주소로 바로 들어와도 `index.html`을 돌려주는 설정(SPA rewrite)이 필요합니다. GitHub Pages는 `404.html` 우회가 필요합니다.
 - 배포 주소가 정해지면 `frontend/index.html`에 `og:url`, `og:image`(링크 미리보기 이미지)를 넣습니다.
 
 ---
@@ -196,6 +196,8 @@ D는 A~C와 겹치지 않습니다. 메인 구조(D)와 색·글꼴 톤(A~C)을 
 - 예전 주소 `/experience`, `/contact`는 `/about`으로 이어집니다.
 
 **결정**: 사용자 승인(2026-12-24). Intro와 Portfolio를 더 부각해 달라는 요청을 함께 반영합니다.
+
+**변경 (2026-12-31, 사용자 요청)**: Portfolio 섹션 이름을 **Projects**로, 주소를 `/projects`, `/projects/:slug`로 바꿨습니다. 사이트 전체가 포트폴리오인데 같은 이름의 섹션이 또 있어 겹쳤고, 내용도 프로젝트 목록이기 때문입니다. 예전 주소 `/portfolio`, `/portfolio/:slug`는 새 주소로 연결합니다. 챗봇의 근거 섹션 이름도 Projects로 바꿨습니다.
 
 ---
 
